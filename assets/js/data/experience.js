@@ -1,0 +1,769 @@
+/* Edit experience content here. Keep id/en translations together; paths are relative to index.html. */
+(() => {
+  'use strict';
+  const { bilingual, bilingualList, photo } = window.PortfolioContent;
+  const experience = [
+    {
+      "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
+      "role": {
+        "id": "KPPS 3 SiRekap Operator",
+        "en": "KPPS 3 SiRekap Operator"
+      },
+      "start": "2024-11",
+      "period": {
+        "id": "November 2024",
+        "en": "November 2024"
+      },
+      "description": {
+        "id": [
+          "Periode: November 2024",
+          "Kegiatan: Pemilihan Gubernur dan Wakil Gubernur, Bupati dan Wakil Bupati, serta Walikota dan Wakil Walikota Tahun 2024",
+          "Tanggal Pelaksanaan: 27 November 2024",
+          "Lokasi: TPS 17, Panongan, Kabupaten Tangerang, Banten"
+        ],
+        "en": [
+          "Period: November 2024",
+          "Event: 2024 Elections for Governors and Deputy Governors, Regents and Deputy Regents, and Mayors and Deputy Mayors",
+          "Event Date: 27 November 2024",
+          "Location: Polling Station (TPS) 17, Panongan, Tangerang Regency, Banten"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Merancang, membuat, dan memasang berbagai papan penanda serta informasi operasional TPS, meliputi area KPPS, bilik suara, kotak suara, meja tinta, Panwas TPS, saksi, Linmas, jalur masuk dan keluar, area pendaftaran, ruang tunggu pemilih, papan informasi, serta tanda peringatan dan larangan.",
+          "Menempatkan dan memasang hasil desain papan informasi serta penanda pada meja, dinding, dan area strategis lainnya di lingkungan TPS.",
+          "Menyiapkan, menulis, dan memeriksa surat suara sebelum diserahkan kepada pemilih sesuai prosedur pemungutan suara.",
+          "Melayani pemilih serta mengatur pemanggilan pemilih secara bergiliran untuk menggunakan hak pilihnya di bilik suara.",
+          "Melakukan registrasi dan pendataan saksi, Pengawas Tempat Pemungutan Suara (PTPS), serta Panitia Pemungutan Suara (PPS) melalui aplikasi SiRekap.",
+          "Mendokumentasikan dan menginput data kehadiran pemilih melalui aplikasi SiRekap.",
+          "Menyiapkan, menyusun, dan mengisi dokumen hasil penghitungan suara Model C.Hasil KWK dan Model C.Hasil Salinan KWK untuk pemilihan Gubernur dan Bupati.",
+          "Menggandakan dokumen Model C.Hasil Salinan KWK untuk didistribusikan kepada saksi, Pengawas TPS (PTPS), dan PPS.",
+          "Melaksanakan pembukaan, pemeriksaan, dan penghitungan surat suara yang telah digunakan dalam pemungutan suara.",
+          "Mendokumentasikan seluruh rangkaian kegiatan pemungutan dan penghitungan suara selama pelaksanaan Pilkada.",
+          "Menyusun dan mencatat laporan biaya operasional serta administrasi pertanggungjawaban penyelenggaraan Pilkada.",
+          "Menyiapkan, menulis, dan melengkapi berbagai dokumen administrasi serta berkas pendukung yang dibutuhkan selama kegiatan pemilihan.",
+          "Mendistribusikan undangan pemilihan kepada warga di wilayah tugas, pada H-1 dan H-2 sebelum pelaksanaan Pilkada."
+        ],
+        "en": [
+          "Designed, created, and installed polling-station signs and operational information boards for the KPPS area, voting booths, ballot boxes, ink desk, polling-station supervisors, witnesses, Linmas community protection officers, entrances and exits, registration area, voter waiting area, information boards, and warning and prohibition signs.",
+          "Positioned and installed the designed information boards and signs on tables, walls, and other strategic locations throughout the polling station.",
+          "Prepared, completed, and checked ballot papers before handing them to voters in accordance with voting procedures.",
+          "Assisted voters and called them in turn to exercise their voting rights in the voting booths.",
+          "Registered and recorded witnesses, polling-station supervisors (PTPS), and Voting Committees (PPS) through the SiRekap application.",
+          "Documented and entered voter attendance data through the SiRekap application.",
+          "Prepared, organized, and completed Model C.Hasil KWK and Model C.Hasil Salinan KWK vote-counting result documents for the gubernatorial and regency elections.",
+          "Duplicated Model C.Hasil Salinan KWK documents for distribution to witnesses, polling-station supervisors (PTPS), and PPS.",
+          "Opened, inspected, and counted ballot papers used in the election.",
+          "Documented the entire voting and vote-counting process during the regional elections (Pilkada).",
+          "Prepared and recorded operating-expense reports and accountability administration for the regional elections.",
+          "Prepared, completed, and finalized the administrative documents and supporting files required throughout the election activities.",
+          "Distributed election invitations to residents in the assigned area one and two days before the regional elections."
+        ]
+      }
+    },
+    {
+      "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
+      "role": {
+        "id": "KPPS 3 Si Rekap Operator",
+        "en": "KPPS 3 Si Rekap Operator"
+      },
+      "start": "2024-01",
+      "period": {
+        "id": "Januari 2024 – Februari 2024",
+        "en": "January 2024 – February 2024"
+      },
+      "description": {
+        "id": [
+          "Periode: Januari 2024 – Februari 2024",
+          "Kegiatan: Pemilihan Presiden dan Wakil Presiden, DPR, DPD, DPRD Provinsi dan DPRD Kabupaten/Kota yang diselenggarakan pada tanggal 14 Februari 2024.",
+          "Lokasi: TPS 34, Panongan, Kabupaten Tangerang, Banten."
+        ],
+        "en": [
+          "Period: January 2024 – February 2024",
+          "Event: Elections for the President and Vice President, the House of Representatives (DPR), the Regional Representative Council (DPD), Provincial Houses of Representatives (DPRD), and Regency/City Houses of Representatives (DPRD), held on 14 February 2024.",
+          "Location: Polling Station (TPS) 34, Panongan, Tangerang Regency, Banten."
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Menandatangani surat Daftar Pemilih Tetap (DPT).",
+          "Mengkategorikan surat Daftar Pemilih Tetap (DPT) ke dalam keluarga masing-masing.",
+          "Membagikan surat Daftar Pemilih Tetap (DPT) ke setiap rumah.",
+          "Mengelola daftar hadir DPT, DPTB, dan DPK.",
+          "Menyiapkan keperluan Alat Tulis Kantor (ATK).",
+          "Menyusun surat dan dokumentasi Surat Pertanggungjawaban (SPJ).",
+          "Merancang penamaan meja KPPS.",
+          "Menulis surat suara untuk Presiden & Wakil Presiden, DPR RI, DPD, DPRD Provinsi Banten, dan DPRD Kab/Kota Tangerang.",
+          "Mengikuti pelantikan, dilantik sebagai KPPS, dan mengikuti bimbingan teknis sebelum pemilu serta tata cara penggunaan aplikasi SiRekap.",
+          "Melakukan menghitung dan mencatat jalannya pemungutan suara dengan teliti.",
+          "Mendaftarkan Saksi, PPS, dan PTPS.",
+          "Memasukkan dan memfoto bukti surat suara (Scan Form C-Hasil 5 jenis pemilihan) ke dalam aplikasi SiRekap, serta melakukan crosscheck hasil perhitungan suara dari aplikasi tersebut.",
+          "Mencetak hasil masing-masing dari 7 surat suara, mulai dari PPWP, DPR RI, DPD, DPRD Provinsi Banten, hingga DPRD Kab/Kota Tangerang, dan melaporkannya, untuk diberikan kepada saksi dan pengawas TPS.",
+          "Memastikan proses pemilihan berjalan lancar."
+        ],
+        "en": [
+          "Signed Permanent Voter List (DPT) documents.",
+          "Grouped Permanent Voter List (DPT) documents by household.",
+          "Distributed Permanent Voter List (DPT) documents to each household.",
+          "Managed attendance lists for permanent voters (DPT), additional voters (DPTB), and special-category voters (DPK).",
+          "Prepared office stationery and supplies (ATK).",
+          "Prepared letters and supporting documentation for the accountability report (SPJ).",
+          "Designed KPPS desk labels.",
+          "Completed ballot papers for the President and Vice President, the national House of Representatives (DPR RI), the Regional Representative Council (DPD), the Banten Provincial House of Representatives (DPRD), and the Tangerang Regency/City House of Representatives (DPRD).",
+          "Attended the inauguration, was sworn in as a KPPS member, and completed pre-election technical guidance, including instructions for using the SiRekap application.",
+          "Carefully counted and recorded the voting proceedings.",
+          "Registered witnesses, PPS, and PTPS.",
+          "Entered and photographed ballot evidence (scans of Form C-Hasil for five types of election) in the SiRekap application and cross-checked the vote-counting results produced by the application.",
+          "Printed and reported the results for each of the seven ballot papers, covering the presidential election (PPWP), DPR RI, DPD, Banten Provincial DPRD, and Tangerang Regency/City DPRD, for distribution to witnesses and polling-station supervisors.",
+          "Ensured that the election process ran smoothly."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Mediterania 1 Bougenvile - K887)",
+        "en": "Field Engineer (Alfamart Mediterania 1 Bougenvile - K887)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Lokasi: Apartemen Mediterania Garden 1, Tanjung Duren Selatan",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 31 Desember 2023",
+          "Kode Toko: K887",
+          "Lokasi Proyek: Alfamart Mediterania 1 Bougenvile"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Location: Mediterania Garden 1 Apartments, Tanjung Duren Selatan",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 31 December 2023",
+          "Store Code: K887",
+          "Project Location: Alfamart Mediterania 1 Bougenvile"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan pemeriksaan dan melengkapi dokumentasi pekerjaan yang sebelumnya belum terselesaikan oleh rekan teknisi lain untuk memastikan kelengkapan laporan proyek."
+        ],
+        "en": [
+          "Reviewed and completed work documentation left unfinished by other technicians to ensure that project reports were complete."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Pademangan 18 - KE51)",
+        "en": "Field Engineer (Alfamart Pademangan 18 - KE51)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Lokasi: Pademangan Timur, Jakarta Utara",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 31 Desember 2023",
+          "Kode Toko: KE51",
+          "Lokasi Proyek: Alfamart Pademangan 18"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Location: Pademangan Timur, North Jakarta",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 31 December 2023",
+          "Store Code: KE51",
+          "Project Location: Alfamart Pademangan 18"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Berkolaborasi dalam melakukan pemasangan antena eksternal untuk mendukung penerimaan sinyal jaringan.",
+          "Melakukan pengujian kualitas koneksi internet, meliputi kecepatan akses, respons ping, dan mekanisme WAN failover untuk memastikan konektivitas jaringan berjalan dengan baik.",
+          "Melakukan dokumentasi aktivitas dan hasil pekerjaan sebagai bagian dari laporan penyelesaian proyek."
+        ],
+        "en": [
+          "Collaborated on the installation of an external antenna to support network signal reception.",
+          "Tested internet connection quality, including access speed, ping response, and the WAN failover mechanism, to ensure reliable network connectivity.",
+          "Documented work activities and results as part of the project completion report."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Jl. Bendungan Jatiluhur - KE86)",
+        "en": "Field Engineer (Alfamart Jl. Bendungan Jatiluhur - KE86)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 16 Desember 2023",
+          "Kode Toko: KE86",
+          "Lokasi Proyek: Alfamart Jl. Bendungan Jatiluhur"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 16 December 2023",
+          "Store Code: KE86",
+          "Project Location: Alfamart Jl. Bendungan Jatiluhur"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat infrastruktur jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk memudahkan identifikasi perangkat.",
+          "Memasang serta menghubungkan kabel UTP sesuai dengan topologi jaringan yang telah ditentukan.",
+          "Melakukan penataan dan pengelolaan perangkat jaringan beserta kabel dan adaptor agar instalasi terlihat rapi dan terorganisasi.",
+          "Menyusun dokumentasi hasil pekerjaan, termasuk dokumentasi User Acceptance Test (UAT) dan Berita Acara Instalasi (BAI)."
+        ],
+        "en": [
+          "Installed network infrastructure equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to facilitate equipment identification.",
+          "Installed and connected UTP cables according to the specified network topology.",
+          "Organized and managed network equipment, cables, and adapters to keep the installation tidy and orderly.",
+          "Prepared work-result documentation, including User Acceptance Test (UAT) records and the installation completion report (Berita Acara Instalasi/BAI)."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Central Park Amadine - K981)",
+        "en": "Field Engineer (Alfamart Central Park Amadine - K981)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 16 Desember 2023",
+          "Kode Toko: K981",
+          "Lokasi Proyek: Alfamart Central Park Amadine"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 16 December 2023",
+          "Store Code: K981",
+          "Project Location: Alfamart Central Park Amadine"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat infrastruktur jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk mempermudah identifikasi perangkat.",
+          "Melakukan pemasangan serta pengaturan jalur kabel UTP berdasarkan topologi jaringan yang telah ditentukan.",
+          "Menata dan merapikan seluruh perangkat jaringan, termasuk modem/router 4G LTE, firewall, switch, access point (AP), kabel UTP, serta adaptor.",
+          "Melakukan dokumentasi seluruh aktivitas pekerjaan, termasuk pengujian User Acceptance Test (UAT) dan penyusunan Berita Acara Instalasi (BAI)."
+        ],
+        "en": [
+          "Installed network infrastructure equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to simplify equipment identification.",
+          "Installed and routed UTP cables based on the specified network topology.",
+          "Organized and tidied all network equipment, including 4G LTE modems/routers, the firewall, switch, access point (AP), UTP cables, and adapters.",
+          "Documented all work activities, including User Acceptance Test (UAT) testing and preparation of the installation completion report (Berita Acara Instalasi/BAI)."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Perempatan Tapos - TH26)",
+        "en": "Field Engineer (Alfamart Perempatan Tapos - TH26)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 11 Desember 2023",
+          "Kode Toko: TH26",
+          "Lokasi Proyek: Alfamart Perempatan Tapos"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 11 December 2023",
+          "Store Code: TH26",
+          "Project Location: Alfamart Perempatan Tapos"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat pendukung jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk mempermudah identifikasi perangkat.",
+          "Melakukan instalasi dan penataan kabel UTP sesuai dengan topologi jaringan yang telah ditentukan.",
+          "Menata dan merapikan seluruh perangkat jaringan, termasuk modem/router 4G LTE, firewall, switch, access point (AP), kabel UTP, serta adaptor.",
+          "Melakukan dokumentasi User Acceptance Test (UAT) dan menyusun Berita Acara Instalasi (BAI) sebagai laporan penyelesaian pekerjaan.",
+          "Berkolaborasi dengan rekan kerja, Faqih, dalam melakukan pemasangan antena eksternal."
+        ],
+        "en": [
+          "Installed supporting network equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to simplify equipment identification.",
+          "Installed and routed UTP cables according to the specified network topology.",
+          "Organized and tidied all network equipment, including 4G LTE modems/routers, the firewall, switch, access point (AP), UTP cables, and adapters.",
+          "Documented the User Acceptance Test (UAT) and prepared the installation completion report (Berita Acara Instalasi/BAI) as the work completion report.",
+          "Collaborated with colleague Faqih to install an external antenna."
+        ]
+      }
+    },
+    {
+      "company": "Manusia Edu Tech",
+      "role": {
+        "id": "Moderator Pelatihan",
+        "en": "Training Moderator"
+      },
+      "start": "2023-07",
+      "period": {
+        "id": "Juli 2023 – September 2023 (3 bulan)",
+        "en": "July 2023 – September 2023 (3 months)"
+      },
+      "description": {
+        "id": [
+          "Posisi: Moderator Pelatihan",
+          "Periode: Juli 2023 – September 2023 (3 bulan)",
+          "Bersama: Muhammad Ivan Chriana (Pendiri Manusia Edu Tech)"
+        ],
+        "en": [
+          "Position: Training Moderator",
+          "Period: July 2023 – September 2023 (3 months)",
+          "With: Muhammad Ivan Chriana (Founder of Manusia Edu Tech)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Membentuk dan menyediakan kelompok komunikasi bagi peserta pelatihan untuk mendukung koordinasi selama kegiatan berlangsung.",
+          "Mengelola dan memantau aktivitas kelompok peserta selama periode pelatihan.",
+          "Membuat tautan singkat (short link) untuk memudahkan akses peserta terhadap materi dan kebutuhan pelatihan, meliputi slide presentasi, modul, rekaman video, tautan Zoom, sesi tanya jawab (Q&A), pre-test, dan post-test.",
+          "Membuka dan menyambut peserta pada awal sesi pelatihan, serta mengarahkan peserta untuk mengerjakan pre-test sebelum materi dimulai dan post-test setelah pelatihan selesai.",
+          "Menggantikan pembicara yang berhalangan hadir dengan mengambil alih dan menyampaikan materi selama sesi pelatihan berlangsung.",
+          "Mengkoordinasikan sesi dokumentasi bersama peserta pada akhir kegiatan pelatihan.",
+          "Mengingatkan peserta terkait jadwal dan waktu pelaksanaan pelatihan agar kegiatan berlangsung sesuai agenda yang telah ditentukan."
+        ],
+        "en": [
+          "Created and provided communication groups for training participants to support coordination throughout the program.",
+          "Managed and monitored participant group activities throughout the training period.",
+          "Created short links to help participants access training materials and resources, including presentation slides, modules, video recordings, Zoom links, question-and-answer (Q&A) sessions, pre-tests, and post-tests.",
+          "Opened training sessions and welcomed participants, directing them to complete the pre-test before instruction began and the post-test after the training ended.",
+          "Filled in for unavailable speakers by taking over and delivering the training material during the session.",
+          "Coordinated a documentation session with participants at the end of the training activities.",
+          "Reminded participants of training dates and times to keep activities aligned with the planned agenda."
+        ]
+      }
+    },
+    {
+      company: 'PT Thaha Digital Solusindo',
+      role: bilingual('Junior Staff System Engineer'),
+      start: '2018-01',
+      period: bilingual(
+        'November 2022 - Juni 2023 (8 bulan)',
+        'November 2022 – June 2023 (8 months)'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Memantau laporan transaksi inbound dan outbound harian, mengumpulkan serta merekonsiliasi data transaksi, dan memastikan tidak terdapat kesenjangan data (GAP). Memeriksa file inbound serta memberikan remark apabila ditemukan ketidaklengkapan Transaction Data Record (TDR).',
+          'Mengambil dan mengolah data BI Handler yang berisi informasi kode kesalahan (error code) harian.',
+          'Menggunakan Grafana untuk memantau transaksi per site, performa transaksi, response time, success rate, business error, system error, performa infrastruktur, serta ketersediaan layanan harian.',
+          'Menggunakan Dynatrace untuk memantau kesehatan server, meliputi penggunaan CPU, disk, memori, dan network traffic, serta memantau response time, disk latency, performa database, dan service availability.',
+          'Mengoperasikan Red Hat Enterprise Linux Server 7.6 menggunakan perintah CLI, meliputi alias, administrasi sistem, manipulasi file, dan konfigurasi jaringan.',
+          'Melakukan instalasi dan konfigurasi MikroTik RB750Gr3 di lingkungan kantor, meliputi IP Address, Routing, DHCP Server, DNS Server, Load Balancing, Failover, Port Forwarding, serta pengujian konektivitas jaringan.',
+          'Melakukan konfigurasi TP-Link sebagai Wireless Access Point (AP).',
+          'Melakukan investigasi transaksi dengan menelusuri status error code dan Transaction ID (TRXID) berdasarkan nomor pelanggan.',
+          'Melakukan instalasi dan konfigurasi printer pada komputer pengguna, pemasangan telepon analog, serta pengujian fungsi cetak dan panggilan telepon.',
+          'Menjalankan query MySQL dan Oracle SQL (migrasi database) untuk mengambil, menghitung, dan membuat rekapitulasi data transaksi berdasarkan kriteria tanggal tertentu beserta detail record-nya.',
+          'Melakukan simulasi dan pengujian API untuk memastikan endpoint berjalan dengan baik tanpa kesalahan.',
+          'Melaksanakan pengujian sistem: Pentest Sanity Test, Unit Testing (UT), User Acceptance Testing (UAT), dan System Integration Testing (SIT).',
+          'Mendokumentasikan API pada setiap server, termasuk endpoint, alamat IP tujuan, dan port yang digunakan.',
+          'Melakukan perubahan tipe data (Change Data Type) sebagai bagian dari proses migrasi database.',
+          'Melakukan setup dan konfigurasi komputer server Dell untuk mendukung kebutuhan operasional.',
+          'Menyusun dokumentasi pekerjaan, aktivitas operasional, dan hasil pelaksanaan tugas.',
+          'Melakukan backup konfigurasi perangkat dan sistem untuk mendukung kebutuhan pemulihan serta pemeliharaan infrastruktur.',
+        ],
+        [
+          'Monitored daily inbound and outbound transaction reports, reconciled transaction data, checked for gaps, and reviewed inbound files and incomplete Transaction Data Records (TDR).',
+          'Collected and processed BI Handler data containing daily error codes.',
+          'Used Grafana to monitor per-site transactions, performance, response time, success rate, business and system errors, infrastructure performance, and service availability.',
+          'Used Dynatrace to monitor CPU, disk, memory, network traffic, response time, disk latency, database performance, and service availability.',
+          'Operated Red Hat Enterprise Linux Server 7.6 using CLI commands for aliases, system administration, file manipulation, and network configuration.',
+          'Installed and configured MikroTik RB750Gr3 with IP addressing, routing, DHCP, DNS, load balancing, failover, port forwarding, and connectivity tests.',
+          'Configured a TP-Link device as a wireless access point.',
+          'Investigated transactions by tracing error status and Transaction ID (TRXID) from customer numbers.',
+          'Installed and configured user printers and analog phones and tested printing and calling functions.',
+          'Ran MySQL and Oracle SQL queries for database migration, transaction retrieval, calculations, and dated record summaries.',
+          'Simulated and tested APIs to confirm endpoint reliability.',
+          'Performed Pentest Sanity Test, Unit Testing (UT), User Acceptance Testing (UAT), and System Integration Testing (SIT).',
+          'Documented each server API, including endpoints, destination IP addresses, and ports.',
+          'Changed data types as part of database migration.',
+          'Set up and configured Dell server computers for operations.',
+          'Prepared work, operational activity, and task-result documentation.',
+          'Backed up device and system configurations for recovery and infrastructure maintenance.',
+        ]
+      ),
+    },
+    {
+      company: 'Biznet Technovillage',
+      role: bilingual('Network Support Engineer'),
+      start: '2023-05',
+      period: bilingual('Mei 2023', 'May 2023'),
+      description: bilingual(
+        'Bersama rekan tim, Surya Haris, melaksanakan instalasi, konfigurasi, dan deployment infrastruktur jaringan serta server.',
+        'Worked with Surya Haris to install, configure, and deploy network and server infrastructure.'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Melakukan instalasi dan mounting Cisco Catalyst 2960 24-Port Switch serta Dell PowerEdge R720xd Server ke dalam server rack.',
+          'Melakukan konfigurasi VLAN pada Cisco Catalyst 2960 24-Port Switch untuk kebutuhan segmentasi jaringan.',
+          'Melakukan instalasi Proxmox Virtual Environment (VE) pada server sebagai platform virtualisasi.',
+          'Melakukan deployment 10 mesin virtual (VM) Windows Server serta Ubuntu Server 22.04 pada lingkungan Proxmox.',
+          'Mengimpor file ISO VirtIO, Windows Server, dan Ubuntu Server 22.04 untuk mendukung instalasi sistem operasi pada mesin virtual.',
+        ],
+        [
+          'Installed and mounted a Cisco Catalyst 2960 24-port switch and Dell PowerEdge R720xd server in a server rack.',
+          'Configured VLANs on the Cisco Catalyst 2960 for network segmentation.',
+          'Installed Proxmox Virtual Environment (VE) as the virtualization platform.',
+          'Deployed 10 Windows Server and Ubuntu Server 22.04 virtual machines in Proxmox.',
+          'Imported VirtIO, Windows Server, and Ubuntu Server 22.04 ISO files for virtual-machine OS installation.',
+        ]
+      ),
+    },
+    {
+      company: 'neuCentrIX – Data Center Indonesia',
+      role: bilingual('Network Support Engineer'),
+      start: '2023-04',
+      period: bilingual('April 2023'),
+      description: bilingual(
+        'Bersama rekan tim Surya Haris dan Ronggokinanto, melaksanakan instalasi dan konfigurasi infrastruktur jaringan serta server.',
+        'Worked with Surya Haris and Ronggokinanto to install and configure network and server infrastructure.'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Melakukan instalasi dan mounting Cisco Catalyst 2960-S 24-Port Switch serta Gigabyte MR-3108-CRA4548 Server ke dalam server rack.',
+          'Melakukan konfigurasi VLAN pada Cisco Catalyst 2960 24-Port Switch untuk segmentasi jaringan.',
+          'Melakukan instalasi dan deployment Proxmox Virtual Environment (VE) sebagai platform virtualisasi server.',
+          'Mengunduh dan mengimpor ISO Ubuntu Server 22.04 serta VirtIO ISO untuk instalasi sistem operasi Windows pada lingkungan virtualisasi Proxmox.',
+        ],
+        [
+          'Installed and mounted a Cisco Catalyst 2960-S 24-port switch and Gigabyte MR-3108-CRA4548 server in a server rack.',
+          'Configured VLANs on a Cisco Catalyst 2960 for network segmentation.',
+          'Installed and deployed Proxmox Virtual Environment (VE) as the server virtualization platform.',
+          'Downloaded and imported Ubuntu Server 22.04 and VirtIO ISOs for Windows OS installation in Proxmox.',
+        ]
+      ),
+    },
+    {
+      company: 'Markas Komando Pasmar 1 Marunda',
+      role: bilingual('Network Support Engineer'),
+      start: '2022-12',
+      period: bilingual('Desember 2022', 'December 2022'),
+      responsibilities: bilingualList(
+        [
+          'Memasang Ruijie Switch 24 Ports NBS3100-24GT4SFP-P, MikroTik Router RB1100AHx4 1U Rackmount, Server Rack OR20U dan Cantilever FSOR60, UPS ICA 1200VA/600 Watt, Lenovo All-in-One PC V30a 24IIL (Intel Core i3-1005G1, RAM 8 GB), dan Printer Epson L3250.',
+          'Melakukan instalasi fisik dan mounting server rack, router, serta switch ke dalam rack server.',
+          'Menata monitor, PC, mouse, keyboard, dan koneksi kabel Ethernet untuk pengujian jaringan.',
+          'Mengonfigurasi MikroTik Router: user management, pengamanan akses, menonaktifkan service, identity router, static IP WAN/LAN, DHCP Server LAN, DNS Server, static IP route, dan default gateway.',
+          'Mengonfigurasi Ruijie Reyee Switch: IP address, management password, country/region/time zone, VLAN, dan VLAN assignment pada port access.',
+          'Melakukan cable tracing dan memetakan koneksi router existing ke switch existing.',
+          'Menguji konektivitas jaringan sebelum dan sesudah instalasi.',
+          'Menguji jaringan dengan perintah ping dan mengakses situs web lokal.',
+          'Mendokumentasikan kondisi perangkat existing dan perangkat baru melalui foto.',
+          'Menyusun dokumentasi port allocation untuk pemetaan setiap port dan tujuan koneksi.',
+          'Menginventarisasi device credentials: IP address, username, password, dan serial number.',
+          'Menyusun dokumentasi Management of Procedure (MOP) dan mendukung User Acceptance Testing (UAT).',
+        ],
+        [
+          'Installed a Ruijie NBS3100-24GT4SFP-P switch, MikroTik RB1100AHx4 1U router, OR20U and Cantilever FSOR60 racks, ICA UPS, Lenovo V30a all-in-one PC, and Epson L3250 printer.',
+          'Physically installed and mounted the rack, router, and switch.',
+          'Arranged computers, peripherals, and Ethernet connections for network testing.',
+          'Configured MikroTik user management, services, identity, WAN/LAN IPs, DHCP, DNS, static routes, and default gateway.',
+          'Configured Ruijie Reyee IP, management password, region, time zone, VLANs, and access-port assignments.',
+          'Traced cables and mapped existing router-to-switch connections.',
+          'Tested connectivity before and after installation.',
+          'Validated the network with ping and a local website.',
+          'Photographed existing and new equipment as implementation evidence.',
+          'Prepared port-allocation documentation.',
+          'Inventoried device credentials, IP addresses, usernames, passwords, and serial numbers.',
+          'Prepared the Management of Procedure (MOP) and supported User Acceptance Testing (UAT).',
+        ]
+      ),
+    },
+    {
+      company: 'Pertamina Energy Terminal',
+      role: bilingual('Information Technology Business Support'),
+      start: '2022-07',
+      period: bilingual(
+        'Juli 2022 – Oktober 2022 (4 bulan)',
+        'July 2022 – October 2022 (4 months)'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Melaksanakan email broadcasting informasi dan pemberitahuan setiap hari.',
+          'Mendukung deployment dan pengadaan laptop baru.',
+          'Melakukan troubleshooting, perbaikan, dan pemeliharaan printer.',
+          'Mengembangkan formulir pengajuan pembayaran (Advis Bayar) dan faktur otomatis menggunakan Microsoft Excel.',
+          'Memasang toner serta mengisi tinta printer.',
+          'Menyusun dan mengatur jadwal pekerjaan.',
+          'Memberikan dukungan teknis dan operasional selama acara dan pertemuan perusahaan.',
+          'Menangani troubleshooting dan pemeliharaan laptop pengguna.',
+          'Mendokumentasikan aktivitas, pekerjaan, dan hasil tugas.',
+          'Mencocokkan dan memverifikasi data pekerja.',
+          'Melaksanakan instalasi dan konfigurasi jaringan komputer.',
+          'Mengonfigurasi Aruba VPN untuk mengakses intranet Pertamina.',
+          'Menyusun timeline dan memantau tahapan proyek.',
+          'Mengonfigurasi Xiaomi WiFi Repeater.',
+          'Melakukan setup dan konfigurasi Pertamina SM5.',
+          'Membuat formulir kehadiran rapat.',
+        ],
+        [
+          'Sent daily informational email broadcasts.',
+          'Supported new-laptop deployment and procurement.',
+          'Troubleshot, repaired, and maintained printers.',
+          'Developed automated payment-request (Advis Bayar) and invoice forms in Microsoft Excel.',
+          'Installed toner and refilled printer ink.',
+          'Scheduled operational work.',
+          'Provided technical and operational support for company events and meetings.',
+          'Troubleshot and maintained client laptops.',
+          'Documented activities, work, and results.',
+          'Matched and verified worker data.',
+          'Installed and configured computer networks.',
+          'Configured Aruba VPN for Pertamina intranet access.',
+          'Prepared timelines and monitored project stages.',
+          'Configured a Xiaomi WiFi repeater.',
+          'Set up and configured Pertamina SM5.',
+          'Created meeting attendance forms.',
+        ]
+      ),
+    },
+    {
+      company: 'SMK Darussalam Panongan',
+      role: bilingual('Productive Teacher'),
+      start: '2022-02',
+      period: bilingual(
+        'Februari 2022 – Juli 2022 (6 bulan)',
+        'February 2022 – July 2022 (6 months)'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Mengajar mata pelajaran produktif Teknik Komputer dan Jaringan (TKJ), dengan fokus konfigurasi dan pengelolaan jaringan menggunakan MikroTik dan Cisco.',
+          'Menyusun materi dan soal ujian.',
+          'Memeriksa, mengoreksi, dan menilai hasil ujian siswa.',
+          'Menjadi pengawas ujian.',
+          'Menjadi wali kelas XI untuk membimbing dan memantau perkembangan siswa.',
+          'Mengolah dan menetapkan nilai akademik serta mendistribusikan rapor kepada orang tua/wali.',
+        ],
+        [
+          'Taught Computer and Network Engineering, focusing on MikroTik and Cisco network configuration and management.',
+          'Prepared learning materials and exam questions.',
+          'Checked, corrected, and graded student exams.',
+          'Invigilated examinations.',
+          'Served as Year 11 homeroom teacher and monitored student development.',
+          'Processed academic grades and distributed report cards to parents or guardians.',
+        ]
+      ),
+    },
+    {
+      company: 'SMK Maha Karya Cikupa',
+      role: bilingual('Guru Arsitektur Sistem Jaringan', 'Network System Architecture Teacher'),
+      start: '2021-10',
+      period: bilingual(
+        'Oktober 2021 – Juli 2022 (10 bulan)',
+        'October 2021 – July 2022 (10 months)'
+      ),
+      description: bilingual(
+        'Sejak Oktober 2021 mengajar Arsitektur Sistem Jaringan kelas XII TKJ serta menjadi wali kelas, pembimbing Praktik Kerja Lapangan (PKL), dan pengawas Uji Kompetensi Keahlian (UKK/UKOM) TKJ.',
+        'From October 2021, taught Network System Architecture to Year 12 TKJ students and served as homeroom teacher, internship supervisor, and TKJ vocational competency exam invigilator.'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Mengajar teori dan praktikum Arsitektur Sistem Jaringan kepada siswa kelas XII TKJ.',
+          'Menyusun soal dan materi evaluasi.',
+          'Mengawasi pelaksanaan ujian.',
+          'Menilai hasil belajar dan menyerahkan nilai rapor siswa.',
+          'Mendampingi dan membimbing siswa selama PKL.',
+          'Menjadi pengawas UKK/UKOM TKJ.',
+          'Menjadi wali kelas XII TKJ dan memantau akademik serta kedisiplinan siswa.',
+        ],
+        [
+          'Taught Network System Architecture theory and practical work to Year 12 TKJ students.',
+          'Prepared exam questions and evaluation materials.',
+          'Supervised examinations.',
+          'Assessed learning outcomes and submitted report-card grades.',
+          'Guided students during their internships.',
+          'Invigilated the TKJ vocational competency exam.',
+          'Served as Year 12 homeroom teacher and monitored academic progress and discipline.',
+        ]
+      ),
+    },
+    {
+      company: 'SMKS Prima Bakti',
+      role: bilingual(
+        'Operator TKJ – Teknisi TKJ – Asisten TI Kaprog TKJ – Wali Kelas – Asisten Kurikulum – Asisten Kepala Sekolah',
+        'TKJ Operator – TKJ Technician – Head of Program IT Assistant – Homeroom Teacher – Curriculum Assistant – Assistant Principal'
+      ),
+      start: '2019-08',
+      period: bilingual('Agustus 2019 – Juli 2022 (3 tahun)', 'August 2019 – July 2022 (3 years)'),
+      responsibilities: bilingualList(
+        [
+          'Administrasi Akademik dan Kesiswaan: mencatat dan memantau presensi siswa; mengelola pembagian rapor; berkoordinasi dengan orang tua/wali; membantu administrasi sekolah sebagai Asisten Kepala Sekolah; memperbarui data Dapodik; dan menyiapkan perlengkapan rapat.',
+          'Pengajaran dan Pengembangan Kompetensi: mengajar AIJ, ASJ, dan TLJ kelas X–XII; mengajar teori dan praktik pengelasan kelas X TKR; membimbing pembelajaran; menyusun tugas dan materi daring; mengelola Google Classroom; membuat dokumen, formulir, dan soal dengan Google Forms; serta mengoreksi dan menilai pekerjaan siswa.',
+          'IT Support dan Network Administration: instalasi, konfigurasi, pengoperasian, perbaikan, dan pemeliharaan hardware/software komputer; pengelolaan infrastruktur jaringan sekolah; troubleshooting komputer dan jaringan; serta memastikan jaringan mendukung operasional dan pembelajaran.',
+          'Pengawasan dan Pelaksanaan Ujian: memastikan ujian berjalan tertib; menjadi Proktor Asesmen Nasional Berbasis Komputer (ANBK); dan membantu menyiapkan perangkat serta infrastruktur ANBK.',
+        ],
+        [
+          'Academic and student administration: tracked attendance; managed report-card distribution; coordinated with parents; assisted school administration as Assistant Principal; updated Dapodik data; and prepared meeting equipment.',
+          'Teaching and competency development: taught AIJ, ASJ, and TLJ for Years 10–12; taught welding theory and practice to Year 10 TKR; guided learning; prepared online assignments and materials; managed Google Classroom; created documents, forms, and assessments with Google Forms; and graded student work.',
+          'IT support and network administration: installed, configured, operated, repaired, and maintained computer hardware and software; managed school network infrastructure; troubleshot computers and networks; and kept the network ready for operations and learning.',
+          'Exam supervision: ensured orderly exams; served as a Computer-Based National Assessment (ANBK) proctor; and helped prepare ANBK devices and infrastructure.',
+        ]
+      ),
+    },
+    {
+      company: 'PT Duta Teknik Solusi',
+      role: bilingual('Technical Support'),
+      start: '2021-12',
+      period: bilingual(
+        'Desember 2021 – Januari 2022 (2 bulan)',
+        'December 2021 – January 2022 (2 months)'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Computer & IT Equipment Maintenance: merawat komputer; memeriksa, menginstal, mengonfigurasi, memperbaiki komputer di lokasi klien; dan menangani masalah hardware/software.',
+          'CCTV & Security System Installation: memasang DVR, NVR, dan Network Switch pada rack server; memasang bracket dan perangkat Access Door; serta mengganti kamera CCTV dan Power Supply yang rusak.',
+          'Printer Maintenance & Technical Support: merawat printer, mengganti tinta di lokasi klien, dan memberi dukungan teknis operasional printer.',
+          'Client Services & Logistics Support: memberi layanan teknis langsung dan mengantar perlengkapan operasional, termasuk kertas printer satu rim, ke lokasi klien.',
+        ],
+        [
+          'Computer and IT equipment maintenance: serviced, inspected, installed, configured, and repaired client computers and addressed hardware and software issues.',
+          'CCTV and security installation: installed DVRs, NVRs, and network switches in server racks; installed access-door brackets and equipment; and replaced faulty CCTV cameras and power supplies.',
+          'Printer maintenance and support: maintained printers, replaced ink at client sites, and provided operational support.',
+          'Client and logistics support: delivered on-site technical service and operational supplies, including one-rim printer paper.',
+        ]
+      ),
+    },
+    {
+      company: 'Universitas Pramita Indonesia',
+      role: bilingual('Computer Laboratory Assistant'),
+      start: '2022-01',
+      period: bilingual('2022 (kurang dari setahun)', '2022 (less than one year)'),
+      responsibilities: bilingualList(
+        [
+          'Instalasi Sistem Operasi Windows.',
+          'Instalasi kebutuhan perangkat lunak.',
+          'Memperbaiki komputer bermasalah seperti layar tidak tampil.',
+          'Melakukan perawatan laboratorium komputer kampus.',
+          'Membantu dosen mengajari mahasiswa pengkabelan UTP hingga pengujian dengan benar saat jam mata kuliah.',
+        ],
+        [
+          'Installed Windows operating systems.',
+          'Installed required software.',
+          'Repaired faulty computers, including no-display issues.',
+          'Maintained the university computer laboratory.',
+          'Helped lecturers teach students correct UTP cabling and testing during laboratory classes.',
+        ]
+      ),
+    },
+    {
+      company: 'PT Jotun Indonesia',
+      role: bilingual('Pekerja Lepas Instalasi Jaringan', 'Freelance Network Installation Worker'),
+      start: '2021-02',
+      period: bilingual('Februari 2021 (1 bulan)', 'February 2021 (1 month)'),
+      responsibilities: bilingualList(
+        ['Pemasangan konektor STP CAT 6A di pabrik industri cat untuk menghubungkan mesin.'],
+        ['Installed STP CAT 6A connectors at a paint-industry factory to connect machines.']
+      ),
+    },
+    {
+      company: 'PT Bonet Utama Bogor',
+      role: bilingual('Magang Teknisi Jaringan', 'Network Technician Intern'),
+      start: '2020-12',
+      period: bilingual('Desember 2020 (1 bulan)', 'December 2020 (1 month)'),
+      responsibilities: bilingualList(
+        [
+          'Belajar dan praktik instalasi jaringan LAN.',
+          'Belajar dan praktik instalasi serat optik.',
+          'Belajar dan praktik instalasi CCTV.',
+        ],
+        [
+          'Learned and practiced LAN installation.',
+          'Learned and practiced fiber-optic installation.',
+          'Learned and practiced CCTV installation.',
+        ]
+      ),
+    },
+    {
+      company: 'PT Global Jaya Elektronik',
+      role: bilingual('Manual Insert'),
+      start: '2018-05',
+      period: bilingual('Mei 2018 – Juli 2018 (3 bulan)', 'May 2018 – July 2018 (3 months)'),
+      description: bilingual(
+        'Praktik Kerja Lapangan (PKL) Industri sebagai Manual Insert.',
+        'Industrial internship as a Manual Insert worker.'
+      ),
+      responsibilities: bilingualList(
+        [
+          'Menghitung jumlah kabel pemanas pada setiap batch sebanyak 100 kabel.',
+          'Melaksanakan Quality Control (QC) terhadap kabel pemanas.',
+        ],
+        [
+          'Counted 100 heating cables in each batch.',
+          'Performed Quality Control (QC) on heating cables.',
+        ]
+      ),
+    },
+  ];
+  Object.assign(window.PORTFOLIO_DATA, {
+    experience
+  });
+  Object.assign(window.PORTFOLIO_DATA.ui, {
+    responsibilities: bilingual('Tanggung Jawab', 'Responsibilities'),
+    contributions: bilingual('Kontribusi', 'Contributions'),
+    careerTimelineTitle: bilingual('Ringkasan Perjalanan Karier', 'Career Timeline Overview'),
+    experienceDialogTitle: bilingual('Detail pengalaman', 'Experience details'),
+    experienceClose: bilingual('Tutup detail pengalaman', 'Close experience details')
+  });
+})();

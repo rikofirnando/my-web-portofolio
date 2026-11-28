@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-11-28T05:53:29.072Z",
+  "root": "/home/rikofirnando/Documents/My Projects/web-portofolio",
+  "deleted": [],
+  "summary": [
+    {
+      "group": "legacy",
+      "roots": [
+        "app.js",
+        "data.js",
+        "styles.css",
+        "education.css",
+        "education.js",
+        "gallery.js",
+        "slider.js"
+      ],
+      "proposedDeletion": true,
+      "files": 0,
+      "folders": 0,
+      "bytes": 0
+    },
+    {
+      "group": "legacy-images",
+      "roots": [
+        "assets/gallery"
+      ],
+      "proposedDeletion": true,
+      "files": 0,
+      "folders": 0,
+      "bytes": 0
+    },
+    {
+      "group": "scratch",
+      "roots": [
+        "tmp"
+      ],
+      "proposedDeletion": true,
+      "files": 0,
+      "folders": 0,
+      "bytes": 0
+    },
+    {
+      "group": "wireframe",
+      "roots": [
+        "wireframe-preview.html"
+      ],
+      "proposedDeletion": true,
+      "files": 0,
+      "folders": 0,
+      "bytes": 0
+    },
+    {
+      "group": "design-metadata",
+      "roots": [
+        ".hallmark"
+      ],
+      "proposedDeletion": false,
+      "files": 1,
+      "folders": 1,
+      "bytes": 9
+    },
+    {
+      "group": "source-documents",
+      "roots": [
+        "output",
+        "profil_lengkap_riko_firnando.md",
+        "tambahan_konten_portofolio_riko_firnando.md"
+      ],
+      "proposedDeletion": false,
+      "files": 5,
+      "folders": 3,
+      "bytes": 244984
+    }
+  ],
+  "orphanImages": [],
+  "exclusions": [
+    ".git/: metadata version control",
+    ".agents/, .codex/, .aws/: direktori lingkungan; bukan kandidat penghapusan",
+    "assets/images/profile/, education/, projects/: folder cadangan yang diminta, dengan .gitkeep",
+    "dist/: hasil build aktif",
+    "scripts/, docs/, README dan konfigurasi: tooling/dokumentasi aktif"
+  ],
+  "entries": [
+    {
+      "path": ".hallmark",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/.hallmark",
+      "type": "folder",
+      "bytes": 0,
+      "group": "design-metadata",
+      "reason": "Metadata proses desain; tidak dipakai runtime atau build. Disarankan tetap disimpan bila workflow desain Hallmark masih digunakan.",
+      "proposedDeletion": false
+    },
+    {
+      "path": ".hallmark/salt",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/.hallmark/salt",
+      "type": "file",
+      "bytes": 9,
+      "group": "design-metadata",
+      "reason": "Metadata proses desain; tidak dipakai runtime atau build. Disarankan tetap disimpan bila workflow desain Hallmark masih digunakan.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output",
+      "type": "folder",
+      "bytes": 0,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output/design",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output/design",
+      "type": "folder",
+      "bytes": 0,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output/design/spesifikasi-desain-ui-portofolio.md",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output/design/spesifikasi-desain-ui-portofolio.md",
+      "type": "file",
+      "bytes": 28709,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output/pdf",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output/pdf",
+      "type": "folder",
+      "bytes": 0,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output/pdf/prd-web-portofolio-pribadi.md",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output/pdf/prd-web-portofolio-pribadi.md",
+      "type": "file",
+      "bytes": 50892,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "output/pdf/prd-web-portofolio-pribadi.pdf",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/output/pdf/prd-web-portofolio-pribadi.pdf",
+      "type": "file",
+      "bytes": 109089,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "profil_lengkap_riko_firnando.md",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/profil_lengkap_riko_firnando.md",
+      "type": "file",
+      "bytes": 40749,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    },
+    {
+      "path": "tambahan_konten_portofolio_riko_firnando.md",
+      "absolutePath": "/home/rikofirnando/Documents/My Projects/web-portofolio/tambahan_konten_portofolio_riko_firnando.md",
+      "type": "file",
+      "bytes": 15545,
+      "group": "source-documents",
+      "reason": "Dokumen sumber/referensi manusia, bukan dependency runtime. Sengaja diabaikan Git dan tidak diterbitkan. Disarankan tetap disimpan; bukan bagian usulan hapus teknis.",
+      "proposedDeletion": false
+    }
+  ],
+  "cleanupHistory": "cleanup-completed.json"
+}

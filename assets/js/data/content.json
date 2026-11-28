@@ -1,0 +1,3425 @@
+{
+  "ui": {
+    "nav": {
+      "id": [
+        "Beranda",
+        "Tentang",
+        "Pendidikan",
+        "Pengalaman",
+        "Keahlian",
+        "Pelatihan",
+        "Proyek",
+        "Kontak"
+      ],
+      "en": [
+        "Home",
+        "About",
+        "Education",
+        "Experience",
+        "Skills",
+        "Training",
+        "Projects",
+        "Contact"
+      ]
+    },
+    "sections": {
+      "id": [
+        "Tentang",
+        "Pendidikan",
+        "Pengalaman",
+        "Keahlian",
+        "Pelatihan \u0026 sertifikasi",
+        "Proyek pilihan",
+        "Mari terhubung"
+      ],
+      "en": [
+        "About",
+        "Education",
+        "Experience",
+        "Skills",
+        "Training \u0026 certifications",
+        "Selected projects",
+        "Let’s connect"
+      ]
+    },
+    "experienceHint": {
+      "id": "Klik untuk lihat detail",
+      "en": "Click to view details"
+    },
+    "detailClose": {
+      "id": "Tutup detail",
+      "en": "Close details"
+    },
+    "unavailable": {
+      "id": "Tautan ini belum tersedia.",
+      "en": "This link is not yet available."
+    },
+    "light": {
+      "id": "Aktifkan mode terang",
+      "en": "Switch to light mode"
+    },
+    "dark": {
+      "id": "Aktifkan mode gelap",
+      "en": "Switch to dark mode"
+    },
+    "menu": {
+      "id": "Menu",
+      "en": "Menu"
+    },
+    "back": {
+      "id": "Kembali ke atas",
+      "en": "Back to top"
+    },
+    "skip": {
+      "id": "Lewati ke konten utama",
+      "en": "Skip to main content"
+    },
+    "sample": {
+      "id": "",
+      "en": ""
+    },
+    "mainNav": {
+      "id": "Navigasi utama",
+      "en": "Main navigation"
+    },
+    "mobileNav": {
+      "id": "Navigasi mobile",
+      "en": "Mobile navigation"
+    },
+    "noJs": {
+      "id": "Konten tetap dapat dibaca. Aktifkan JavaScript untuk mengganti bahasa, tema, dan menyalin email.",
+      "en": "You can still read the content. Enable JavaScript to change language, theme, and copy email."
+    },
+    "lightName": {
+      "id": "Terang",
+      "en": "Light"
+    },
+    "darkName": {
+      "id": "Gelap",
+      "en": "Dark"
+    },
+    "language": {
+      "id": "Pilih bahasa",
+      "en": "Choose language"
+    },
+    "errorTitle": {
+      "id": "Halaman tidak ditemukan",
+      "en": "Page not found"
+    },
+    "errorDescription": {
+      "id": "Alamat ini mungkin sudah berpindah atau belum tersedia.",
+      "en": "This address may have moved or may not exist."
+    },
+    "home": {
+      "id": "Kembali ke Beranda",
+      "en": "Back to Home"
+    },
+    "errorPageTitle": {
+      "id": "404 / Halaman tidak ditemukan",
+      "en": "404 / Page not found"
+    },
+    "greeting": {
+      "id": "Halo, saya {name} 👋",
+      "en": "Hi, I’m {name} 👋"
+    },
+    "scrollExplore": {
+      "id": "Gulir untuk menjelajah",
+      "en": "Scroll to explore"
+    },
+    "ticker": {
+      "id": [
+        "Quality Assurance",
+        "Pengujian API",
+        "Integrasi sistem",
+        "Operasional TI"
+      ],
+      "en": [
+        "Quality Assurance",
+        "API testing",
+        "System integration",
+        "IT operations"
+      ]
+    },
+    "viewProjects": {
+      "id": "Lihat Proyek",
+      "en": "View Projects"
+    },
+    "downloadCv": {
+      "id": "Unduh CV",
+      "en": "Download CV"
+    },
+    "cvUnavailable": {
+      "id": "CV publik sedang disiapkan. Silakan hubungi saya melalui email untuk meminta CV.",
+      "en": "A public CV is being prepared. Please email me to request a copy."
+    },
+    "imageFallback": {
+      "id": "Ilustrasi sementara; dokumentasi pendidikan akan diperbarui",
+      "en": "Placeholder illustration; education photos will be updated"
+    },
+    "responsibilities": {
+      "id": "Tanggung Jawab",
+      "en": "Responsibilities"
+    },
+    "contributions": {
+      "id": "Kontribusi",
+      "en": "Contributions"
+    },
+    "careerTimelineTitle": {
+      "id": "Ringkasan Perjalanan Karier",
+      "en": "Career Timeline Overview"
+    },
+    "experienceDialogTitle": {
+      "id": "Detail pengalaman",
+      "en": "Experience details"
+    },
+    "experienceClose": {
+      "id": "Tutup detail pengalaman",
+      "en": "Close experience details"
+    },
+    "skillDialogTitle": {
+      "id": "Detail keahlian",
+      "en": "Skill details"
+    },
+    "trainingDialogTitle": {
+      "id": "Detail pelatihan",
+      "en": "Training details"
+    },
+    "materials": {
+      "id": "Materi dan kompetensi",
+      "en": "Topics and competencies"
+    },
+    "technology": {
+      "id": "Teknologi \u0026 Alat Pendukung",
+      "en": "Technologies \u0026 Supporting Tools"
+    },
+    "certifications": {
+      "id": "Sertifikasi",
+      "en": "Certifications"
+    },
+    "projectIntro": {
+      "id": "Proyek nyata dari pengalaman QA, Telkomsel, BRI UBS, dan deployment infrastruktur. Dokumentasi publik akan dilengkapi bertahap.",
+      "en": "Real projects from QA, Telkomsel, BRI UBS, and infrastructure-deployment experience. Public documentation will be added over time."
+    },
+    "context": {
+      "id": "Konteks",
+      "en": "Context"
+    },
+    "goal": {
+      "id": "Tujuan",
+      "en": "Goal"
+    },
+    "contribution": {
+      "id": "Kontribusi Pribadi",
+      "en": "Personal Contribution"
+    },
+    "result": {
+      "id": "Hasil",
+      "en": "Results"
+    },
+    "role": {
+      "id": "Peran",
+      "en": "Role"
+    },
+    "details": {
+      "id": "Lihat studi kasus",
+      "en": "Read case study"
+    },
+    "closeDetails": {
+      "id": "Tutup studi kasus",
+      "en": "Close case study"
+    },
+    "demo": {
+      "id": "Demo",
+      "en": "Demo"
+    },
+    "repository": {
+      "id": "Repositori",
+      "en": "Repository"
+    },
+    "documentation": {
+      "id": "Dokumentasi",
+      "en": "Documentation"
+    },
+    "sampleProject": {
+      "id": "Proyek nyata",
+      "en": "Real project"
+    },
+    "galleryTitle": {
+      "id": "Galeri",
+      "en": "Gallery"
+    },
+    "galleryViewAll": {
+      "id": "Lihat Semua Galeri",
+      "en": "View Full Gallery"
+    },
+    "galleryClose": {
+      "id": "Tutup galeri",
+      "en": "Close gallery"
+    },
+    "galleryPhoto": {
+      "id": "Lihat foto",
+      "en": "View photo"
+    },
+    "galleryPrevious": {
+      "id": "Foto sebelumnya",
+      "en": "Previous photo"
+    },
+    "galleryNext": {
+      "id": "Foto berikutnya",
+      "en": "Next photo"
+    },
+    "galleryPreview": {
+      "id": "Dokumentasi kegiatan dan perjalanan profesional",
+      "en": "Professional activity and journey documentation"
+    },
+    "galleryIntro": {
+      "id": "Koleksi dokumentasi kegiatan, pembelajaran, dan pekerjaan teknis.",
+      "en": "A collection of activity, learning, and technical-work documentation."
+    },
+    "galleryEmpty": {
+      "id": "Belum ada dokumentasi galeri.",
+      "en": "No gallery documentation yet."
+    },
+    "galleryImageFallback": {
+      "id": "Dokumentasi visual belum tersedia",
+      "en": "Visual documentation is not available"
+    },
+    "contactIntro": {
+      "id": "Terhubung melalui sepuluh kanal kontak dan media sosial yang tersedia.",
+      "en": "Connect through the ten available contact and social-media channels."
+    },
+    "contactMe": {
+      "id": "Hubungi Saya",
+      "en": "Contact Me"
+    },
+    "copy": {
+      "id": "Salin email",
+      "en": "Copy email"
+    },
+    "copied": {
+      "id": "Alamat email berhasil disalin.",
+      "en": "Email address copied."
+    },
+    "copyFailed": {
+      "id": "Belum bisa menyalin otomatis. Pilih dan salin alamat email secara manual.",
+      "en": "Automatic copying is unavailable. Select and copy the email manually."
+    },
+    "copying": {
+      "id": "Menyalin…",
+      "en": "Copying…"
+    },
+    "contactSample": {
+      "id": "",
+      "en": ""
+    }
+  },
+  "sampleContent": false,
+  "cvUrl": "",
+  "cvAvailable": false,
+  "site": {
+    "url": "https://learnwithriko.my.id/",
+    "image": "https://learnwithriko.my.id/assets/images/social-preview.png",
+    "keywords": {
+      "id": "Riko Firnando, QA Integrator, Quality Assurance, Manual Testing, Automation Testing, Portofolio, Tangerang",
+      "en": "Riko Firnando, QA Integrator, Quality Assurance, Manual Testing, Automation Testing, Portfolio, Tangerang"
+    },
+    "title": {
+      "id": "Riko Firnando — QA Integrator",
+      "en": "Riko Firnando — QA Integrator"
+    },
+    "description": {
+      "id": "Portofolio Riko Firnando: QA Integrator, manual dan automation testing, operasional TI, administrasi sistem, dan jaringan.",
+      "en": "Riko Firnando’s portfolio: QA integration, manual and automation testing, IT operations, system administration, and networking."
+    }
+  },
+  "profile": {
+    "name": "Riko Firnando",
+    "fullName": {
+      "id": "Riko Firnando, S.Kom., Amd.Kom. | MTCNA, MTCRE, DCNA, OCNA",
+      "en": "Riko Firnando, S.Kom., Amd.Kom. | MTCNA, MTCRE, DCNA, OCNA"
+    },
+    "academicName": {
+      "id": "Riko Firnando, S.Kom., Amd.Kom.",
+      "en": "Riko Firnando, S.Kom., Amd.Kom."
+    },
+    "credentials": {
+      "id": "MTCNA, MTCRE, DCNA, OCNA",
+      "en": "MTCNA, MTCRE, DCNA, OCNA"
+    },
+    "initials": "RF",
+    "photo": "",
+    "photoAlt": {
+      "id": "Foto profil Riko Firnando",
+      "en": "Portrait of Riko Firnando"
+    },
+    "location": {
+      "id": "Tangerang, Banten",
+      "en": "Tangerang, Banten"
+    },
+    "role": {
+      "id": "QA Integrator - Manual \u0026 Automation Tester",
+      "en": "QA Integrator - Manual \u0026 Automation Tester"
+    },
+    "bio": {
+      "id": "Memiliki lebih dari 3 tahun pengalaman profesional di IT Quality Assurance dan Operations, berkontribusi pada berbagai proyek Telkomsel dan Telkomsel Tender Hackathon, serta 1 tahun sebagai QA Integrator untuk proyek BRI Universal Biller System (UBS).",
+      "en": "Over 3 years of professional experience in IT Quality Assurance and Operations, contributing to Telkomsel projects and the Telkomsel Tender Hackathon, plus 1 year as a QA Integrator for BRI’s Universal Biller System (UBS)."
+    },
+    "footer": {
+      "id": "Tangerang, Banten / Quality Assurance \u0026 Operasional TI",
+      "en": "Tangerang, Banten / Quality Assurance \u0026 IT Operations"
+    },
+    "photoCaption": {
+      "id": "QA Integrator – Manual \u0026 Automation Tester",
+      "en": "QA Integrator – Manual \u0026 Automation Tester"
+    },
+    "languages": {
+      "id": [
+        "English (Professional Working)",
+        "Indonesian (Native or Bilingual)"
+      ],
+      "en": [
+        "English (Professional Working)",
+        "Indonesian (Native or Bilingual)"
+      ]
+    },
+    "email": "rikofirnando73@yahoo.com"
+  },
+  "about": [
+    {
+      "title": {
+        "id": "Professional Summary",
+        "en": "Professional Summary"
+      },
+      "text": {
+        "id": [
+          "Saya memiliki lebih dari 3 tahun pengalaman profesional di IT Quality Assurance dan Operations, berkontribusi pada berbagai proyek Telkomsel dan berpartisipasi dalam Telkomsel Tender Hackathon. Selain itu, saya memiliki 1 tahun pengalaman sebagai QA Integrator untuk proyek BRI Universal Biller System (UBS).",
+          "Keahlian saya mencakup Manual dan Automation Testing, kemampuan menganalisis dan memahami dokumentasi teknis seperti Low-Level Design (LLD), IFA, dan High-Level Design (HLD). Saya berpengalaman menyusun Test Plan dan Test Case, melakukan exploratory dan happy-path testing, mengeksekusi skenario pengujian, serta mendukung UT, SIT, UAT, Regression, dan E2E Testing.",
+          "Saya juga terbiasa menyiapkan dokumentasi pengujian terstruktur, mengidentifikasi dan melaporkan defect, menganalisis hasil pengujian, serta berkolaborasi dengan tim lintas fungsi untuk memastikan kualitas aplikasi, keandalan sistem, dan integrasi yang seamless."
+        ],
+        "en": [
+          "I have over 3 years of professional experience in IT Quality Assurance and Operations, contributing to Telkomsel projects and participating in the Telkomsel Tender Hackathon. I also have 1 year of experience as a QA Integrator for BRI’s Universal Biller System (UBS).",
+          "My expertise includes Manual and Automation Testing and analyzing technical documentation such as Low-Level Design (LLD), IFA, and High-Level Design (HLD). I prepare Test Plans and Test Cases, perform exploratory and happy-path testing, execute test scenarios, and support UT, SIT, UAT, Regression, and E2E Testing.",
+          "I also prepare structured test documentation, identify and report defects, analyze test results, and collaborate with cross-functional teams to ensure application quality, system reliability, and seamless integration."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Hobi \u0026 Minat Belajar",
+        "en": "Hobbies \u0026 Learning Interests"
+      },
+      "text": {
+        "id": [
+          "Saya tertarik pada olahraga, khususnya tenis meja, serta jogging, berlari, dan bersepeda. Tenis meja adalah olahraga favorit karena menyenangkan dan menantang.",
+          "Saya senang mengeksplorasi dan mempelajari hal-hal baru. Saya memanfaatkan waktu luang untuk meningkatkan pengetahuan dan keterampilan dengan gaya belajar terstruktur: mendalami satu bidang hingga menguasainya sebelum beralih ke hal baru."
+        ],
+        "en": [
+          "I enjoy sports, especially table tennis, as well as jogging, running, and cycling. Table tennis is my favorite because it is fun and challenging.",
+          "I enjoy exploring and learning new things. I use my free time to improve my knowledge and skills through structured learning: mastering one area before moving to a new one."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Interested in / Target Roles",
+        "en": "Interested in / Target Roles"
+      },
+      "text": {
+        "id": [
+          "IT Quality Assurance",
+          "QA Automation Engineer",
+          "QA Engineer / QA Analyst",
+          "Manual Tester",
+          "IT Operations",
+          "DevOps Engineer",
+          "System Administrator"
+        ],
+        "en": [
+          "IT Quality Assurance",
+          "QA Automation Engineer",
+          "QA Engineer / QA Analyst",
+          "Manual Tester",
+          "IT Operations",
+          "DevOps Engineer",
+          "System Administrator"
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Bahasa",
+        "en": "Languages"
+      },
+      "text": {
+        "id": [
+          "English (Professional Working)",
+          "Indonesian (Native or Bilingual)"
+        ],
+        "en": [
+          "English (Professional Working)",
+          "Indonesian (Native or Bilingual)"
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Domisili",
+        "en": "Location"
+      },
+      "text": {
+        "id": "Tangerang, Banten",
+        "en": "Tangerang, Banten"
+      }
+    }
+  ],
+  "education": [
+    {
+      "institution": "Politeknik Elektronika Negeri Surabaya (PENS)",
+      "degree": {
+        "id": "Program Pembelajaran Jarak Jauh (Diploma 3)",
+        "en": "Distance Learning Program (Three-year diploma)"
+      },
+      "major": {
+        "id": "Teknik Informatika",
+        "en": "Informatics"
+      },
+      "period": {
+        "id": "September 2020 – Agustus 2024",
+        "en": "September 2020 – August 2024"
+      },
+      "description": {
+        "id": [
+          "IPK: 3,47.",
+          "Mengikuti perkuliahan, mengambil pelatihan online, dan mengisi waktu dengan tenis meja.",
+          "Kuliah kedua di PENS mengambil jurusan Program Jarak Jauh Teknik Informatika tingkat Diploma 3 di Sub Kampus SMK IPTEK Tangerang Selatan tahun 2020 hingga lulus dengan Beasiswa KIP."
+        ],
+        "en": [
+          "GPA: 3.47.",
+          "Attended lectures, took online training, and spent free time playing table tennis.",
+          "My second degree was the Informatics distance-learning Diploma 3 program at the SMK IPTEK Tangerang Selatan subcampus, completed from 2020 to graduation with a KIP scholarship."
+        ]
+      },
+      "photoGallery": true,
+      "photos": [
+        {
+          "id": "pens-photo-1",
+          "image": "",
+          "caption": {
+            "id": "Dokumentasi foto belum tersedia",
+            "en": "Education photo documentation pending"
+          },
+          "featured": true
+        }
+      ]
+    },
+    {
+      "institution": "Universitas Pramita Indonesia (UNPRI)",
+      "degree": {
+        "id": "Teknik Informatika (Strata 1 / S1)",
+        "en": "Informatics (Bachelor’s degree)"
+      },
+      "major": {
+        "id": "Kelas reguler malam",
+        "en": "Regular evening class"
+      },
+      "period": {
+        "id": "September 2019 – Juli 2024",
+        "en": "September 2019 – July 2024"
+      },
+      "description": {
+        "id": [
+          "IPK: 3,50.",
+          "Barisan Islam Dunia Kampus (BIDIK).",
+          "Himpunan Mahasiswa Informatika (HMIF).",
+          "Pernah menjadi asisten dosen (AsDos) lab komputer.",
+          "Kuliah pertama di UNPRI mengambil jurusan Teknik Informatika jenjang S1 kelas reguler malam dengan sebagian beasiswa di semester tiga."
+        ],
+        "en": [
+          "GPA: 3.50.",
+          "Barisan Islam Dunia Kampus (BIDIK) student organization.",
+          "Informatics Student Association (HMIF).",
+          "Served as a computer laboratory teaching assistant.",
+          "My first degree was Informatics at UNPRI in the regular evening class, with a partial scholarship in the third semester."
+        ]
+      },
+      "photoGallery": true,
+      "photos": [
+        {
+          "id": "unpri-photo-1",
+          "image": "",
+          "caption": {
+            "id": "Dokumentasi foto belum tersedia",
+            "en": "Education photo documentation pending"
+          },
+          "featured": true
+        }
+      ]
+    },
+    {
+      "institution": "SMK Prima Bakti",
+      "degree": {
+        "id": "Sekolah Menengah Kejuruan",
+        "en": "Vocational high school"
+      },
+      "major": {
+        "id": "Teknik Komputer Jaringan",
+        "en": "Computer and Network Engineering"
+      },
+      "period": {
+        "id": "Agustus 2017 – Agustus 2019",
+        "en": "August 2017 – August 2019"
+      },
+      "description": {
+        "id": [
+          "OSIS sebagai seksi kebangsaan, Karate, Klub Bahasa Inggris (English Club), dan Musik.",
+          "Terkadang menyampaikan pidato dalam bahasa Inggris pada upacara pengibaran bendera setiap hari Senin.",
+          "Mengikuti lomba pidato berbahasa Inggris tahun 2019 di INSAN Pembangunan.",
+          "Mengikuti Lomba Keterampilan Siswa (LKS) IT Network System Administration 2019 di SMK Miftahul Jannah Curug.",
+          "Meraih juara 3 lomba Karate INKAI tingkat se-Kabupaten Tangerang."
+        ],
+        "en": [
+          "Student council nationality section, Karate, English Club, and Music.",
+          "Occasionally delivered English speeches during Monday flag ceremonies.",
+          "Joined the 2019 English speech competition at INSAN Pembangunan.",
+          "Joined the 2019 IT Network System Administration Student Skills Competition at SMK Miftahul Jannah Curug.",
+          "Won third place in the INKAI Karate competition across Tangerang Regency."
+        ]
+      },
+      "photoGallery": true,
+      "photos": [
+        {
+          "id": "smk-prima-bakti-photo-1",
+          "image": "",
+          "caption": {
+            "id": "Dokumentasi foto belum tersedia",
+            "en": "Education photo documentation pending"
+          },
+          "featured": true
+        }
+      ]
+    },
+    {
+      "institution": "SMP Darussalam Panongan",
+      "degree": {
+        "id": "Sekolah Menengah Pertama",
+        "en": "Junior high school"
+      },
+      "major": {
+        "id": "Pendidikan umum",
+        "en": "General education"
+      },
+      "period": {
+        "id": "2013 – 2017",
+        "en": "2013 – 2017"
+      },
+      "description": {
+        "id": [
+          "Mengikuti kegiatan ekstrakurikuler Pencak Silat.",
+          "Di luar sekolah mengikuti beladiri Taekwondo."
+        ],
+        "en": [
+          "Participated in Pencak Silat extracurricular activities.",
+          "Practiced Taekwondo outside school."
+        ]
+      },
+      "photos": []
+    },
+    {
+      "institution": "SDN Mekar Bakti 1",
+      "degree": {
+        "id": "Sekolah Dasar",
+        "en": "Primary school"
+      },
+      "major": {
+        "id": "Pendidikan dasar",
+        "en": "Primary education"
+      },
+      "period": {
+        "id": "2007 – 2013",
+        "en": "2007 – 2013"
+      },
+      "description": {
+        "id": "Pendidikan dasar di SDN Mekar Bakti 1.",
+        "en": "Primary education at SDN Mekar Bakti 1."
+      },
+      "photos": []
+    }
+  ],
+  "educationUi": {
+    "title": {
+      "id": "Dokumentasi pendidikan",
+      "en": "Education photos"
+    },
+    "intro": {
+      "id": "Seluruh foto dari jenjang ini. Pilih foto untuk memperbesar.",
+      "en": "All photos from this school. Select a photo to enlarge it."
+    },
+    "preview": {
+      "id": "Foto pendidikan",
+      "en": "Education photo"
+    },
+    "photo": {
+      "id": "Foto pendidikan",
+      "en": "Education photo"
+    },
+    "unavailable": {
+      "id": "Dokumentasi pendidikan belum tersedia",
+      "en": "Education photo is not yet available"
+    },
+    "emptyFeatured": {
+      "id": "Belum ada foto pilihan.",
+      "en": "No featured photos yet."
+    },
+    "empty": {
+      "id": "Belum ada foto pendidikan.",
+      "en": "No education photos yet."
+    },
+    "viewAll": {
+      "id": "Lihat semua foto pendidikan",
+      "en": "View all education photos"
+    },
+    "open": {
+      "id": "Buka koleksi foto pendidikan",
+      "en": "Open education photo collection"
+    },
+    "enlarge": {
+      "id": "Perbesar foto",
+      "en": "Enlarge photo"
+    },
+    "close": {
+      "id": "Tutup",
+      "en": "Close"
+    },
+    "previous": {
+      "id": "Foto sebelumnya",
+      "en": "Previous photo"
+    },
+    "next": {
+      "id": "Foto berikutnya",
+      "en": "Next photo"
+    }
+  },
+  "experience": [
+    {
+      "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
+      "role": {
+        "id": "KPPS 3 SiRekap Operator",
+        "en": "KPPS 3 SiRekap Operator"
+      },
+      "start": "2024-11",
+      "period": {
+        "id": "November 2024",
+        "en": "November 2024"
+      },
+      "description": {
+        "id": [
+          "Periode: November 2024",
+          "Kegiatan: Pemilihan Gubernur dan Wakil Gubernur, Bupati dan Wakil Bupati, serta Walikota dan Wakil Walikota Tahun 2024",
+          "Tanggal Pelaksanaan: 27 November 2024",
+          "Lokasi: TPS 17, Panongan, Kabupaten Tangerang, Banten"
+        ],
+        "en": [
+          "Period: November 2024",
+          "Event: 2024 Elections for Governors and Deputy Governors, Regents and Deputy Regents, and Mayors and Deputy Mayors",
+          "Event Date: 27 November 2024",
+          "Location: Polling Station (TPS) 17, Panongan, Tangerang Regency, Banten"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Merancang, membuat, dan memasang berbagai papan penanda serta informasi operasional TPS, meliputi area KPPS, bilik suara, kotak suara, meja tinta, Panwas TPS, saksi, Linmas, jalur masuk dan keluar, area pendaftaran, ruang tunggu pemilih, papan informasi, serta tanda peringatan dan larangan.",
+          "Menempatkan dan memasang hasil desain papan informasi serta penanda pada meja, dinding, dan area strategis lainnya di lingkungan TPS.",
+          "Menyiapkan, menulis, dan memeriksa surat suara sebelum diserahkan kepada pemilih sesuai prosedur pemungutan suara.",
+          "Melayani pemilih serta mengatur pemanggilan pemilih secara bergiliran untuk menggunakan hak pilihnya di bilik suara.",
+          "Melakukan registrasi dan pendataan saksi, Pengawas Tempat Pemungutan Suara (PTPS), serta Panitia Pemungutan Suara (PPS) melalui aplikasi SiRekap.",
+          "Mendokumentasikan dan menginput data kehadiran pemilih melalui aplikasi SiRekap.",
+          "Menyiapkan, menyusun, dan mengisi dokumen hasil penghitungan suara Model C.Hasil KWK dan Model C.Hasil Salinan KWK untuk pemilihan Gubernur dan Bupati.",
+          "Menggandakan dokumen Model C.Hasil Salinan KWK untuk didistribusikan kepada saksi, Pengawas TPS (PTPS), dan PPS.",
+          "Melaksanakan pembukaan, pemeriksaan, dan penghitungan surat suara yang telah digunakan dalam pemungutan suara.",
+          "Mendokumentasikan seluruh rangkaian kegiatan pemungutan dan penghitungan suara selama pelaksanaan Pilkada.",
+          "Menyusun dan mencatat laporan biaya operasional serta administrasi pertanggungjawaban penyelenggaraan Pilkada.",
+          "Menyiapkan, menulis, dan melengkapi berbagai dokumen administrasi serta berkas pendukung yang dibutuhkan selama kegiatan pemilihan.",
+          "Mendistribusikan undangan pemilihan kepada warga di wilayah tugas, pada H-1 dan H-2 sebelum pelaksanaan Pilkada."
+        ],
+        "en": [
+          "Designed, created, and installed polling-station signs and operational information boards for the KPPS area, voting booths, ballot boxes, ink desk, polling-station supervisors, witnesses, Linmas community protection officers, entrances and exits, registration area, voter waiting area, information boards, and warning and prohibition signs.",
+          "Positioned and installed the designed information boards and signs on tables, walls, and other strategic locations throughout the polling station.",
+          "Prepared, completed, and checked ballot papers before handing them to voters in accordance with voting procedures.",
+          "Assisted voters and called them in turn to exercise their voting rights in the voting booths.",
+          "Registered and recorded witnesses, polling-station supervisors (PTPS), and Voting Committees (PPS) through the SiRekap application.",
+          "Documented and entered voter attendance data through the SiRekap application.",
+          "Prepared, organized, and completed Model C.Hasil KWK and Model C.Hasil Salinan KWK vote-counting result documents for the gubernatorial and regency elections.",
+          "Duplicated Model C.Hasil Salinan KWK documents for distribution to witnesses, polling-station supervisors (PTPS), and PPS.",
+          "Opened, inspected, and counted ballot papers used in the election.",
+          "Documented the entire voting and vote-counting process during the regional elections (Pilkada).",
+          "Prepared and recorded operating-expense reports and accountability administration for the regional elections.",
+          "Prepared, completed, and finalized the administrative documents and supporting files required throughout the election activities.",
+          "Distributed election invitations to residents in the assigned area one and two days before the regional elections."
+        ]
+      }
+    },
+    {
+      "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
+      "role": {
+        "id": "KPPS 3 Si Rekap Operator",
+        "en": "KPPS 3 Si Rekap Operator"
+      },
+      "start": "2024-01",
+      "period": {
+        "id": "Januari 2024 – Februari 2024",
+        "en": "January 2024 – February 2024"
+      },
+      "description": {
+        "id": [
+          "Periode: Januari 2024 – Februari 2024",
+          "Kegiatan: Pemilihan Presiden dan Wakil Presiden, DPR, DPD, DPRD Provinsi dan DPRD Kabupaten/Kota yang diselenggarakan pada tanggal 14 Februari 2024.",
+          "Lokasi: TPS 34, Panongan, Kabupaten Tangerang, Banten."
+        ],
+        "en": [
+          "Period: January 2024 – February 2024",
+          "Event: Elections for the President and Vice President, the House of Representatives (DPR), the Regional Representative Council (DPD), Provincial Houses of Representatives (DPRD), and Regency/City Houses of Representatives (DPRD), held on 14 February 2024.",
+          "Location: Polling Station (TPS) 34, Panongan, Tangerang Regency, Banten."
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Menandatangani surat Daftar Pemilih Tetap (DPT).",
+          "Mengkategorikan surat Daftar Pemilih Tetap (DPT) ke dalam keluarga masing-masing.",
+          "Membagikan surat Daftar Pemilih Tetap (DPT) ke setiap rumah.",
+          "Mengelola daftar hadir DPT, DPTB, dan DPK.",
+          "Menyiapkan keperluan Alat Tulis Kantor (ATK).",
+          "Menyusun surat dan dokumentasi Surat Pertanggungjawaban (SPJ).",
+          "Merancang penamaan meja KPPS.",
+          "Menulis surat suara untuk Presiden \u0026 Wakil Presiden, DPR RI, DPD, DPRD Provinsi Banten, dan DPRD Kab/Kota Tangerang.",
+          "Mengikuti pelantikan, dilantik sebagai KPPS, dan mengikuti bimbingan teknis sebelum pemilu serta tata cara penggunaan aplikasi SiRekap.",
+          "Melakukan menghitung dan mencatat jalannya pemungutan suara dengan teliti.",
+          "Mendaftarkan Saksi, PPS, dan PTPS.",
+          "Memasukkan dan memfoto bukti surat suara (Scan Form C-Hasil 5 jenis pemilihan) ke dalam aplikasi SiRekap, serta melakukan crosscheck hasil perhitungan suara dari aplikasi tersebut.",
+          "Mencetak hasil masing-masing dari 7 surat suara, mulai dari PPWP, DPR RI, DPD, DPRD Provinsi Banten, hingga DPRD Kab/Kota Tangerang, dan melaporkannya, untuk diberikan kepada saksi dan pengawas TPS.",
+          "Memastikan proses pemilihan berjalan lancar."
+        ],
+        "en": [
+          "Signed Permanent Voter List (DPT) documents.",
+          "Grouped Permanent Voter List (DPT) documents by household.",
+          "Distributed Permanent Voter List (DPT) documents to each household.",
+          "Managed attendance lists for permanent voters (DPT), additional voters (DPTB), and special-category voters (DPK).",
+          "Prepared office stationery and supplies (ATK).",
+          "Prepared letters and supporting documentation for the accountability report (SPJ).",
+          "Designed KPPS desk labels.",
+          "Completed ballot papers for the President and Vice President, the national House of Representatives (DPR RI), the Regional Representative Council (DPD), the Banten Provincial House of Representatives (DPRD), and the Tangerang Regency/City House of Representatives (DPRD).",
+          "Attended the inauguration, was sworn in as a KPPS member, and completed pre-election technical guidance, including instructions for using the SiRekap application.",
+          "Carefully counted and recorded the voting proceedings.",
+          "Registered witnesses, PPS, and PTPS.",
+          "Entered and photographed ballot evidence (scans of Form C-Hasil for five types of election) in the SiRekap application and cross-checked the vote-counting results produced by the application.",
+          "Printed and reported the results for each of the seven ballot papers, covering the presidential election (PPWP), DPR RI, DPD, Banten Provincial DPRD, and Tangerang Regency/City DPRD, for distribution to witnesses and polling-station supervisors.",
+          "Ensured that the election process ran smoothly."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Mediterania 1 Bougenvile - K887)",
+        "en": "Field Engineer (Alfamart Mediterania 1 Bougenvile - K887)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Lokasi: Apartemen Mediterania Garden 1, Tanjung Duren Selatan",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 31 Desember 2023",
+          "Kode Toko: K887",
+          "Lokasi Proyek: Alfamart Mediterania 1 Bougenvile"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Location: Mediterania Garden 1 Apartments, Tanjung Duren Selatan",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 31 December 2023",
+          "Store Code: K887",
+          "Project Location: Alfamart Mediterania 1 Bougenvile"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan pemeriksaan dan melengkapi dokumentasi pekerjaan yang sebelumnya belum terselesaikan oleh rekan teknisi lain untuk memastikan kelengkapan laporan proyek."
+        ],
+        "en": [
+          "Reviewed and completed work documentation left unfinished by other technicians to ensure that project reports were complete."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Pademangan 18 - KE51)",
+        "en": "Field Engineer (Alfamart Pademangan 18 - KE51)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Lokasi: Pademangan Timur, Jakarta Utara",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 31 Desember 2023",
+          "Kode Toko: KE51",
+          "Lokasi Proyek: Alfamart Pademangan 18"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Location: Pademangan Timur, North Jakarta",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 31 December 2023",
+          "Store Code: KE51",
+          "Project Location: Alfamart Pademangan 18"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Berkolaborasi dalam melakukan pemasangan antena eksternal untuk mendukung penerimaan sinyal jaringan.",
+          "Melakukan pengujian kualitas koneksi internet, meliputi kecepatan akses, respons ping, dan mekanisme WAN failover untuk memastikan konektivitas jaringan berjalan dengan baik.",
+          "Melakukan dokumentasi aktivitas dan hasil pekerjaan sebagai bagian dari laporan penyelesaian proyek."
+        ],
+        "en": [
+          "Collaborated on the installation of an external antenna to support network signal reception.",
+          "Tested internet connection quality, including access speed, ping response, and the WAN failover mechanism, to ensure reliable network connectivity.",
+          "Documented work activities and results as part of the project completion report."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Jl. Bendungan Jatiluhur - KE86)",
+        "en": "Field Engineer (Alfamart Jl. Bendungan Jatiluhur - KE86)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 16 Desember 2023",
+          "Kode Toko: KE86",
+          "Lokasi Proyek: Alfamart Jl. Bendungan Jatiluhur"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 16 December 2023",
+          "Store Code: KE86",
+          "Project Location: Alfamart Jl. Bendungan Jatiluhur"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat infrastruktur jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk memudahkan identifikasi perangkat.",
+          "Memasang serta menghubungkan kabel UTP sesuai dengan topologi jaringan yang telah ditentukan.",
+          "Melakukan penataan dan pengelolaan perangkat jaringan beserta kabel dan adaptor agar instalasi terlihat rapi dan terorganisasi.",
+          "Menyusun dokumentasi hasil pekerjaan, termasuk dokumentasi User Acceptance Test (UAT) dan Berita Acara Instalasi (BAI)."
+        ],
+        "en": [
+          "Installed network infrastructure equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to facilitate equipment identification.",
+          "Installed and connected UTP cables according to the specified network topology.",
+          "Organized and managed network equipment, cables, and adapters to keep the installation tidy and orderly.",
+          "Prepared work-result documentation, including User Acceptance Test (UAT) records and the installation completion report (Berita Acara Instalasi/BAI)."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Central Park Amadine - K981)",
+        "en": "Field Engineer (Alfamart Central Park Amadine - K981)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 16 Desember 2023",
+          "Kode Toko: K981",
+          "Lokasi Proyek: Alfamart Central Park Amadine"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 16 December 2023",
+          "Store Code: K981",
+          "Project Location: Alfamart Central Park Amadine"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat infrastruktur jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk mempermudah identifikasi perangkat.",
+          "Melakukan pemasangan serta pengaturan jalur kabel UTP berdasarkan topologi jaringan yang telah ditentukan.",
+          "Menata dan merapikan seluruh perangkat jaringan, termasuk modem/router 4G LTE, firewall, switch, access point (AP), kabel UTP, serta adaptor.",
+          "Melakukan dokumentasi seluruh aktivitas pekerjaan, termasuk pengujian User Acceptance Test (UAT) dan penyusunan Berita Acara Instalasi (BAI)."
+        ],
+        "en": [
+          "Installed network infrastructure equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to simplify equipment identification.",
+          "Installed and routed UTP cables based on the specified network topology.",
+          "Organized and tidied all network equipment, including 4G LTE modems/routers, the firewall, switch, access point (AP), UTP cables, and adapters.",
+          "Documented all work activities, including User Acceptance Test (UAT) testing and preparation of the installation completion report (Berita Acara Instalasi/BAI)."
+        ]
+      }
+    },
+    {
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer (Alfamart Perempatan Tapos - TH26)",
+        "en": "Field Engineer (Alfamart Perempatan Tapos - TH26)"
+      },
+      "start": "2023-12",
+      "period": {
+        "id": "Desember 2023",
+        "en": "December 2023"
+      },
+      "description": {
+        "id": [
+          "Perusahaan: PT Anagata Cipta Teknologi",
+          "Posisi: Field Engineer",
+          "Periode: Desember 2023",
+          "Nama Proyek: Instalasi, Aktivasi, dan Migrasi SD-WAN Telkomsel Alfamart",
+          "Tanggal Pelaksanaan: 11 Desember 2023",
+          "Kode Toko: TH26",
+          "Lokasi Proyek: Alfamart Perempatan Tapos"
+        ],
+        "en": [
+          "Company: PT Anagata Cipta Teknologi",
+          "Position: Field Engineer",
+          "Period: December 2023",
+          "Project Name: Installation, Activation, and Migration of Telkomsel SD-WAN for Alfamart",
+          "Event Date: 11 December 2023",
+          "Store Code: TH26",
+          "Project Location: Alfamart Perempatan Tapos"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi perangkat pendukung jaringan, meliputi terminal listrik, 2 unit modem/router WiFi 4G LTE Teltonika RUT200 untuk koneksi WAN failover, 1 unit firewall FortiGate 40F, 1 unit access point WiFi Teltonika TAP100, dan 1 unit switch TP-Link LS1005.",
+          "Melakukan pelabelan pada setiap kabel UTP dan adaptor untuk mempermudah identifikasi perangkat.",
+          "Melakukan instalasi dan penataan kabel UTP sesuai dengan topologi jaringan yang telah ditentukan.",
+          "Menata dan merapikan seluruh perangkat jaringan, termasuk modem/router 4G LTE, firewall, switch, access point (AP), kabel UTP, serta adaptor.",
+          "Melakukan dokumentasi User Acceptance Test (UAT) dan menyusun Berita Acara Instalasi (BAI) sebagai laporan penyelesaian pekerjaan.",
+          "Berkolaborasi dengan rekan kerja, Faqih, dalam melakukan pemasangan antena eksternal."
+        ],
+        "en": [
+          "Installed supporting network equipment, including a power strip, two Teltonika RUT200 4G LTE WiFi modems/routers for WAN failover, one FortiGate 40F firewall, one Teltonika TAP100 WiFi access point, and one TP-Link LS1005 switch.",
+          "Labeled every UTP cable and adapter to simplify equipment identification.",
+          "Installed and routed UTP cables according to the specified network topology.",
+          "Organized and tidied all network equipment, including 4G LTE modems/routers, the firewall, switch, access point (AP), UTP cables, and adapters.",
+          "Documented the User Acceptance Test (UAT) and prepared the installation completion report (Berita Acara Instalasi/BAI) as the work completion report.",
+          "Collaborated with colleague Faqih to install an external antenna."
+        ]
+      }
+    },
+    {
+      "company": "Manusia Edu Tech",
+      "role": {
+        "id": "Moderator Pelatihan",
+        "en": "Training Moderator"
+      },
+      "start": "2023-07",
+      "period": {
+        "id": "Juli 2023 – September 2023 (3 bulan)",
+        "en": "July 2023 – September 2023 (3 months)"
+      },
+      "description": {
+        "id": [
+          "Posisi: Moderator Pelatihan",
+          "Periode: Juli 2023 – September 2023 (3 bulan)",
+          "Bersama: Muhammad Ivan Chriana (Pendiri Manusia Edu Tech)"
+        ],
+        "en": [
+          "Position: Training Moderator",
+          "Period: July 2023 – September 2023 (3 months)",
+          "With: Muhammad Ivan Chriana (Founder of Manusia Edu Tech)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Membentuk dan menyediakan kelompok komunikasi bagi peserta pelatihan untuk mendukung koordinasi selama kegiatan berlangsung.",
+          "Mengelola dan memantau aktivitas kelompok peserta selama periode pelatihan.",
+          "Membuat tautan singkat (short link) untuk memudahkan akses peserta terhadap materi dan kebutuhan pelatihan, meliputi slide presentasi, modul, rekaman video, tautan Zoom, sesi tanya jawab (Q\u0026A), pre-test, dan post-test.",
+          "Membuka dan menyambut peserta pada awal sesi pelatihan, serta mengarahkan peserta untuk mengerjakan pre-test sebelum materi dimulai dan post-test setelah pelatihan selesai.",
+          "Menggantikan pembicara yang berhalangan hadir dengan mengambil alih dan menyampaikan materi selama sesi pelatihan berlangsung.",
+          "Mengkoordinasikan sesi dokumentasi bersama peserta pada akhir kegiatan pelatihan.",
+          "Mengingatkan peserta terkait jadwal dan waktu pelaksanaan pelatihan agar kegiatan berlangsung sesuai agenda yang telah ditentukan."
+        ],
+        "en": [
+          "Created and provided communication groups for training participants to support coordination throughout the program.",
+          "Managed and monitored participant group activities throughout the training period.",
+          "Created short links to help participants access training materials and resources, including presentation slides, modules, video recordings, Zoom links, question-and-answer (Q\u0026A) sessions, pre-tests, and post-tests.",
+          "Opened training sessions and welcomed participants, directing them to complete the pre-test before instruction began and the post-test after the training ended.",
+          "Filled in for unavailable speakers by taking over and delivering the training material during the session.",
+          "Coordinated a documentation session with participants at the end of the training activities.",
+          "Reminded participants of training dates and times to keep activities aligned with the planned agenda."
+        ]
+      }
+    },
+    {
+      "company": "PT Thaha Digital Solusindo",
+      "role": {
+        "id": "Junior Staff System Engineer",
+        "en": "Junior Staff System Engineer"
+      },
+      "start": "2018-01",
+      "period": {
+        "id": "November 2022 - Juni 2023 (8 bulan)",
+        "en": "November 2022 – June 2023 (8 months)"
+      },
+      "responsibilities": {
+        "id": [
+          "Memantau laporan transaksi inbound dan outbound harian, mengumpulkan serta merekonsiliasi data transaksi, dan memastikan tidak terdapat kesenjangan data (GAP). Memeriksa file inbound serta memberikan remark apabila ditemukan ketidaklengkapan Transaction Data Record (TDR).",
+          "Mengambil dan mengolah data BI Handler yang berisi informasi kode kesalahan (error code) harian.",
+          "Menggunakan Grafana untuk memantau transaksi per site, performa transaksi, response time, success rate, business error, system error, performa infrastruktur, serta ketersediaan layanan harian.",
+          "Menggunakan Dynatrace untuk memantau kesehatan server, meliputi penggunaan CPU, disk, memori, dan network traffic, serta memantau response time, disk latency, performa database, dan service availability.",
+          "Mengoperasikan Red Hat Enterprise Linux Server 7.6 menggunakan perintah CLI, meliputi alias, administrasi sistem, manipulasi file, dan konfigurasi jaringan.",
+          "Melakukan instalasi dan konfigurasi MikroTik RB750Gr3 di lingkungan kantor, meliputi IP Address, Routing, DHCP Server, DNS Server, Load Balancing, Failover, Port Forwarding, serta pengujian konektivitas jaringan.",
+          "Melakukan konfigurasi TP-Link sebagai Wireless Access Point (AP).",
+          "Melakukan investigasi transaksi dengan menelusuri status error code dan Transaction ID (TRXID) berdasarkan nomor pelanggan.",
+          "Melakukan instalasi dan konfigurasi printer pada komputer pengguna, pemasangan telepon analog, serta pengujian fungsi cetak dan panggilan telepon.",
+          "Menjalankan query MySQL dan Oracle SQL (migrasi database) untuk mengambil, menghitung, dan membuat rekapitulasi data transaksi berdasarkan kriteria tanggal tertentu beserta detail record-nya.",
+          "Melakukan simulasi dan pengujian API untuk memastikan endpoint berjalan dengan baik tanpa kesalahan.",
+          "Melaksanakan pengujian sistem: Pentest Sanity Test, Unit Testing (UT), User Acceptance Testing (UAT), dan System Integration Testing (SIT).",
+          "Mendokumentasikan API pada setiap server, termasuk endpoint, alamat IP tujuan, dan port yang digunakan.",
+          "Melakukan perubahan tipe data (Change Data Type) sebagai bagian dari proses migrasi database.",
+          "Melakukan setup dan konfigurasi komputer server Dell untuk mendukung kebutuhan operasional.",
+          "Menyusun dokumentasi pekerjaan, aktivitas operasional, dan hasil pelaksanaan tugas.",
+          "Melakukan backup konfigurasi perangkat dan sistem untuk mendukung kebutuhan pemulihan serta pemeliharaan infrastruktur."
+        ],
+        "en": [
+          "Monitored daily inbound and outbound transaction reports, reconciled transaction data, checked for gaps, and reviewed inbound files and incomplete Transaction Data Records (TDR).",
+          "Collected and processed BI Handler data containing daily error codes.",
+          "Used Grafana to monitor per-site transactions, performance, response time, success rate, business and system errors, infrastructure performance, and service availability.",
+          "Used Dynatrace to monitor CPU, disk, memory, network traffic, response time, disk latency, database performance, and service availability.",
+          "Operated Red Hat Enterprise Linux Server 7.6 using CLI commands for aliases, system administration, file manipulation, and network configuration.",
+          "Installed and configured MikroTik RB750Gr3 with IP addressing, routing, DHCP, DNS, load balancing, failover, port forwarding, and connectivity tests.",
+          "Configured a TP-Link device as a wireless access point.",
+          "Investigated transactions by tracing error status and Transaction ID (TRXID) from customer numbers.",
+          "Installed and configured user printers and analog phones and tested printing and calling functions.",
+          "Ran MySQL and Oracle SQL queries for database migration, transaction retrieval, calculations, and dated record summaries.",
+          "Simulated and tested APIs to confirm endpoint reliability.",
+          "Performed Pentest Sanity Test, Unit Testing (UT), User Acceptance Testing (UAT), and System Integration Testing (SIT).",
+          "Documented each server API, including endpoints, destination IP addresses, and ports.",
+          "Changed data types as part of database migration.",
+          "Set up and configured Dell server computers for operations.",
+          "Prepared work, operational activity, and task-result documentation.",
+          "Backed up device and system configurations for recovery and infrastructure maintenance."
+        ]
+      }
+    },
+    {
+      "company": "Biznet Technovillage",
+      "role": {
+        "id": "Network Support Engineer",
+        "en": "Network Support Engineer"
+      },
+      "start": "2023-05",
+      "period": {
+        "id": "Mei 2023",
+        "en": "May 2023"
+      },
+      "description": {
+        "id": "Bersama rekan tim, Surya Haris, melaksanakan instalasi, konfigurasi, dan deployment infrastruktur jaringan serta server.",
+        "en": "Worked with Surya Haris to install, configure, and deploy network and server infrastructure."
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi dan mounting Cisco Catalyst 2960 24-Port Switch serta Dell PowerEdge R720xd Server ke dalam server rack.",
+          "Melakukan konfigurasi VLAN pada Cisco Catalyst 2960 24-Port Switch untuk kebutuhan segmentasi jaringan.",
+          "Melakukan instalasi Proxmox Virtual Environment (VE) pada server sebagai platform virtualisasi.",
+          "Melakukan deployment 10 mesin virtual (VM) Windows Server serta Ubuntu Server 22.04 pada lingkungan Proxmox.",
+          "Mengimpor file ISO VirtIO, Windows Server, dan Ubuntu Server 22.04 untuk mendukung instalasi sistem operasi pada mesin virtual."
+        ],
+        "en": [
+          "Installed and mounted a Cisco Catalyst 2960 24-port switch and Dell PowerEdge R720xd server in a server rack.",
+          "Configured VLANs on the Cisco Catalyst 2960 for network segmentation.",
+          "Installed Proxmox Virtual Environment (VE) as the virtualization platform.",
+          "Deployed 10 Windows Server and Ubuntu Server 22.04 virtual machines in Proxmox.",
+          "Imported VirtIO, Windows Server, and Ubuntu Server 22.04 ISO files for virtual-machine OS installation."
+        ]
+      }
+    },
+    {
+      "company": "neuCentrIX – Data Center Indonesia",
+      "role": {
+        "id": "Network Support Engineer",
+        "en": "Network Support Engineer"
+      },
+      "start": "2023-04",
+      "period": {
+        "id": "April 2023",
+        "en": "April 2023"
+      },
+      "description": {
+        "id": "Bersama rekan tim Surya Haris dan Ronggokinanto, melaksanakan instalasi dan konfigurasi infrastruktur jaringan serta server.",
+        "en": "Worked with Surya Haris and Ronggokinanto to install and configure network and server infrastructure."
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan instalasi dan mounting Cisco Catalyst 2960-S 24-Port Switch serta Gigabyte MR-3108-CRA4548 Server ke dalam server rack.",
+          "Melakukan konfigurasi VLAN pada Cisco Catalyst 2960 24-Port Switch untuk segmentasi jaringan.",
+          "Melakukan instalasi dan deployment Proxmox Virtual Environment (VE) sebagai platform virtualisasi server.",
+          "Mengunduh dan mengimpor ISO Ubuntu Server 22.04 serta VirtIO ISO untuk instalasi sistem operasi Windows pada lingkungan virtualisasi Proxmox."
+        ],
+        "en": [
+          "Installed and mounted a Cisco Catalyst 2960-S 24-port switch and Gigabyte MR-3108-CRA4548 server in a server rack.",
+          "Configured VLANs on a Cisco Catalyst 2960 for network segmentation.",
+          "Installed and deployed Proxmox Virtual Environment (VE) as the server virtualization platform.",
+          "Downloaded and imported Ubuntu Server 22.04 and VirtIO ISOs for Windows OS installation in Proxmox."
+        ]
+      }
+    },
+    {
+      "company": "Markas Komando Pasmar 1 Marunda",
+      "role": {
+        "id": "Network Support Engineer",
+        "en": "Network Support Engineer"
+      },
+      "start": "2022-12",
+      "period": {
+        "id": "Desember 2022",
+        "en": "December 2022"
+      },
+      "responsibilities": {
+        "id": [
+          "Memasang Ruijie Switch 24 Ports NBS3100-24GT4SFP-P, MikroTik Router RB1100AHx4 1U Rackmount, Server Rack OR20U dan Cantilever FSOR60, UPS ICA 1200VA/600 Watt, Lenovo All-in-One PC V30a 24IIL (Intel Core i3-1005G1, RAM 8 GB), dan Printer Epson L3250.",
+          "Melakukan instalasi fisik dan mounting server rack, router, serta switch ke dalam rack server.",
+          "Menata monitor, PC, mouse, keyboard, dan koneksi kabel Ethernet untuk pengujian jaringan.",
+          "Mengonfigurasi MikroTik Router: user management, pengamanan akses, menonaktifkan service, identity router, static IP WAN/LAN, DHCP Server LAN, DNS Server, static IP route, dan default gateway.",
+          "Mengonfigurasi Ruijie Reyee Switch: IP address, management password, country/region/time zone, VLAN, dan VLAN assignment pada port access.",
+          "Melakukan cable tracing dan memetakan koneksi router existing ke switch existing.",
+          "Menguji konektivitas jaringan sebelum dan sesudah instalasi.",
+          "Menguji jaringan dengan perintah ping dan mengakses situs web lokal.",
+          "Mendokumentasikan kondisi perangkat existing dan perangkat baru melalui foto.",
+          "Menyusun dokumentasi port allocation untuk pemetaan setiap port dan tujuan koneksi.",
+          "Menginventarisasi device credentials: IP address, username, password, dan serial number.",
+          "Menyusun dokumentasi Management of Procedure (MOP) dan mendukung User Acceptance Testing (UAT)."
+        ],
+        "en": [
+          "Installed a Ruijie NBS3100-24GT4SFP-P switch, MikroTik RB1100AHx4 1U router, OR20U and Cantilever FSOR60 racks, ICA UPS, Lenovo V30a all-in-one PC, and Epson L3250 printer.",
+          "Physically installed and mounted the rack, router, and switch.",
+          "Arranged computers, peripherals, and Ethernet connections for network testing.",
+          "Configured MikroTik user management, services, identity, WAN/LAN IPs, DHCP, DNS, static routes, and default gateway.",
+          "Configured Ruijie Reyee IP, management password, region, time zone, VLANs, and access-port assignments.",
+          "Traced cables and mapped existing router-to-switch connections.",
+          "Tested connectivity before and after installation.",
+          "Validated the network with ping and a local website.",
+          "Photographed existing and new equipment as implementation evidence.",
+          "Prepared port-allocation documentation.",
+          "Inventoried device credentials, IP addresses, usernames, passwords, and serial numbers.",
+          "Prepared the Management of Procedure (MOP) and supported User Acceptance Testing (UAT)."
+        ]
+      }
+    },
+    {
+      "company": "Pertamina Energy Terminal",
+      "role": {
+        "id": "Information Technology Business Support",
+        "en": "Information Technology Business Support"
+      },
+      "start": "2022-07",
+      "period": {
+        "id": "Juli 2022 – Oktober 2022 (4 bulan)",
+        "en": "July 2022 – October 2022 (4 months)"
+      },
+      "responsibilities": {
+        "id": [
+          "Melaksanakan email broadcasting informasi dan pemberitahuan setiap hari.",
+          "Mendukung deployment dan pengadaan laptop baru.",
+          "Melakukan troubleshooting, perbaikan, dan pemeliharaan printer.",
+          "Mengembangkan formulir pengajuan pembayaran (Advis Bayar) dan faktur otomatis menggunakan Microsoft Excel.",
+          "Memasang toner serta mengisi tinta printer.",
+          "Menyusun dan mengatur jadwal pekerjaan.",
+          "Memberikan dukungan teknis dan operasional selama acara dan pertemuan perusahaan.",
+          "Menangani troubleshooting dan pemeliharaan laptop pengguna.",
+          "Mendokumentasikan aktivitas, pekerjaan, dan hasil tugas.",
+          "Mencocokkan dan memverifikasi data pekerja.",
+          "Melaksanakan instalasi dan konfigurasi jaringan komputer.",
+          "Mengonfigurasi Aruba VPN untuk mengakses intranet Pertamina.",
+          "Menyusun timeline dan memantau tahapan proyek.",
+          "Mengonfigurasi Xiaomi WiFi Repeater.",
+          "Melakukan setup dan konfigurasi Pertamina SM5.",
+          "Membuat formulir kehadiran rapat."
+        ],
+        "en": [
+          "Sent daily informational email broadcasts.",
+          "Supported new-laptop deployment and procurement.",
+          "Troubleshot, repaired, and maintained printers.",
+          "Developed automated payment-request (Advis Bayar) and invoice forms in Microsoft Excel.",
+          "Installed toner and refilled printer ink.",
+          "Scheduled operational work.",
+          "Provided technical and operational support for company events and meetings.",
+          "Troubleshot and maintained client laptops.",
+          "Documented activities, work, and results.",
+          "Matched and verified worker data.",
+          "Installed and configured computer networks.",
+          "Configured Aruba VPN for Pertamina intranet access.",
+          "Prepared timelines and monitored project stages.",
+          "Configured a Xiaomi WiFi repeater.",
+          "Set up and configured Pertamina SM5.",
+          "Created meeting attendance forms."
+        ]
+      }
+    },
+    {
+      "company": "SMK Darussalam Panongan",
+      "role": {
+        "id": "Productive Teacher",
+        "en": "Productive Teacher"
+      },
+      "start": "2022-02",
+      "period": {
+        "id": "Februari 2022 – Juli 2022 (6 bulan)",
+        "en": "February 2022 – July 2022 (6 months)"
+      },
+      "responsibilities": {
+        "id": [
+          "Mengajar mata pelajaran produktif Teknik Komputer dan Jaringan (TKJ), dengan fokus konfigurasi dan pengelolaan jaringan menggunakan MikroTik dan Cisco.",
+          "Menyusun materi dan soal ujian.",
+          "Memeriksa, mengoreksi, dan menilai hasil ujian siswa.",
+          "Menjadi pengawas ujian.",
+          "Menjadi wali kelas XI untuk membimbing dan memantau perkembangan siswa.",
+          "Mengolah dan menetapkan nilai akademik serta mendistribusikan rapor kepada orang tua/wali."
+        ],
+        "en": [
+          "Taught Computer and Network Engineering, focusing on MikroTik and Cisco network configuration and management.",
+          "Prepared learning materials and exam questions.",
+          "Checked, corrected, and graded student exams.",
+          "Invigilated examinations.",
+          "Served as Year 11 homeroom teacher and monitored student development.",
+          "Processed academic grades and distributed report cards to parents or guardians."
+        ]
+      }
+    },
+    {
+      "company": "SMK Maha Karya Cikupa",
+      "role": {
+        "id": "Guru Arsitektur Sistem Jaringan",
+        "en": "Network System Architecture Teacher"
+      },
+      "start": "2021-10",
+      "period": {
+        "id": "Oktober 2021 – Juli 2022 (10 bulan)",
+        "en": "October 2021 – July 2022 (10 months)"
+      },
+      "description": {
+        "id": "Sejak Oktober 2021 mengajar Arsitektur Sistem Jaringan kelas XII TKJ serta menjadi wali kelas, pembimbing Praktik Kerja Lapangan (PKL), dan pengawas Uji Kompetensi Keahlian (UKK/UKOM) TKJ.",
+        "en": "From October 2021, taught Network System Architecture to Year 12 TKJ students and served as homeroom teacher, internship supervisor, and TKJ vocational competency exam invigilator."
+      },
+      "responsibilities": {
+        "id": [
+          "Mengajar teori dan praktikum Arsitektur Sistem Jaringan kepada siswa kelas XII TKJ.",
+          "Menyusun soal dan materi evaluasi.",
+          "Mengawasi pelaksanaan ujian.",
+          "Menilai hasil belajar dan menyerahkan nilai rapor siswa.",
+          "Mendampingi dan membimbing siswa selama PKL.",
+          "Menjadi pengawas UKK/UKOM TKJ.",
+          "Menjadi wali kelas XII TKJ dan memantau akademik serta kedisiplinan siswa."
+        ],
+        "en": [
+          "Taught Network System Architecture theory and practical work to Year 12 TKJ students.",
+          "Prepared exam questions and evaluation materials.",
+          "Supervised examinations.",
+          "Assessed learning outcomes and submitted report-card grades.",
+          "Guided students during their internships.",
+          "Invigilated the TKJ vocational competency exam.",
+          "Served as Year 12 homeroom teacher and monitored academic progress and discipline."
+        ]
+      }
+    },
+    {
+      "company": "SMKS Prima Bakti",
+      "role": {
+        "id": "Operator TKJ – Teknisi TKJ – Asisten TI Kaprog TKJ – Wali Kelas – Asisten Kurikulum – Asisten Kepala Sekolah",
+        "en": "TKJ Operator – TKJ Technician – Head of Program IT Assistant – Homeroom Teacher – Curriculum Assistant – Assistant Principal"
+      },
+      "start": "2019-08",
+      "period": {
+        "id": "Agustus 2019 – Juli 2022 (3 tahun)",
+        "en": "August 2019 – July 2022 (3 years)"
+      },
+      "responsibilities": {
+        "id": [
+          "Administrasi Akademik dan Kesiswaan: mencatat dan memantau presensi siswa; mengelola pembagian rapor; berkoordinasi dengan orang tua/wali; membantu administrasi sekolah sebagai Asisten Kepala Sekolah; memperbarui data Dapodik; dan menyiapkan perlengkapan rapat.",
+          "Pengajaran dan Pengembangan Kompetensi: mengajar AIJ, ASJ, dan TLJ kelas X–XII; mengajar teori dan praktik pengelasan kelas X TKR; membimbing pembelajaran; menyusun tugas dan materi daring; mengelola Google Classroom; membuat dokumen, formulir, dan soal dengan Google Forms; serta mengoreksi dan menilai pekerjaan siswa.",
+          "IT Support dan Network Administration: instalasi, konfigurasi, pengoperasian, perbaikan, dan pemeliharaan hardware/software komputer; pengelolaan infrastruktur jaringan sekolah; troubleshooting komputer dan jaringan; serta memastikan jaringan mendukung operasional dan pembelajaran.",
+          "Pengawasan dan Pelaksanaan Ujian: memastikan ujian berjalan tertib; menjadi Proktor Asesmen Nasional Berbasis Komputer (ANBK); dan membantu menyiapkan perangkat serta infrastruktur ANBK."
+        ],
+        "en": [
+          "Academic and student administration: tracked attendance; managed report-card distribution; coordinated with parents; assisted school administration as Assistant Principal; updated Dapodik data; and prepared meeting equipment.",
+          "Teaching and competency development: taught AIJ, ASJ, and TLJ for Years 10–12; taught welding theory and practice to Year 10 TKR; guided learning; prepared online assignments and materials; managed Google Classroom; created documents, forms, and assessments with Google Forms; and graded student work.",
+          "IT support and network administration: installed, configured, operated, repaired, and maintained computer hardware and software; managed school network infrastructure; troubleshot computers and networks; and kept the network ready for operations and learning.",
+          "Exam supervision: ensured orderly exams; served as a Computer-Based National Assessment (ANBK) proctor; and helped prepare ANBK devices and infrastructure."
+        ]
+      }
+    },
+    {
+      "company": "PT Duta Teknik Solusi",
+      "role": {
+        "id": "Technical Support",
+        "en": "Technical Support"
+      },
+      "start": "2021-12",
+      "period": {
+        "id": "Desember 2021 – Januari 2022 (2 bulan)",
+        "en": "December 2021 – January 2022 (2 months)"
+      },
+      "responsibilities": {
+        "id": [
+          "Computer \u0026 IT Equipment Maintenance: merawat komputer; memeriksa, menginstal, mengonfigurasi, memperbaiki komputer di lokasi klien; dan menangani masalah hardware/software.",
+          "CCTV \u0026 Security System Installation: memasang DVR, NVR, dan Network Switch pada rack server; memasang bracket dan perangkat Access Door; serta mengganti kamera CCTV dan Power Supply yang rusak.",
+          "Printer Maintenance \u0026 Technical Support: merawat printer, mengganti tinta di lokasi klien, dan memberi dukungan teknis operasional printer.",
+          "Client Services \u0026 Logistics Support: memberi layanan teknis langsung dan mengantar perlengkapan operasional, termasuk kertas printer satu rim, ke lokasi klien."
+        ],
+        "en": [
+          "Computer and IT equipment maintenance: serviced, inspected, installed, configured, and repaired client computers and addressed hardware and software issues.",
+          "CCTV and security installation: installed DVRs, NVRs, and network switches in server racks; installed access-door brackets and equipment; and replaced faulty CCTV cameras and power supplies.",
+          "Printer maintenance and support: maintained printers, replaced ink at client sites, and provided operational support.",
+          "Client and logistics support: delivered on-site technical service and operational supplies, including one-rim printer paper."
+        ]
+      }
+    },
+    {
+      "company": "Universitas Pramita Indonesia",
+      "role": {
+        "id": "Computer Laboratory Assistant",
+        "en": "Computer Laboratory Assistant"
+      },
+      "start": "2022-01",
+      "period": {
+        "id": "2022 (kurang dari setahun)",
+        "en": "2022 (less than one year)"
+      },
+      "responsibilities": {
+        "id": [
+          "Instalasi Sistem Operasi Windows.",
+          "Instalasi kebutuhan perangkat lunak.",
+          "Memperbaiki komputer bermasalah seperti layar tidak tampil.",
+          "Melakukan perawatan laboratorium komputer kampus.",
+          "Membantu dosen mengajari mahasiswa pengkabelan UTP hingga pengujian dengan benar saat jam mata kuliah."
+        ],
+        "en": [
+          "Installed Windows operating systems.",
+          "Installed required software.",
+          "Repaired faulty computers, including no-display issues.",
+          "Maintained the university computer laboratory.",
+          "Helped lecturers teach students correct UTP cabling and testing during laboratory classes."
+        ]
+      }
+    },
+    {
+      "company": "PT Jotun Indonesia",
+      "role": {
+        "id": "Pekerja Lepas Instalasi Jaringan",
+        "en": "Freelance Network Installation Worker"
+      },
+      "start": "2021-02",
+      "period": {
+        "id": "Februari 2021 (1 bulan)",
+        "en": "February 2021 (1 month)"
+      },
+      "responsibilities": {
+        "id": [
+          "Pemasangan konektor STP CAT 6A di pabrik industri cat untuk menghubungkan mesin."
+        ],
+        "en": [
+          "Installed STP CAT 6A connectors at a paint-industry factory to connect machines."
+        ]
+      }
+    },
+    {
+      "company": "PT Bonet Utama Bogor",
+      "role": {
+        "id": "Magang Teknisi Jaringan",
+        "en": "Network Technician Intern"
+      },
+      "start": "2020-12",
+      "period": {
+        "id": "Desember 2020 (1 bulan)",
+        "en": "December 2020 (1 month)"
+      },
+      "responsibilities": {
+        "id": [
+          "Belajar dan praktik instalasi jaringan LAN.",
+          "Belajar dan praktik instalasi serat optik.",
+          "Belajar dan praktik instalasi CCTV."
+        ],
+        "en": [
+          "Learned and practiced LAN installation.",
+          "Learned and practiced fiber-optic installation.",
+          "Learned and practiced CCTV installation."
+        ]
+      }
+    },
+    {
+      "company": "PT Global Jaya Elektronik",
+      "role": {
+        "id": "Manual Insert",
+        "en": "Manual Insert"
+      },
+      "start": "2018-05",
+      "period": {
+        "id": "Mei 2018 – Juli 2018 (3 bulan)",
+        "en": "May 2018 – July 2018 (3 months)"
+      },
+      "description": {
+        "id": "Praktik Kerja Lapangan (PKL) Industri sebagai Manual Insert.",
+        "en": "Industrial internship as a Manual Insert worker."
+      },
+      "responsibilities": {
+        "id": [
+          "Menghitung jumlah kabel pemanas pada setiap batch sebanyak 100 kabel.",
+          "Melaksanakan Quality Control (QC) terhadap kabel pemanas."
+        ],
+        "en": [
+          "Counted 100 heating cables in each batch.",
+          "Performed Quality Control (QC) on heating cables."
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "title": {
+        "id": "Database Administration (MySQL, Oracle, \u0026 PostgreSQL)",
+        "en": "Database Administration (MySQL, Oracle, \u0026 PostgreSQL)"
+      },
+      "items": {
+        "id": [
+          "SQL Queries: SELECT, basic query (*, col1, col2), filtering (\u003e, \u003c, =), ORDER BY, GROUP BY, LIMIT, FETCH FIRST, ROWNUM, SUM, AVG, MAX, MIN, dan grouping.",
+          "DML: INSERT INTO, UPDATE table SET, DELETE.",
+          "DDL: CREATE TABLE, ALTER TABLE ADD/MODIFY/DROP, DROP TABLE, CREATE INDEX.",
+          "Transaction Management: START TRANSACTION, COMMIT, ROLLBACK.",
+          "User Privilege Management: CREATE USER, GRANT, REVOKE.",
+          "Client Environment Settings dan output formatting commands: SET, COLUMN, dan perintah formatting lainnya."
+        ],
+        "en": [
+          "SQL queries: SELECT, basic queries (*, col1, col2), filtering (\u003e, \u003c, =), ORDER BY, GROUP BY, LIMIT, FETCH FIRST, ROWNUM, SUM, AVG, MAX, MIN, and grouping.",
+          "DML: INSERT INTO, UPDATE table SET, DELETE.",
+          "DDL: CREATE TABLE, ALTER TABLE ADD/MODIFY/DROP, DROP TABLE, CREATE INDEX.",
+          "Transaction management: START TRANSACTION, COMMIT, ROLLBACK.",
+          "User privilege management: CREATE USER, GRANT, REVOKE.",
+          "Client environment settings and output-formatting commands: SET, COLUMN, and other formatting commands."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "items": {
+        "id": [
+          "Setup Environment Services in Pre-production.",
+          "Web API Testing.",
+          "Mobile App Testing (Android).",
+          "Create Test Cases and Data Planning.",
+          "Create Testing Documentation.",
+          "Test Execution: Unit Testing (UT), System Integration Testing (SIT), User Acceptance Testing (UAT), Regression Testing (E2E), Non-Functional Testing (NFT), Functional Unit Testing (FUT), Ready for Services (RFS), Test After Deploy.",
+          "Create Test Case scripts for Automation.",
+          "Create Pre-request and Post-response if needed.",
+          "Create testing scripts for Performance Testing.",
+          "Membuat laporan perbandingan test beban aplikasi.",
+          "Membuat dokumentasi API menggunakan Swagger.",
+          "Membuat dokumen MoP (Method of Procedure)."
+        ],
+        "en": [
+          "Set up environment services in pre-production.",
+          "Web API testing.",
+          "Android mobile-app testing.",
+          "Test-case creation and test-data planning.",
+          "Testing documentation.",
+          "Test execution: Unit Testing (UT), System Integration Testing (SIT), User Acceptance Testing (UAT), Regression Testing (E2E), Non-Functional Testing (NFT), Functional Unit Testing (FUT), Ready for Services (RFS), and Test After Deploy.",
+          "Create automation test-case scripts.",
+          "Create pre-request and post-response scripts when needed.",
+          "Create performance-testing scripts.",
+          "Prepare application load-test comparison reports.",
+          "Document APIs with Swagger.",
+          "Create MoP (Method of Procedure) documents."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Linux (Linux Commands)",
+        "en": "Linux (Linux Commands)"
+      },
+      "items": {
+        "id": [
+          "File and Directory Management.",
+          "Text File Management.",
+          "Process Management.",
+          "User Access and Permission Management.",
+          "Networking and Communication.",
+          "Compression and Archiving.",
+          "Housekeeping.",
+          "System Information.",
+          "Task Scheduling.",
+          "Shell Scripting."
+        ],
+        "en": [
+          "File and Directory Management.",
+          "Text File Management.",
+          "Process Management.",
+          "User Access and Permission Management.",
+          "Networking and Communication.",
+          "Compression and Archiving.",
+          "Housekeeping.",
+          "System Information.",
+          "Task Scheduling.",
+          "Shell Scripting."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Windows (Windows Commands)",
+        "en": "Windows (Windows Commands)"
+      },
+      "items": {
+        "id": [
+          "File and Directory Management.",
+          "File and Folder Operations.",
+          "User Account Management.",
+          "Process Management.",
+          "Service Management.",
+          "File Access and Permission Management.",
+          "Networking and Connectivity Management.",
+          "System Information Management.",
+          "Disk and Storage Management.",
+          "Software Installation and Management.",
+          "Windows Configuration and Settings.",
+          "Windows Security and Firewall Management.",
+          "System Monitoring and Troubleshooting.",
+          "Task Scheduling and Automation.",
+          "Command Prompt (CMD).",
+          "PowerShell Fundamentals.",
+          "Basic Windows Administration."
+        ],
+        "en": [
+          "File and Directory Management.",
+          "File and Folder Operations.",
+          "User Account Management.",
+          "Process Management.",
+          "Service Management.",
+          "File Access and Permission Management.",
+          "Networking and Connectivity Management.",
+          "System Information Management.",
+          "Disk and Storage Management.",
+          "Software Installation and Management.",
+          "Windows Configuration and Settings.",
+          "Windows Security and Firewall Management.",
+          "System Monitoring and Troubleshooting.",
+          "Task Scheduling and Automation.",
+          "Command Prompt (CMD).",
+          "PowerShell Fundamentals.",
+          "Basic Windows Administration."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Operations",
+        "en": "Operations"
+      },
+      "items": {
+        "id": [
+          "Monitor transactions, success rates, API response times, debug logs, and CPU, memory, and storage utilization.",
+          "Investigate errors and identify root causes of success-rate degradation and high API response times.",
+          "Manage services: health checks, restarts, backups, manual or GitLab deployments, configuration changes, and SSL certificate updates.",
+          "Develop shell scripts to calculate transactions by status code and response time and automate them with cron jobs.",
+          "Perform server and database housekeeping, backups, and database record duplication when required.",
+          "Manage SSH keys, verify service IP addresses and ports, and perform server/service connectivity tests.",
+          "Support the performance-testing team during preparation and execution.",
+          "Prepare daily operational reports and monitor systems with Grafana, Splunk, Dynatrace, and Elasticsearch."
+        ],
+        "en": [
+          "Monitor transactions, success rates, API response times, debug logs, and CPU, memory, and storage utilization.",
+          "Investigate errors and identify root causes of success-rate degradation and high API response times.",
+          "Manage services: health checks, restarts, backups, manual or GitLab deployments, configuration changes, and SSL certificate updates.",
+          "Develop shell scripts to calculate transactions by status code and response time and automate them with cron jobs.",
+          "Perform server and database housekeeping, backups, and database record duplication when required.",
+          "Manage SSH keys, verify service IP addresses and ports, and perform server/service connectivity tests.",
+          "Support the performance-testing team during preparation and execution.",
+          "Prepare daily operational reports and monitor systems with Grafana, Splunk, Dynatrace, and Elasticsearch."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "System Administration",
+        "en": "System Administration"
+      },
+      "items": {
+        "id": [
+          "DNS Service (BIND9).",
+          "SSH (Secure Shell).",
+          "Web Server (Apache and Nginx).",
+          "Database Server (MySQL, MariaDB, and PostgreSQL).",
+          "Load Balancing (HAProxy).",
+          "Monitoring Services: Zabbix, Grafana, Prometheus, Cacti.",
+          "FTP Server (VSFTPD).",
+          "Proxy Server (Squid).",
+          "Samba Server.",
+          "Docker and Kubernetes.",
+          "Nextcloud.",
+          "WebDav.",
+          "NFS."
+        ],
+        "en": [
+          "DNS Service (BIND9).",
+          "SSH (Secure Shell).",
+          "Web Server (Apache and Nginx).",
+          "Database Server (MySQL, MariaDB, and PostgreSQL).",
+          "Load Balancing (HAProxy).",
+          "Monitoring Services: Zabbix, Grafana, Prometheus, Cacti.",
+          "FTP Server (VSFTPD).",
+          "Proxy Server (Squid).",
+          "Samba Server.",
+          "Docker and Kubernetes.",
+          "Nextcloud.",
+          "WebDav.",
+          "NFS."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Operating Systems",
+        "en": "Operating Systems"
+      },
+      "items": {
+        "id": [
+          "Windows: 7, 8, 8.1, 10, 11.",
+          "Linux: Debian, Ubuntu, Kubuntu, Lubuntu, Linux Mint, PopOS, Arch Linux, CentOS, RedHat."
+        ],
+        "en": [
+          "Windows: 7, 8, 8.1, 10, 11.",
+          "Linux: Debian, Ubuntu, Kubuntu, Lubuntu, Linux Mint, PopOS, Arch Linux, CentOS, RedHat."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Task / Bug Management",
+        "en": "Task / Bug Management"
+      },
+      "items": {
+        "id": [
+          "Create and document defect or bug reports.",
+          "Create and assign tasks to yourself or other team members.",
+          "Update the status and progress of assigned tasks."
+        ],
+        "en": [
+          "Create and document defect or bug reports.",
+          "Create and assign tasks to yourself or other team members.",
+          "Update the status and progress of assigned tasks."
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Code Editor \u0026 Text Editor",
+        "en": "Code Editor \u0026 Text Editor"
+      },
+      "items": {
+        "id": [
+          "Terminal-based Editor: Nano, Vi, Vim, Neovim (Nvim); IDE \u0026 Code Editor: Visual Studio Code, IntelliJ IDEA; Text Editor: Notepad, Notepad++, Sublime Text."
+        ],
+        "en": [
+          "Terminal-based Editor: Nano, Vi, Vim, Neovim (Nvim); IDE \u0026 Code Editor: Visual Studio Code, IntelliJ IDEA; Text Editor: Notepad, Notepad++, Sublime Text."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Office \u0026 Productivity Tools",
+        "en": "Office \u0026 Productivity Tools"
+      },
+      "items": {
+        "id": [
+          "Microsoft 365: Outlook, Microsoft Teams, OneDrive, Planner \u0026 To Do, Forms, Word, Excel, PowerPoint; Google Workspace: Gmail, Google Meet, Google Drive / Docs, Google Slides, Google Calendar, Google Forms, Google Keep, Google Tasks, ArtCraft, WordCraft, GridCraft, DeckCraft."
+        ],
+        "en": [
+          "Microsoft 365: Outlook, Microsoft Teams, OneDrive, Planner \u0026 To Do, Forms, Word, Excel, PowerPoint; Google Workspace: Gmail, Google Meet, Google Drive / Docs, Google Slides, Google Calendar, Google Forms, Google Keep, Google Tasks, ArtCraft, WordCraft, GridCraft, DeckCraft."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Documentation \u0026 Knowledge Management",
+        "en": "Documentation \u0026 Knowledge Management"
+      },
+      "items": {
+        "id": [
+          "Notion, Obsidian, Microsoft Sticky Notes."
+        ],
+        "en": [
+          "Notion, Obsidian, Microsoft Sticky Notes."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Project, Task \u0026 Issue Management",
+        "en": "Project, Task \u0026 Issue Management"
+      },
+      "items": {
+        "id": [
+          "Jira, Linear, OpenProject."
+        ],
+        "en": [
+          "Jira, Linear, OpenProject."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Artificial Intelligence (AI) \u0026 AI Assistants",
+        "en": "Artificial Intelligence (AI) \u0026 AI Assistants"
+      },
+      "items": {
+        "id": [
+          "Claude, ChatGPT, Google Gemini, Microsoft Copilot, Grok, DeepSeek, Jan, NotebookLM."
+        ],
+        "en": [
+          "Claude, ChatGPT, Google Gemini, Microsoft Copilot, Grok, DeepSeek, Jan, NotebookLM."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "AI Coding Assistant \u0026 AI Agent",
+        "en": "AI Coding Assistant \u0026 AI Agent"
+      },
+      "items": {
+        "id": [
+          "OpenCode, Hermes, Codex, GitHub Copilot."
+        ],
+        "en": [
+          "OpenCode, Hermes, Codex, GitHub Copilot."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Writing, Grammar \u0026 Translation Tools",
+        "en": "Writing, Grammar \u0026 Translation Tools"
+      },
+      "items": {
+        "id": [
+          "Writing \u0026 Grammar Assistant: Grammarly; Translation Tools: Google Translate, DeepL."
+        ],
+        "en": [
+          "Writing \u0026 Grammar Assistant: Grammarly; Translation Tools: Google Translate, DeepL."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "API Testing \u0026 Development Tools",
+        "en": "API Testing \u0026 Development Tools"
+      },
+      "items": {
+        "id": [
+          "Postman, Insomnia."
+        ],
+        "en": [
+          "Postman, Insomnia."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Software Testing \u0026 Test Automation",
+        "en": "Software Testing \u0026 Test Automation"
+      },
+      "items": {
+        "id": [
+          "Web \u0026 Android UI Automation: Katalon Studio, Robot Framework; Performance \u0026 Load Testing: Locust, k6."
+        ],
+        "en": [
+          "Web \u0026 Android UI Automation: Katalon Studio, Robot Framework; Performance \u0026 Load Testing: Locust, k6."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Meeting \u0026 Communication Platforms",
+        "en": "Meeting \u0026 Communication Platforms"
+      },
+      "items": {
+        "id": [
+          "Zoom, Google Meet, Microsoft Teams, Cisco Webex, Jitsi Meet."
+        ],
+        "en": [
+          "Zoom, Google Meet, Microsoft Teams, Cisco Webex, Jitsi Meet."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Operating System \u0026 Command-Line Interface (CLI)",
+        "en": "Operating System \u0026 Command-Line Interface (CLI)"
+      },
+      "items": {
+        "id": [
+          "Linux Terminal, Windows Command Prompt (CMD)."
+        ],
+        "en": [
+          "Linux Terminal, Windows Command Prompt (CMD)."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Database Management \u0026 SQL Client",
+        "en": "Database Management \u0026 SQL Client"
+      },
+      "items": {
+        "id": [
+          "Database Management Tools: MySQL Workbench, Oracle SQL Developer, DBeaver Community Edition (CE); Database CLI \u0026 SQL Tools: MySQL CLI (mysql), PostgreSQL CLI (psql), OracleSQL CLI (sqlplus)."
+        ],
+        "en": [
+          "Database Management Tools: MySQL Workbench, Oracle SQL Developer, DBeaver Community Edition (CE); Database CLI \u0026 SQL Tools: MySQL CLI (mysql), PostgreSQL CLI (psql), OracleSQL CLI (sqlplus)."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "DevOps, Containerization \u0026 CI/CD",
+        "en": "DevOps, Containerization \u0026 CI/CD"
+      },
+      "items": {
+        "id": [
+          "Docker, Kubernetes, Jenkins, SonarQube."
+        ],
+        "en": [
+          "Docker, Kubernetes, Jenkins, SonarQube."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Monitoring \u0026 Observability",
+        "en": "Monitoring \u0026 Observability"
+      },
+      "items": {
+        "id": [
+          "Grafana, Dynatrace, Splunk, WhaTap."
+        ],
+        "en": [
+          "Grafana, Dynatrace, Splunk, WhaTap."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Version Control \u0026 Repository Management",
+        "en": "Version Control \u0026 Repository Management"
+      },
+      "items": {
+        "id": [
+          "Git, GitHub, GitLab."
+        ],
+        "en": [
+          "Git, GitHub, GitLab."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Network Administration \u0026 Management",
+        "en": "Network Administration \u0026 Management"
+      },
+      "items": {
+        "id": [
+          "Winbox, Netinstall."
+        ],
+        "en": [
+          "Winbox, Netinstall."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Remote Access, SSH \u0026 File Transfer",
+        "en": "Remote Access, SSH \u0026 File Transfer"
+      },
+      "items": {
+        "id": [
+          "SSH \u0026 Remote Terminal Client: PuTTY, MobaXterm, Bitvise SSH Client; File Transfer: FileZilla, WinSCP."
+        ],
+        "en": [
+          "SSH \u0026 Remote Terminal Client: PuTTY, MobaXterm, Bitvise SSH Client; File Transfer: FileZilla, WinSCP."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Remote Desktop \u0026 Remote Support",
+        "en": "Remote Desktop \u0026 Remote Support"
+      },
+      "items": {
+        "id": [
+          "AnyDesk, TeamViewer, Ultra Viewer, Thincast Remote Desktop Client."
+        ],
+        "en": [
+          "AnyDesk, TeamViewer, Ultra Viewer, Thincast Remote Desktop Client."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Workflow Automation \u0026 Integration",
+        "en": "Workflow Automation \u0026 Integration"
+      },
+      "items": {
+        "id": [
+          "n8n."
+        ],
+        "en": [
+          "n8n."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Network \u0026 Server Emulation / Simulation",
+        "en": "Network \u0026 Server Emulation / Simulation"
+      },
+      "items": {
+        "id": [
+          "EVE-NG, PNETLab, GNS3."
+        ],
+        "en": [
+          "EVE-NG, PNETLab, GNS3."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Virtualization \u0026 Virtual Machine Management",
+        "en": "Virtualization \u0026 Virtual Machine Management"
+      },
+      "items": {
+        "id": [
+          "Oracle VM VirtualBox, VMWare Workstation, Virtual Machine Manager (Virt-Manager), KVM, QEMU, Libvirt."
+        ],
+        "en": [
+          "Oracle VM VirtualBox, VMWare Workstation, Virtual Machine Manager (Virt-Manager), KVM, QEMU, Libvirt."
+        ]
+      },
+      "toolGroup": true
+    },
+    {
+      "title": {
+        "id": "Mail Client",
+        "en": "Mail Client"
+      },
+      "items": {
+        "id": [
+          "Outlook, Gmail, Betterbird."
+        ],
+        "en": [
+          "Outlook, Gmail, Betterbird."
+        ]
+      },
+      "toolGroup": true
+    }
+  ],
+  "training": [
+    {
+      "title": {
+        "id": "Bootcamp Manual QA Batch 28 dari Growia",
+        "en": "Manual QA Bootcamp Batch 28 by Growia"
+      },
+      "provider": "GROWIA",
+      "period": {
+        "id": "9 Oktober 2024 - 9 Februari 2024",
+        "en": "9 October 2024 - 9 February 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: GROWIA",
+          "Nama Pelatihan: Bootcamp Manual QA Batch 28 dari Growia",
+          "Lama Durasi Bootcamp: 5 bulan",
+          "Mulai Bootcamp: 9 Oktober 2024 - 9 Februari 2024",
+          "Mentor: Risdian Ciptayadi (Software Tester), Teten Sutendi (Software Tester), Tri Putra (Software Tester), Arrumi Alfarizi (Software Tester)"
+        ],
+        "en": [
+          "Provider: GROWIA",
+          "Training Name: Manual QA Bootcamp Batch 28 by Growia",
+          "Bootcamp Duration: 5 months",
+          "Bootcamp Dates: 9 October 2024 - 9 February 2024",
+          "Mentor: Risdian Ciptayadi (Software Tester), Teten Sutendi (Software Tester), Tri Putra (Software Tester), Arrumi Alfarizi (Software Tester)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. Pengenalan Software Testing.",
+          "2. Testing Fundamentals.",
+          "3. Test Planning dan Documentation.",
+          "4. Test Execution dan Defect Management.",
+          "5. Basics of Web Application Testing.",
+          "6. Fundamentals of API Testing.",
+          "7. Fundamentals of Mobile Application Testing.",
+          "8. Ethics dan Integrity in Software Testing.",
+          "9. Advanced Testing Skills dan Pratical Projects.",
+          "10. Final Project dan Creation of Portofolio.",
+          "11. Penggunaan tool API Postman, Jira Atlassian (Project Management), BrowserStack (Mobile App Testing), Intelij IDEA Maven, dan Selenium.",
+          "12. Job Search Strategy and Interviews.",
+          "13. Basic SQL queries.",
+          "14. Basic Test Automation."
+        ],
+        "en": [
+          "1. Introduction to Software Testing.",
+          "2. Testing Fundamentals.",
+          "3. Test Planning and Documentation.",
+          "4. Test Execution and Defect Management.",
+          "5. Basics of Web Application Testing.",
+          "6. Fundamentals of API Testing.",
+          "7. Fundamentals of Mobile Application Testing.",
+          "8. Ethics and Integrity in Software Testing.",
+          "9. Advanced Testing Skills and Practical Projects.",
+          "10. Final Project and Portfolio Creation.",
+          "11. Using the Postman API tool, Atlassian Jira (Project Management), BrowserStack (Mobile App Testing), IntelliJ IDEA with Maven, and Selenium.",
+          "12. Job Search Strategy and Interviews.",
+          "13. Basic SQL Queries.",
+          "14. Basic Test Automation."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "DevOps Training",
+        "en": "DevOps Training"
+      },
+      "provider": "ID-Networkers",
+      "period": {
+        "id": "Juni 2024 – Agustus 2024",
+        "en": "June 2024 – August 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: ID-Networkers",
+          "Nama Pelatihan: DevOps Training",
+          "Periode: Juni 2024 – Agustus 2024",
+          "Jadwal Pelaksanaan: 10–13 Juni 2024",
+          "Jadwal Pelaksanaan: 12–15 Agustus 2024 (Pengulangan Pelatihan)",
+          "Trainers: Deni Rismanto dan Bazigan Tsamara (ID-Networkers)"
+        ],
+        "en": [
+          "Provider: ID-Networkers",
+          "Training Name: DevOps Training",
+          "Period: June 2024 – August 2024",
+          "Training Schedule: 10–13 June 2024",
+          "Training Schedule: 12–15 August 2024 (Repeat Training)",
+          "Trainers: Deni Rismanto and Bazigan Tsamara (ID-Networkers)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mempelajari dasar-dasar DevOps, fungsi dan penerapannya, serta pengenalan berbagai tools pendukung, meliputi Git, GitHub, GitLab, Bitbucket, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, dan Grafana.",
+          "Memahami konsep Continuous Integration dan Continuous Delivery/Deployment (CI/CD), serta perbedaan penggunaan Version Control System (VCS) dan Non-Version Control System.",
+          "Memahami perbandingan alur kerja dan proses pengembangan aplikasi menggunakan metode tradisional dengan pendekatan DevOps.",
+          "Melaksanakan praktik laboratorium dasar menggunakan berbagai tools DevOps, seperti Git, GitHub, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, dan Grafana.",
+          "Mempraktikkan proses deployment aplikasi sederhana (simple apps) dengan membandingkan metode tradisional dan pendekatan DevOps.",
+          "Mempelajari konfigurasi dasar sistem operasi Linux untuk kebutuhan administrasi server, meliputi pengaturan waktu, tanggal, hostname, konfigurasi jaringan menggunakan Netplan, dan konfigurasi dasar lainnya.",
+          "Mengenal konsep Source Code Management (SCM) berbasis Cloud dan Self-Managed, serta implementasinya menggunakan Git, GitLab, dan Bitbucket.",
+          "Mempelajari konsep Testing Pyramid, meliputi Unit Testing (UT), Service/Integration Testing, End-to-End (E2E) Testing, dan User Interface (UI) Testing.",
+          "Mempraktikkan deployment aplikasi Floppy Bird dan Hextris ke dalam container menggunakan Docker.",
+          "Memahami perbedaan arsitektur aplikasi Monolithic dan Microservices beserta konsep dasar penerapannya."
+        ],
+        "en": [
+          "Studied DevOps fundamentals, its functions and applications, and supporting tools, including Git, GitHub, GitLab, Bitbucket, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, and Grafana.",
+          "Understood Continuous Integration and Continuous Delivery/Deployment (CI/CD), as well as the differences between using a Version Control System (VCS) and working without a Version Control System.",
+          "Understood the differences between traditional application development workflows and processes and the DevOps approach.",
+          "Completed introductory laboratory exercises using DevOps tools such as Git, GitHub, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, and Grafana.",
+          "Practiced deploying simple applications, comparing traditional methods with the DevOps approach.",
+          "Studied basic Linux operating system configuration for server administration, including time, date, hostname, network configuration using Netplan, and other basic settings.",
+          "Learned about cloud-based and self-managed Source Code Management (SCM) and its implementation using Git, GitLab, and Bitbucket.",
+          "Studied the Testing Pyramid, including Unit Testing (UT), Service/Integration Testing, End-to-End (E2E) Testing, and User Interface (UI) Testing.",
+          "Practiced deploying the Floppy Bird and Hextris applications into containers using Docker.",
+          "Understood the differences between monolithic and microservices application architectures and the fundamentals of their implementation."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "Pelatihan daring \"Next Generation Network Cisco IPv6\" dari CEP-CCIT FTUI",
+        "en": "Online \"Next Generation Network Cisco IPv6\" Training by CEP-CCIT FTUI"
+      },
+      "provider": "CEP-CCIT FTUI",
+      "period": {
+        "id": "Juli 2024",
+        "en": "July 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: CEP-CCIT FTUI",
+          "Nama Pelatihan: Pelatihan daring \"Next Generation Network Cisco IPv6\" dari CEP-CCIT FTUI",
+          "Periode: Juli 2024",
+          "Mentor: Assrudin",
+          "Mulai Pelatihan: 29 Juli 2024 - 30 Juli 2024",
+          "Lama Durasi: 2 hari"
+        ],
+        "en": [
+          "Provider: CEP-CCIT FTUI",
+          "Training Name: Online \"Next Generation Network Cisco IPv6\" Training by CEP-CCIT FTUI",
+          "Period: July 2024",
+          "Mentor: Assrudin",
+          "Training Dates: 29 July 2024 - 30 July 2024",
+          "Duration: 2 days"
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mempelajari konsep dasar pengalamatan jaringan IPv4 dan IPv6, termasuk karakteristik serta perbedaannya.",
+          "Memahami klasifikasi alamat IP (IP Address Classes) dan konsep dasar pengalamatan jaringan.",
+          "Mempelajari prinsip dasar komunikasi data dan mekanisme pertukaran informasi antarperangkat dalam jaringan komputer.",
+          "Mengenal berbagai media transmisi jaringan yang digunakan untuk menghubungkan perangkat komunikasi.",
+          "Mengenal perangkat jaringan Cisco beserta fungsi dan perannya dalam membangun infrastruktur jaringan komputer.",
+          "Melakukan simulasi dan praktik konfigurasi serta pengujian pengalamatan IPv6 menggunakan Cisco Packet Tracer."
+        ],
+        "en": [
+          "Studied the fundamentals of IPv4 and IPv6 network addressing, including their characteristics and differences.",
+          "Understood IP address classes and the fundamentals of network addressing.",
+          "Studied the fundamentals of data communication and mechanisms for exchanging information between devices on a computer network.",
+          "Explored the network transmission media used to connect communication devices.",
+          "Learned about Cisco networking devices and their functions and roles in building computer network infrastructure.",
+          "Simulated and practiced IPv6 addressing configuration and testing using Cisco Packet Tracer."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "Pelatihan Ubuntu System Administration",
+        "en": "Ubuntu System Administration Training"
+      },
+      "provider": "Manusia Edu Tech",
+      "period": {
+        "id": "Juli 2023 - Juli 2023 (1 bulan)",
+        "en": "July 2023 - July 2023 (1 month)"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: Manusia Edu Tech",
+          "Nama Pelatihan: Pelatihan Ubuntu System Administration",
+          "Periode: Juli 2023 - Juli 2023 (1 bulan)",
+          "Mentor: Muhammad Ivan Chriana (Pendiri Manusia Edu Tech)"
+        ],
+        "en": [
+          "Provider: Manusia Edu Tech",
+          "Training Name: Ubuntu System Administration Training",
+          "Period: July 2023 - July 2023 (1 month)",
+          "Mentor: Muhammad Ivan Chriana (Founder of Manusia Edu Tech)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. Linux Fundamental: Pengenalan dan penggunaan perintah dasar Linux (Basic Commands).",
+          "2. DNS Service: Konfigurasi dan pengelolaan layanan DNS menggunakan BIND9.",
+          "3. Web Service: Instalasi dan konfigurasi web server menggunakan Apache2.",
+          "4. Database Service: Instalasi dan pengelolaan database menggunakan MariaDB.",
+          "5. Load Balancing: Konfigurasi dan pengelolaan load balancer menggunakan HAProxy.",
+          "6. Monitoring Service: Implementasi monitoring server dan infrastruktur menggunakan Zabbix.",
+          "7. Mail Service: Konfigurasi layanan email berbasis web menggunakan Roundcube.",
+          "8. FTP Service: Instalasi dan konfigurasi FTP Server menggunakan VSFTPD.",
+          "9. Proxy Service: Konfigurasi dan pengelolaan proxy server menggunakan Squid Proxy."
+        ],
+        "en": [
+          "1. Linux Fundamentals: Introduction to and use of basic Linux commands.",
+          "2. DNS Service: Configuration and management of DNS services using BIND9.",
+          "3. Web Service: Installation and configuration of a web server using Apache2.",
+          "4. Database Service: Installation and management of databases using MariaDB.",
+          "5. Load Balancing: Configuration and management of a load balancer using HAProxy.",
+          "6. Monitoring Service: Implementation of server and infrastructure monitoring using Zabbix.",
+          "7. Mail Service: Configuration of web-based email services using Roundcube.",
+          "8. FTP Service: Installation and configuration of an FTP server using VSFTPD.",
+          "9. Proxy Service: Configuration and management of a proxy server using Squid Proxy."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "JNCIA Online Bootcamp (Juniper Networks Training)",
+        "en": "JNCIA Online Bootcamp (Juniper Networks Training)"
+      },
+      "provider": "IDN Boarding School",
+      "period": {
+        "id": "November 2022 (26–27 November 2022)",
+        "en": "November 2022 (26–27 November 2022)"
+      },
+      "description": {
+        "id": "Trainer: Ikrar Rancang Jati (IDN Trainer).",
+        "en": "Trainer: Ikrar Rancang Jati (IDN Trainer)."
+      },
+      "materials": {
+        "id": [
+          "Teknologi jaringan Juniper Networks.",
+          "Networking dan arsitektur perangkat Juniper.",
+          "Sistem operasi Juniper Junos dan CLI.",
+          "Konfigurasi dasar perangkat Juniper.",
+          "Routing, switching, dan pengelolaan jaringan.",
+          "Network troubleshooting dan administrasi perangkat Juniper untuk persiapan JNCIA."
+        ],
+        "en": [
+          "Teknologi jaringan Juniper Networks.",
+          "Networking dan arsitektur perangkat Juniper.",
+          "Sistem operasi Juniper Junos dan CLI.",
+          "Konfigurasi dasar perangkat Juniper.",
+          "Routing, switching, dan pengelolaan jaringan.",
+          "Network troubleshooting dan administrasi perangkat Juniper untuk persiapan JNCIA."
+        ]
+      },
+      "tags": [
+        "Juniper",
+        "Junos",
+        "JNCIA"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Accurate.id Online",
+        "en": "Pelatihan Accurate.id Online"
+      },
+      "provider": "Universitas Pramita Indonesia",
+      "period": {
+        "id": "Oktober 2022",
+        "en": "October 2022"
+      },
+      "description": {
+        "id": "Pelatihan platform akuntansi berbasis cloud Accurate Online.",
+        "en": "Training on the Accurate Online cloud accounting platform."
+      },
+      "materials": {
+        "id": [
+          "Pengenalan dan penggunaan Accurate Online.",
+          "Registrasi dan pembuatan akun pengguna.",
+          "Membuat dan mengelola database perusahaan.",
+          "Simulasi transaksi pembelian dan penjualan.",
+          "Pengelolaan stok dan persediaan.",
+          "Pencatatan aset tetap.",
+          "Pengelolaan transaksi kas dan bank.",
+          "Pencatatan dan pengelolaan buku besar (General Ledger)."
+        ],
+        "en": [
+          "Pengenalan dan penggunaan Accurate Online.",
+          "Registrasi dan pembuatan akun pengguna.",
+          "Membuat dan mengelola database perusahaan.",
+          "Simulasi transaksi pembelian dan penjualan.",
+          "Pengelolaan stok dan persediaan.",
+          "Pencatatan aset tetap.",
+          "Pengelolaan transaksi kas dan bank.",
+          "Pencatatan dan pengelolaan buku besar (General Ledger)."
+        ]
+      },
+      "tags": [
+        "Accurate Online",
+        "Accounting"
+      ]
+    },
+    {
+      "title": {
+        "id": "Google IT Support Offline Training by Work in Tech \u0026 IDN",
+        "en": "Google IT Support Offline Training by Work in Tech \u0026 IDN"
+      },
+      "provider": "SMK Catur Global",
+      "period": {
+        "id": "Juli 2022 (4–9 Juli, 6 hari, 07.00–20.00)",
+        "en": "July 2022 (4–9 July, 6 days, 7 AM–8 PM)"
+      },
+      "description": {
+        "id": "Trainer: Muhammad Royger (IDN Jonggol). Setelah pelatihan, menyampaikan sharing session tips dan trik CV serta LinkedIn agar tampil tinggi di pencarian Google, Bing, dan DuckDuckGo.",
+        "en": "Trainer: Muhammad Royger (IDN Jonggol). After the training, delivered a sharing session on CV and LinkedIn tips for better visibility in Google, Bing, and DuckDuckGo searches."
+      },
+      "materials": {
+        "id": [
+          "Cisco CCNA+NMS.",
+          "Linux Server.",
+          "DevOps (Git, Docker).",
+          "DevOps (CI/CD, Jenkins, Ansible).",
+          "AWS Cloud.",
+          "Fiber Optic.",
+          "Mikhmon/MikroTik Voucher Hotspot (Riko Firnando)."
+        ],
+        "en": [
+          "Cisco CCNA+NMS.",
+          "Linux Server.",
+          "DevOps (Git, Docker).",
+          "DevOps (CI/CD, Jenkins, Ansible).",
+          "AWS Cloud.",
+          "Fiber Optic.",
+          "Mikhmon/MikroTik Voucher Hotspot (Riko Firnando)."
+        ]
+      },
+      "tags": [
+        "Cisco",
+        "Linux",
+        "DevOps",
+        "AWS"
+      ]
+    },
+    {
+      "title": {
+        "id": "Kecerdasan Awan (Cloud Intelligence Track – Cycle 2)",
+        "en": "Kecerdasan Awan (Cloud Intelligence Track – Cycle 2)"
+      },
+      "provider": "MariBelajar (PT MariBelajar Indonesia Cerdas)",
+      "period": {
+        "id": "MSIB Kampus Merdeka 2022: Februari – Juli 2022 (7 Februari – 24 Juni 2022)",
+        "en": "Kampus Merdeka MSIB 2022: February – July 2022 (7 February – 24 June 2022)"
+      },
+      "description": {
+        "id": "Kelas Tricera. Misi: “Empowering Everyone to Learn”. Mentor: Agus Suparno, S.Si., S.Kom., M.Eng. (Microsoft MVP Indonesia). Dosen pembimbing: Manorang Sihotang, S.Kom., M.Kom.",
+        "en": "Tricera class. Mission: “Empowering Everyone to Learn”. Mentor: Agus Suparno, S.Si., S.Kom., M.Eng. (Microsoft MVP Indonesia). Academic supervisor: Manorang Sihotang, S.Kom., M.Kom."
+      },
+      "materials": {
+        "id": [
+          "Microsoft Azure Fundamentals (AZ-900).",
+          "Microsoft Azure Data Fundamentals.",
+          "Microsoft Azure AI Fundamentals.",
+          "Microsoft Power Platform Fundamentals.",
+          "Microsoft Dynamics 365 Fundamentals ERP.",
+          "Microsoft Dynamics 365 Fundamentals CRM.",
+          "Microsoft Security, Compliance, and Identity Fundamentals."
+        ],
+        "en": [
+          "Microsoft Azure Fundamentals (AZ-900).",
+          "Microsoft Azure Data Fundamentals.",
+          "Microsoft Azure AI Fundamentals.",
+          "Microsoft Power Platform Fundamentals.",
+          "Microsoft Dynamics 365 Fundamentals ERP.",
+          "Microsoft Dynamics 365 Fundamentals CRM.",
+          "Microsoft Security, Compliance, and Identity Fundamentals."
+        ]
+      },
+      "tags": [
+        "Azure",
+        "AI",
+        "Power Platform",
+        "Dynamics 365"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Jaringan Administrator \u0026 System Administrator (Angkatan 3)",
+        "en": "Pelatihan Jaringan Administrator \u0026 System Administrator (Angkatan 3)"
+      },
+      "provider": "Rumah Ngoprek Homeschooling",
+      "period": {
+        "id": "Juni 2022 (1 bulan)",
+        "en": "June 2022 (1 month)"
+      },
+      "description": {
+        "id": "Mentor/trainer: Ibu Nikmah Daulae, Bapak Supriyadi, dan Bapak Ziad Sobri (MikroTik Academy Trainer). Mengikuti pelatihan intensif sekaligus program sertifikasi MTCNA dan MTCRE dengan semangat #PANTANGPULANGSEBELUMREPLY.",
+        "en": "Mentors/trainers: Nikmah Daulae, Supriyadi, and Ziad Sobri (MikroTik Academy Trainer). Completed intensive training and the MTCNA and MTCRE certification programs with the motto #PANTANGPULANGSEBELUMREPLY."
+      },
+      "materials": {
+        "id": [
+          "Dasar jaringan.",
+          "MikroTik (MTCNA \u0026 MTCRE).",
+          "Linux System Administrator (Sysadmin)."
+        ],
+        "en": [
+          "Dasar jaringan.",
+          "MikroTik (MTCNA \u0026 MTCRE).",
+          "Linux System Administrator (Sysadmin)."
+        ]
+      },
+      "tags": [
+        "MikroTik",
+        "MTCNA",
+        "MTCRE",
+        "Linux"
+      ]
+    },
+    {
+      "title": {
+        "id": "Training Networking IDN Pamijahan",
+        "en": "Training Networking IDN Pamijahan"
+      },
+      "provider": "IDN Boarding School",
+      "period": {
+        "id": "Maret 2022 (15–22 Maret, 8 hari di Klaten, Jawa Tengah)",
+        "en": "March 2022 (15–22 March, 8 days in Klaten, Central Java)"
+      },
+      "description": {
+        "id": "Mengikuti Superlab Competition dan memperoleh merchandise.",
+        "en": "Joined the Superlab Competition and received merchandise."
+      },
+      "materials": {
+        "id": [
+          "Cisco CCNA — trainer Ahmad Daffah, Aldavi Azka Mahendra, Fawwaz Abid Yassin.",
+          "MTCNA — trainer Kamal Hanif Mazaya, Rasyad Naufal Ibrahim, Muhammad Salman Alghozy.",
+          "MTCRE — trainer Ahmad Daffah, Rifaldino, Syamil Rasydin.",
+          "Mini ISP FTTH, NMS, dan MikroTik Voucher Hotspot — trainer Alvi Muhammad Al Fatih dan Rahill Muhammad Wildan.",
+          "Superlab Competition + Merchandise."
+        ],
+        "en": [
+          "Cisco CCNA — trainer Ahmad Daffah, Aldavi Azka Mahendra, Fawwaz Abid Yassin.",
+          "MTCNA — trainer Kamal Hanif Mazaya, Rasyad Naufal Ibrahim, Muhammad Salman Alghozy.",
+          "MTCRE — trainer Ahmad Daffah, Rifaldino, Syamil Rasydin.",
+          "Mini ISP FTTH, NMS, dan MikroTik Voucher Hotspot — trainer Alvi Muhammad Al Fatih dan Rahill Muhammad Wildan.",
+          "Superlab Competition + Merchandise."
+        ]
+      },
+      "tags": [
+        "Cisco",
+        "MikroTik",
+        "FTTH",
+        "NMS"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Cisco CCNP Enterprise – Bootcamp 3 Hari",
+        "en": "Pelatihan Cisco CCNP Enterprise – Bootcamp 3 Hari"
+      },
+      "provider": "IDN Boarding School × Tekaje Cyber Community",
+      "period": {
+        "id": "Oktober 2021",
+        "en": "October 2021"
+      },
+      "description": {
+        "id": "Trainer: Faris Zaidan dan Khoirul Syawal.",
+        "en": "Trainers: Faris Zaidan and Khoirul Syawal."
+      },
+      "materials": {
+        "id": [
+          "EIGRP: dasar, karakteristik, Administrative Distance, metrik, dan lab.",
+          "OSPF: dasar, fitur, Link-State, jenis paket, dan lab.",
+          "BGP: AS, Path Vector Protocol, pesan, status neighbor, dan lab.",
+          "IPv6: pengalamatan, format alamat, dan lab.",
+          "MPLS: arsitektur, router, forwarding, kelebihan dan kekurangan, dan lab.",
+          "Network Automation: konsep, tools, Python, simulasi, dan lab.",
+          "Advanced Switching: VLAN, trunking, inter-VLAN routing, STP, PortFast, EtherChannel LACP/PAgP/Static, port security, HSRP, VRRP, dan GLBP."
+        ],
+        "en": [
+          "EIGRP: dasar, karakteristik, Administrative Distance, metrik, dan lab.",
+          "OSPF: dasar, fitur, Link-State, jenis paket, dan lab.",
+          "BGP: AS, Path Vector Protocol, pesan, status neighbor, dan lab.",
+          "IPv6: pengalamatan, format alamat, dan lab.",
+          "MPLS: arsitektur, router, forwarding, kelebihan dan kekurangan, dan lab.",
+          "Network Automation: konsep, tools, Python, simulasi, dan lab.",
+          "Advanced Switching: VLAN, trunking, inter-VLAN routing, STP, PortFast, EtherChannel LACP/PAgP/Static, port security, HSRP, VRRP, dan GLBP."
+        ]
+      },
+      "tags": [
+        "Cisco",
+        "CCNP",
+        "BGP",
+        "MPLS",
+        "Python"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan D-Link Certified Network Associate (DCNA) dan Ujian",
+        "en": "Pelatihan D-Link Certified Network Associate (DCNA) dan Ujian"
+      },
+      "provider": "D-Link Indonesia",
+      "period": {
+        "id": "Juli 2021 (26 Juli 2021, 09.00–17.00)",
+        "en": "July 2021 (26 July 2021, 9 AM–5 PM)"
+      },
+      "description": {
+        "id": "Trainer: Rahardian Fakhri.",
+        "en": "Trainer: Rahardian Fakhri."
+      },
+      "materials": {
+        "id": [
+          "Pelatihan dan ujian D-Link Certified Network Associate."
+        ],
+        "en": [
+          "Pelatihan dan ujian D-Link Certified Network Associate."
+        ]
+      },
+      "tags": [
+        "D-Link",
+        "DCNA"
+      ]
+    },
+    {
+      "title": {
+        "id": "Junior Web Developer Training",
+        "en": "Junior Web Developer Training"
+      },
+      "provider": "BPPTIK Kominfo",
+      "period": {
+        "id": "April 2021 (19–27 April 2021)",
+        "en": "April 2021 (19–27 April 2021)"
+      },
+      "description": {
+        "id": "Pelatihan pengembangan web, kesiapan kerja, komunikasi, dan etos kerja.",
+        "en": "Web-development, employability, communication, and work-ethic training."
+      },
+      "materials": {
+        "id": [
+          "Implementasi User Interface.",
+          "Perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia.",
+          "Penyusunan fungsi, file, dan sumber daya pemrograman dalam organisasi rapi.",
+          "Penulisan kode sesuai guidelines dan best practices.",
+          "Pemrograman terstruktur.",
+          "Penggunaan library atau komponen pre-existing.",
+          "Strategi pengembangan SDM TIK nasional.",
+          "Pengenalan BPPTIK Kominfo.",
+          "Hak atas kekayaan intelektual.",
+          "Mengidentifikasi dan mengembangkan konsep diri.",
+          "Persiapan melamar pekerjaan.",
+          "Keterampilan komunikasi efektif.",
+          "Etos kerja."
+        ],
+        "en": [
+          "Implementasi User Interface.",
+          "Perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia.",
+          "Penyusunan fungsi, file, dan sumber daya pemrograman dalam organisasi rapi.",
+          "Penulisan kode sesuai guidelines dan best practices.",
+          "Pemrograman terstruktur.",
+          "Penggunaan library atau komponen pre-existing.",
+          "Strategi pengembangan SDM TIK nasional.",
+          "Pengenalan BPPTIK Kominfo.",
+          "Hak atas kekayaan intelektual.",
+          "Mengidentifikasi dan mengembangkan konsep diri.",
+          "Persiapan melamar pekerjaan.",
+          "Keterampilan komunikasi efektif.",
+          "Etos kerja."
+        ]
+      },
+      "tags": [
+        "Web Development",
+        "UI",
+        "Programming"
+      ]
+    },
+    {
+      "title": {
+        "id": "Program Pelatihan Kecakapan Kerja (PKK) – Teknik Komputer dan Jaringan",
+        "en": "Program Pelatihan Kecakapan Kerja (PKK) – Teknik Komputer dan Jaringan"
+      },
+      "provider": "SMK Muhammadiyah Lemahabang Cirebon",
+      "period": {
+        "id": "Oktober 2020 – Desember 2020 (3 bulan)",
+        "en": "October 2020 – December 2020 (3 months)"
+      },
+      "description": {
+        "id": "Pelatihan fundamental jaringan, cabling, Cisco, dan MikroTik.",
+        "en": "Training in networking fundamentals, cabling, Cisco, and MikroTik."
+      },
+      "materials": {
+        "id": [
+          "Fundamental Computer Networking: IP Addressing, Subnetting, OSI Model, TCP/IP, perangkat/konektor, Switch PoE Aktif \u0026 Pasif, instalasi, topologi, desain LAN, pemeliharaan, dan role IT.",
+          "Network Cabling \u0026 Cisco Networking: terminasi dan crimping UTP Straight-Through/Crossover, console Cisco, Packet Tracer, perangkat fisik, dan Cisco Superlab.",
+          "MikroTik Networking: fungsi dan konfigurasi Router MikroTik, simulasi, praktik langsung, MikroTik Superlab, dan persiapan MTCNA."
+        ],
+        "en": [
+          "Fundamental Computer Networking: IP Addressing, Subnetting, OSI Model, TCP/IP, perangkat/konektor, Switch PoE Aktif \u0026 Pasif, instalasi, topologi, desain LAN, pemeliharaan, dan role IT.",
+          "Network Cabling \u0026 Cisco Networking: terminasi dan crimping UTP Straight-Through/Crossover, console Cisco, Packet Tracer, perangkat fisik, dan Cisco Superlab.",
+          "MikroTik Networking: fungsi dan konfigurasi Router MikroTik, simulasi, praktik langsung, MikroTik Superlab, dan persiapan MTCNA."
+        ]
+      },
+      "tags": [
+        "Networking",
+        "Cisco",
+        "MikroTik",
+        "MTCNA"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Daring Network Engineer: Cisco Certified Network Associate (CCNA)",
+        "en": "Pelatihan Daring Network Engineer: Cisco Certified Network Associate (CCNA)"
+      },
+      "provider": "Tekaje Cyber ID Community",
+      "period": {
+        "id": "Juli 2020 – Agustus 2020 (24 Juli – 24 Agustus 2020)",
+        "en": "July 2020 – August 2020 (24 July – 24 August 2020)"
+      },
+      "description": {
+        "id": "Trainer: Yastril Ilyas. Mempraktikkan dasar konfigurasi Cisco CCNA melalui ebook dan mengerjakan Superlab Cisco sebagai proyek akhir.",
+        "en": "Trainer: Yastril Ilyas. Practiced Cisco CCNA configuration fundamentals through an ebook and completed Cisco Superlab as the final project."
+      },
+      "tags": [
+        "Cisco",
+        "CCNA",
+        "Superlab"
+      ]
+    },
+    {
+      "title": {
+        "id": "Training Online 12 Days Road to MikroTik MTCNA",
+        "en": "Training Online 12 Days Road to MikroTik MTCNA"
+      },
+      "provider": "Muslim IT Expert Indonesia",
+      "period": {
+        "id": "Maret 2020 (7–18 Maret 2020, 12 hari)",
+        "en": "March 2020 (7–18 March 2020, 12 days)"
+      },
+      "description": {
+        "id": "Trainer: Gilang Cendana Awari, pendiri komunitas Muslim IT Expert (MIT) di Indonesia.",
+        "en": "Trainer: Gilang Cendana Awari, founder of the Muslim IT Expert (MIT) community in Indonesia."
+      },
+      "materials": {
+        "id": [
+          "Persiapan dan materi menuju sertifikasi MikroTik Certified Network Associate (MTCNA)."
+        ],
+        "en": [
+          "Persiapan dan materi menuju sertifikasi MikroTik Certified Network Associate (MTCNA)."
+        ]
+      },
+      "tags": [
+        "MikroTik",
+        "MTCNA"
+      ]
+    },
+    {
+      "title": {
+        "id": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang",
+        "en": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang"
+      },
+      "provider": "Tekaje Cyber Community",
+      "period": {
+        "id": "Agustus 2019 (1 bulan)",
+        "en": "August 2019 (1 month)"
+      },
+      "description": {
+        "id": "Trainer: Yastril Ilyas.",
+        "en": "Trainer: Yastril Ilyas."
+      },
+      "materials": {
+        "id": [
+          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
+        ],
+        "en": [
+          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
+        ]
+      },
+      "tags": [
+        "MikroTik",
+        "MTCNA"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Pengelasan Shielded Metal Arc Welding (SMAW)",
+        "en": "Pelatihan Pengelasan Shielded Metal Arc Welding (SMAW)"
+      },
+      "provider": "UPTD BLK Disnaker Kabupaten Tangerang",
+      "period": {
+        "id": "Juni 2019 – Juli 2019 (20 Juni – 31 Juli 2019)",
+        "en": "June 2019 – July 2019 (20 June – 31 July 2019)"
+      },
+      "description": {
+        "id": "Proyek akhir: membuat tralis jendela.",
+        "en": "Final project: built a window grille."
+      },
+      "materials": {
+        "id": [
+          "Matematika teknik.",
+          "Pengetahuan material.",
+          "Teknik menggambar.",
+          "Metode pengukuran.",
+          "Kerja bangku.",
+          "Pengelasan busur listrik.",
+          "Teknik dasar kelistrikan.",
+          "Pemeliharaan peralatan."
+        ],
+        "en": [
+          "Matematika teknik.",
+          "Pengetahuan material.",
+          "Teknik menggambar.",
+          "Metode pengukuran.",
+          "Kerja bangku.",
+          "Pengelasan busur listrik.",
+          "Teknik dasar kelistrikan.",
+          "Pemeliharaan peralatan."
+        ]
+      },
+      "tags": [
+        "SMAW",
+        "Welding"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan KMK Microsoft Office PowerPoint",
+        "en": "Pelatihan KMK Microsoft Office PowerPoint"
+      },
+      "provider": "PT KMK Global Sports",
+      "period": {
+        "id": "April 2019 (7 hari di SMK Prima Bakti Banten)",
+        "en": "April 2019 (7 days at SMK Prima Bakti Banten)"
+      },
+      "description": {
+        "id": "Instruktur: Bapak Yosep. Hasil akhir: proyek PowerPoint interaktif dan menarik.",
+        "en": "Instructor: Yosep. Final result: an interactive and engaging PowerPoint project."
+      },
+      "materials": {
+        "id": [
+          "Dasar-dasar Microsoft PowerPoint.",
+          "Penggunaan berbagai tools.",
+          "Pembuatan proyek desain sederhana."
+        ],
+        "en": [
+          "Dasar-dasar Microsoft PowerPoint.",
+          "Penggunaan berbagai tools.",
+          "Pembuatan proyek desain sederhana."
+        ]
+      },
+      "tags": [
+        "Microsoft PowerPoint",
+        "Design"
+      ]
+    },
+    {
+      "title": {
+        "id": "Pelatihan Docker dan Kubernetes",
+        "en": "Pelatihan Docker dan Kubernetes"
+      },
+      "provider": "STT Terpadu Nurul Fikri (Kampus A – Sekretariat)",
+      "period": {
+        "id": "Periode tidak tercantum dalam profil",
+        "en": "Dates not listed in the profile"
+      },
+      "description": {
+        "id": "Trainer: Slamet Santoso. Pelatihan container, pengelolaan aplikasi, deployment cloud, dan alur pengemasan aplikasi ke dalam container.",
+        "en": "Trainer: Slamet Santoso. Training in containers, application management, cloud deployment, and packaging applications into containers."
+      },
+      "materials": {
+        "id": [
+          "Konsep cloud computing, virtual machine, container, Docker, dan Kubernetes.",
+          "Menyiapkan Docker serta mengelola image dan container dengan Docker CLI.",
+          "Membuat image dengan Dockerfile dan membagikannya melalui Docker Hub.",
+          "Docker networking dan volume.",
+          "Aplikasi multi-container dengan Docker Compose.",
+          "Dasar Kubernetes: cluster, node, Pod, Deployment, dan Service.",
+          "Deployment aplikasi container di Kubernetes, replika, dan pembaruan aplikasi.",
+          "Layanan AWS dan penerapan Docker di cloud."
+        ],
+        "en": [
+          "Cloud computing, virtual machines, containers, Docker, and Kubernetes concepts.",
+          "Set up Docker and manage images and containers with Docker CLI.",
+          "Build images with Dockerfiles and share them through Docker Hub.",
+          "Docker networking and volumes.",
+          "Multi-container applications with Docker Compose.",
+          "Kubernetes fundamentals: clusters, nodes, Pods, Deployments, and Services.",
+          "Container deployment in Kubernetes, replicas, and application updates.",
+          "AWS services and Docker in the cloud."
+        ]
+      },
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "AWS"
+      ]
+    },
+    {
+      "title": {
+        "id": "MikroTik Certified Routing Engineer (MTCRE) – Fast Track Bootcamp",
+        "en": "MikroTik Certified Routing Engineer (MTCRE) – Fast Track Bootcamp"
+      },
+      "provider": "MikroTik training",
+      "period": {
+        "id": "4 hari, pukul 08.00–20.00 WIB",
+        "en": "4 days, 8 AM–8 PM WIB"
+      },
+      "description": {
+        "id": "Bootcamp routing, OSPF, tunneling, VLAN, dan manajemen paket.",
+        "en": "Bootcamp covering routing, OSPF, tunneling, VLANs, and packet management."
+      },
+      "materials": {
+        "id": [
+          "Routing statis: Static Routing, Simple Static Route Challenge, failover dengan Distance dan Check Gateway, Recursive Next-Hop Resolving, Routing Policy dengan Load Sharing dan Routing Mark, dan ECMP load balancing.",
+          "Routing dinamis OSPF: Single Area, Multi-Area, Redistribution, Redistribute Connected Network, Stub, Totally Stub, NSSA, Totally NSSA, Area Range, OSPF-In/Out filtering, Virtual Link, filtering, autentikasi, dan passive mode.",
+          "Teknologi tunneling: GRE, IPIP, dan EoIP Tunnel.",
+          "VLAN dan manajemen paket: VLAN Access Port, VLAN Trunk Port, serta modifikasi TTL menggunakan Prerouting."
+        ],
+        "en": [
+          "Routing statis: Static Routing, Simple Static Route Challenge, failover dengan Distance dan Check Gateway, Recursive Next-Hop Resolving, Routing Policy dengan Load Sharing dan Routing Mark, dan ECMP load balancing.",
+          "Routing dinamis OSPF: Single Area, Multi-Area, Redistribution, Redistribute Connected Network, Stub, Totally Stub, NSSA, Totally NSSA, Area Range, OSPF-In/Out filtering, Virtual Link, filtering, autentikasi, dan passive mode.",
+          "Teknologi tunneling: GRE, IPIP, dan EoIP Tunnel.",
+          "VLAN dan manajemen paket: VLAN Access Port, VLAN Trunk Port, serta modifikasi TTL menggunakan Prerouting."
+        ]
+      },
+      "tags": [
+        "MTCRE",
+        "OSPF",
+        "Routing",
+        "VLAN"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": {
+        "id": "Sertifikasi Internasional",
+        "en": "International Certifications"
+      },
+      "items": {
+        "id": [
+          "MTCNA (MikroTik Certified Network Associate)",
+          "MTCRE (MikroTik Certified Routing Engineer)",
+          "DCNA (D-Link Certified Network Associate)",
+          "OCNA (Omada Certified Network Associate)",
+          "Azure Data Fundamentals",
+          "365 Fundamentals"
+        ],
+        "en": [
+          "MTCNA (MikroTik Certified Network Associate)",
+          "MTCRE (MikroTik Certified Routing Engineer)",
+          "DCNA (D-Link Certified Network Associate)",
+          "OCNA (Omada Certified Network Associate)",
+          "Azure Data Fundamentals",
+          "365 Fundamentals"
+        ]
+      }
+    },
+    {
+      "title": {
+        "id": "Sertifikasi Nasional (BNSP)",
+        "en": "National Certifications (BNSP)"
+      },
+      "items": {
+        "id": [
+          "Junior Network Administrator BNSP",
+          "Advanced Computer Network Technician BNSP"
+        ],
+        "en": [
+          "Junior Network Administrator BNSP",
+          "Advanced Computer Network Technician BNSP"
+        ]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "bri-ubs",
+      "name": {
+        "id": "BRI Universal Biller System (UBS) Integration",
+        "en": "BRI Universal Biller System (UBS) Integration"
+      },
+      "summary": {
+        "id": "Pengalaman satu tahun sebagai QA Integrator pada integrasi Universal Biller System BRI.",
+        "en": "One year of experience as a QA Integrator on BRI’s Universal Biller System integration."
+      },
+      "role": {
+        "id": "QA Integrator – Manual \u0026 Automation Tester",
+        "en": "QA Integrator – Manual \u0026 Automation Tester"
+      },
+      "tags": [
+        "QA",
+        "API Testing",
+        "Integration",
+        "UT",
+        "SIT",
+        "UAT",
+        "E2E"
+      ],
+      "image": "",
+      "imageAlt": {
+        "id": "Ilustrasi integrasi UBS; dokumentasi publik belum tersedia.",
+        "en": "UBS integration illustration; public documentation is not available."
+      },
+      "art": "dashboard",
+      "caseStudy": {
+        "context": {
+          "id": "Mendukung integrasi sistem pembayaran dan biller dengan dokumentasi teknis LLD, IFA, dan HLD.",
+          "en": "Supported payment and biller integration using LLD, IFA, and HLD technical documentation."
+        },
+        "goal": {
+          "id": "Memastikan kualitas aplikasi, integrasi, dan keandalan transaksi.",
+          "en": "Ensure application quality, integration quality, and transaction reliability."
+        },
+        "contribution": {
+          "id": "Menyusun test plan dan test case, melakukan exploratory dan happy-path testing, test execution, defect reporting, API testing, dan dokumentasi hasil.",
+          "en": "Prepared test plans and cases, performed exploratory and happy-path testing, test execution, defect reporting, API testing, and result documentation."
+        },
+        "result": {
+          "id": "Mendukung UT, SIT, UAT, regression, dan E2E testing bersama tim lintas fungsi.",
+          "en": "Supported UT, SIT, UAT, regression, and E2E testing with cross-functional teams."
+        }
+      },
+      "links": {
+        "demo": "",
+        "repository": "",
+        "documentation": ""
+      }
+    },
+    {
+      "id": "telkomsel-hackathon",
+      "name": {
+        "id": "Telkomsel Projects \u0026 Tender Hackathon",
+        "en": "Telkomsel Projects \u0026 Tender Hackathon"
+      },
+      "summary": {
+        "id": "Lebih dari tiga tahun pengalaman QA dan operasional TI dalam berbagai proyek Telkomsel serta partisipasi dalam Telkomsel Tender Hackathon.",
+        "en": "More than three years of QA and IT operations experience across Telkomsel projects and participation in the Telkomsel Tender Hackathon."
+      },
+      "role": {
+        "id": "QA, Operations, dan peserta Tender Hackathon",
+        "en": "QA, Operations, and Tender Hackathon participant"
+      },
+      "tags": [
+        "Quality Assurance",
+        "Operations",
+        "API",
+        "Monitoring"
+      ],
+      "image": "",
+      "imageAlt": {
+        "id": "Ilustrasi proyek Telkomsel; dokumentasi publik belum tersedia.",
+        "en": "Telkomsel project illustration; public documentation is not available."
+      },
+      "art": "components",
+      "caseStudy": {
+        "context": {
+          "id": "Proyek Telkomsel membutuhkan pengujian, monitoring transaksi, analisis log, dan kolaborasi operasional.",
+          "en": "Telkomsel projects required testing, transaction monitoring, log analysis, and operational collaboration."
+        },
+        "goal": {
+          "id": "Menjaga reliability layanan dan mendukung proses tender melalui pemahaman teknis.",
+          "en": "Maintain service reliability and support the tender process through technical understanding."
+        },
+        "contribution": {
+          "id": "Melakukan pengujian manual/otomasi, memantau transaksi dan response time, serta ikut dalam Telkomsel Tender Hackathon.",
+          "en": "Performed manual/automation testing, monitored transactions and response times, and joined the Telkomsel Tender Hackathon."
+        },
+        "result": {
+          "id": "Kontribusi proyek dan dokumentasi publik akan dilengkapi saat tersedia.",
+          "en": "Project contributions and public documentation will be completed when available."
+        }
+      },
+      "links": {
+        "demo": "",
+        "repository": "",
+        "documentation": ""
+      }
+    },
+    {
+      "id": "network-virtualization-deployment",
+      "name": {
+        "id": "Infrastruktur Jaringan \u0026 Proxmox Virtualization Deployment",
+        "en": "Infrastruktur Jaringan \u0026 Proxmox Virtualization Deployment"
+      },
+      "summary": {
+        "id": "Instalasi dan deployment infrastruktur jaringan/server di Biznet Technovillage, neuCentrIX, dan Pasmar 1.",
+        "en": "Network and server infrastructure installation and deployment at Biznet Technovillage, neuCentrIX, and Pasmar 1."
+      },
+      "role": {
+        "id": "Network Support Engineer",
+        "en": "Network Support Engineer"
+      },
+      "tags": [
+        "Cisco",
+        "MikroTik",
+        "VLAN",
+        "Proxmox VE",
+        "Windows Server",
+        "Ubuntu"
+      ],
+      "image": "",
+      "imageAlt": {
+        "id": "Ilustrasi deployment infrastruktur; dokumentasi publik belum tersedia.",
+        "en": "Infrastructure deployment illustration; public documentation is not available."
+      },
+      "art": "catalog",
+      "caseStudy": {
+        "context": {
+          "id": "Implementasi rack server, switch, router, server, virtualisasi, dan konfigurasi jaringan di tiga lokasi.",
+          "en": "Implemented server racks, switches, routers, servers, virtualization, and network configuration across three sites."
+        },
+        "goal": {
+          "id": "Membangun segmentasi jaringan, virtualisasi, dan konektivitas yang siap digunakan.",
+          "en": "Build usable network segmentation, virtualization, and connectivity."
+        },
+        "contribution": {
+          "id": "Memasang perangkat, mengonfigurasi VLAN/MikroTik/Ruijie, memasang Proxmox, men-deploy VM, menyiapkan ISO, dan menyusun dokumentasi port allocation/MOP.",
+          "en": "Installed devices; configured VLANs, MikroTik, and Ruijie; installed Proxmox; deployed VMs; prepared ISOs; and created port-allocation/MOP documentation."
+        },
+        "result": {
+          "id": "Deployment 10 VM Windows Server dan Ubuntu Server 22.04 di Biznet serta implementasi jaringan dan Proxmox di neuCentrIX/Pasmar 1.",
+          "en": "Deployed 10 Windows Server and Ubuntu Server 22.04 VMs at Biznet and implemented networking and Proxmox at neuCentrIX/Pasmar 1."
+        }
+      },
+      "links": {
+        "demo": "",
+        "repository": "",
+        "documentation": ""
+      }
+    }
+  ],
+  "previews": {
+    "dashboard": {
+      "title": {
+        "id": "Ilustrasi integrasi QA",
+        "en": "QA integration illustration"
+      },
+      "tab": {
+        "id": "Dokumentasi menyusul",
+        "en": "Evidence pending"
+      },
+      "tasks": {
+        "id": [
+          "Pengujian",
+          "Integrasi",
+          "Operasional"
+        ],
+        "en": [
+          "Testing",
+          "Integration",
+          "Operations"
+        ]
+      },
+      "states": {
+        "id": [
+          "QA",
+          "Sistem",
+          "TI"
+        ],
+        "en": [
+          "QA",
+          "System",
+          "IT"
+        ]
+      }
+    },
+    "catalog": {
+      "title": {
+        "id": "Infrastruktur proyek",
+        "en": "Project infrastructure"
+      },
+      "tab": {
+        "id": "Dokumentasi menyusul",
+        "en": "Evidence pending"
+      },
+      "items": {
+        "id": [
+          "Switch",
+          "Server",
+          "Virtualisasi"
+        ],
+        "en": [
+          "Switch",
+          "Server",
+          "Virtualization"
+        ]
+      }
+    },
+    "notes": {
+      "title": {
+        "id": "Proyek jaringan",
+        "en": "Network project"
+      },
+      "tabs": {
+        "id": [
+          "Jaringan",
+          "Konfigurasi",
+          "Implementasi"
+        ],
+        "en": [
+          "Networking",
+          "Configuration",
+          "Implementation"
+        ]
+      },
+      "text": {
+        "id": "Detail topologi dan dokumentasi proyek akan dilengkapi.",
+        "en": "Topology and project documentation will be completed."
+      }
+    },
+    "components": {
+      "title": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "tab": {
+        "id": "Telkomsel Projects",
+        "en": "Telkomsel Projects"
+      },
+      "buttons": {
+        "id": [
+          "Quality Assurance",
+          "Operasional TI"
+        ],
+        "en": [
+          "Quality Assurance",
+          "IT Operations"
+        ]
+      }
+    }
+  },
+  "gallery": [
+    {
+      "id": "workshop",
+      "image": "assets/images/gallery/workshop.svg",
+      "title": {
+        "id": "Dokumentasi pelatihan jaringan",
+        "en": "Network training documentation"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "discussion",
+      "image": "assets/images/gallery/discussion.svg",
+      "title": {
+        "id": "Kolaborasi dan diskusi teknis",
+        "en": "Technical collaboration and discussion"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "presentation",
+      "image": "assets/images/gallery/presentation.svg",
+      "title": {
+        "id": "Presentasi dan berbagi pengetahuan",
+        "en": "Presentation and knowledge sharing"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "coding",
+      "image": "assets/images/gallery/coding.svg",
+      "title": {
+        "id": "Pengujian dan pekerjaan teknis",
+        "en": "Testing and technical work"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "community",
+      "image": "assets/images/gallery/community.svg",
+      "title": {
+        "id": "Kegiatan komunitas IT",
+        "en": "IT community activity"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "design",
+      "image": "assets/images/gallery/design.svg",
+      "title": {
+        "id": "Perancangan solusi sistem",
+        "en": "System solution design"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "learning",
+      "image": "assets/images/gallery/learning.svg",
+      "title": {
+        "id": "Pembelajaran dan sertifikasi",
+        "en": "Learning and certification"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "planning",
+      "image": "assets/images/gallery/planning.svg",
+      "title": {
+        "id": "Perencanaan implementasi",
+        "en": "Implementation planning"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "review",
+      "image": "assets/images/gallery/review.svg",
+      "title": {
+        "id": "Review kualitas dan dokumentasi",
+        "en": "Quality and documentation review"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "photography",
+      "image": "assets/images/gallery/photography.svg",
+      "title": {
+        "id": "Dokumentasi implementasi",
+        "en": "Implementation documentation"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "mentoring",
+      "image": "assets/images/gallery/mentoring.svg",
+      "title": {
+        "id": "Mentoring dan pendampingan",
+        "en": "Mentoring and guidance"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": false
+    },
+    {
+      "id": "volunteer",
+      "image": "assets/images/gallery/volunteer.svg",
+      "title": {
+        "id": "Kontribusi dan kegiatan sosial",
+        "en": "Contribution and social activity"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": false
+    }
+  ],
+  "contacts": [
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://wa.me/6289629678468"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "url": "mailto:rikofirnando73@yahoo.com"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/riko-firnando/"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/rikofirnando"
+    },
+    {
+      "id": "discord",
+      "label": "Discord",
+      "url": "https://discordapp.com/users/474390620299984906"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@mamangengineer"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/firnando.riko73/"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/rikofirnando37/"
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "url": "https://www.threads.com/@riko_firnando37"
+    },
+    {
+      "id": "quora",
+      "label": "Quora",
+      "url": "https://www.quora.com/profile/Riko-Firnando"
+    }
+  ]
+}

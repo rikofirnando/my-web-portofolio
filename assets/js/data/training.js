@@ -1,0 +1,573 @@
+/* Edit training content here. Keep id/en translations together; paths are relative to index.html. */
+(() => {
+  'use strict';
+  const { bilingual, bilingualList, photo } = window.PortfolioContent;
+  const training = [
+    {
+      "title": {
+        "id": "Bootcamp Manual QA Batch 28 dari Growia",
+        "en": "Manual QA Bootcamp Batch 28 by Growia"
+      },
+      "provider": "GROWIA",
+      "period": {
+        "id": "9 Oktober 2024 - 9 Februari 2024",
+        "en": "9 October 2024 - 9 February 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: GROWIA",
+          "Nama Pelatihan: Bootcamp Manual QA Batch 28 dari Growia",
+          "Lama Durasi Bootcamp: 5 bulan",
+          "Mulai Bootcamp: 9 Oktober 2024 - 9 Februari 2024",
+          "Mentor: Risdian Ciptayadi (Software Tester), Teten Sutendi (Software Tester), Tri Putra (Software Tester), Arrumi Alfarizi (Software Tester)"
+        ],
+        "en": [
+          "Provider: GROWIA",
+          "Training Name: Manual QA Bootcamp Batch 28 by Growia",
+          "Bootcamp Duration: 5 months",
+          "Bootcamp Dates: 9 October 2024 - 9 February 2024",
+          "Mentor: Risdian Ciptayadi (Software Tester), Teten Sutendi (Software Tester), Tri Putra (Software Tester), Arrumi Alfarizi (Software Tester)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. Pengenalan Software Testing.",
+          "2. Testing Fundamentals.",
+          "3. Test Planning dan Documentation.",
+          "4. Test Execution dan Defect Management.",
+          "5. Basics of Web Application Testing.",
+          "6. Fundamentals of API Testing.",
+          "7. Fundamentals of Mobile Application Testing.",
+          "8. Ethics dan Integrity in Software Testing.",
+          "9. Advanced Testing Skills dan Pratical Projects.",
+          "10. Final Project dan Creation of Portofolio.",
+          "11. Penggunaan tool API Postman, Jira Atlassian (Project Management), BrowserStack (Mobile App Testing), Intelij IDEA Maven, dan Selenium.",
+          "12. Job Search Strategy and Interviews.",
+          "13. Basic SQL queries.",
+          "14. Basic Test Automation."
+        ],
+        "en": [
+          "1. Introduction to Software Testing.",
+          "2. Testing Fundamentals.",
+          "3. Test Planning and Documentation.",
+          "4. Test Execution and Defect Management.",
+          "5. Basics of Web Application Testing.",
+          "6. Fundamentals of API Testing.",
+          "7. Fundamentals of Mobile Application Testing.",
+          "8. Ethics and Integrity in Software Testing.",
+          "9. Advanced Testing Skills and Practical Projects.",
+          "10. Final Project and Portfolio Creation.",
+          "11. Using the Postman API tool, Atlassian Jira (Project Management), BrowserStack (Mobile App Testing), IntelliJ IDEA with Maven, and Selenium.",
+          "12. Job Search Strategy and Interviews.",
+          "13. Basic SQL Queries.",
+          "14. Basic Test Automation."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "DevOps Training",
+        "en": "DevOps Training"
+      },
+      "provider": "ID-Networkers",
+      "period": {
+        "id": "Juni 2024 – Agustus 2024",
+        "en": "June 2024 – August 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: ID-Networkers",
+          "Nama Pelatihan: DevOps Training",
+          "Periode: Juni 2024 – Agustus 2024",
+          "Jadwal Pelaksanaan: 10–13 Juni 2024",
+          "Jadwal Pelaksanaan: 12–15 Agustus 2024 (Pengulangan Pelatihan)",
+          "Trainers: Deni Rismanto dan Bazigan Tsamara (ID-Networkers)"
+        ],
+        "en": [
+          "Provider: ID-Networkers",
+          "Training Name: DevOps Training",
+          "Period: June 2024 – August 2024",
+          "Training Schedule: 10–13 June 2024",
+          "Training Schedule: 12–15 August 2024 (Repeat Training)",
+          "Trainers: Deni Rismanto and Bazigan Tsamara (ID-Networkers)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mempelajari dasar-dasar DevOps, fungsi dan penerapannya, serta pengenalan berbagai tools pendukung, meliputi Git, GitHub, GitLab, Bitbucket, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, dan Grafana.",
+          "Memahami konsep Continuous Integration dan Continuous Delivery/Deployment (CI/CD), serta perbedaan penggunaan Version Control System (VCS) dan Non-Version Control System.",
+          "Memahami perbandingan alur kerja dan proses pengembangan aplikasi menggunakan metode tradisional dengan pendekatan DevOps.",
+          "Melaksanakan praktik laboratorium dasar menggunakan berbagai tools DevOps, seperti Git, GitHub, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, dan Grafana.",
+          "Mempraktikkan proses deployment aplikasi sederhana (simple apps) dengan membandingkan metode tradisional dan pendekatan DevOps.",
+          "Mempelajari konfigurasi dasar sistem operasi Linux untuk kebutuhan administrasi server, meliputi pengaturan waktu, tanggal, hostname, konfigurasi jaringan menggunakan Netplan, dan konfigurasi dasar lainnya.",
+          "Mengenal konsep Source Code Management (SCM) berbasis Cloud dan Self-Managed, serta implementasinya menggunakan Git, GitLab, dan Bitbucket.",
+          "Mempelajari konsep Testing Pyramid, meliputi Unit Testing (UT), Service/Integration Testing, End-to-End (E2E) Testing, dan User Interface (UI) Testing.",
+          "Mempraktikkan deployment aplikasi Floppy Bird dan Hextris ke dalam container menggunakan Docker.",
+          "Memahami perbedaan arsitektur aplikasi Monolithic dan Microservices beserta konsep dasar penerapannya."
+        ],
+        "en": [
+          "Studied DevOps fundamentals, its functions and applications, and supporting tools, including Git, GitHub, GitLab, Bitbucket, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, and Grafana.",
+          "Understood Continuous Integration and Continuous Delivery/Deployment (CI/CD), as well as the differences between using a Version Control System (VCS) and working without a Version Control System.",
+          "Understood the differences between traditional application development workflows and processes and the DevOps approach.",
+          "Completed introductory laboratory exercises using DevOps tools such as Git, GitHub, Jenkins, SonarQube, Docker, Docker Hub, Prometheus, and Grafana.",
+          "Practiced deploying simple applications, comparing traditional methods with the DevOps approach.",
+          "Studied basic Linux operating system configuration for server administration, including time, date, hostname, network configuration using Netplan, and other basic settings.",
+          "Learned about cloud-based and self-managed Source Code Management (SCM) and its implementation using Git, GitLab, and Bitbucket.",
+          "Studied the Testing Pyramid, including Unit Testing (UT), Service/Integration Testing, End-to-End (E2E) Testing, and User Interface (UI) Testing.",
+          "Practiced deploying the Floppy Bird and Hextris applications into containers using Docker.",
+          "Understood the differences between monolithic and microservices application architectures and the fundamentals of their implementation."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "Pelatihan daring \"Next Generation Network Cisco IPv6\" dari CEP-CCIT FTUI",
+        "en": "Online \"Next Generation Network Cisco IPv6\" Training by CEP-CCIT FTUI"
+      },
+      "provider": "CEP-CCIT FTUI",
+      "period": {
+        "id": "Juli 2024",
+        "en": "July 2024"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: CEP-CCIT FTUI",
+          "Nama Pelatihan: Pelatihan daring \"Next Generation Network Cisco IPv6\" dari CEP-CCIT FTUI",
+          "Periode: Juli 2024",
+          "Mentor: Assrudin",
+          "Mulai Pelatihan: 29 Juli 2024 - 30 Juli 2024",
+          "Lama Durasi: 2 hari"
+        ],
+        "en": [
+          "Provider: CEP-CCIT FTUI",
+          "Training Name: Online \"Next Generation Network Cisco IPv6\" Training by CEP-CCIT FTUI",
+          "Period: July 2024",
+          "Mentor: Assrudin",
+          "Training Dates: 29 July 2024 - 30 July 2024",
+          "Duration: 2 days"
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mempelajari konsep dasar pengalamatan jaringan IPv4 dan IPv6, termasuk karakteristik serta perbedaannya.",
+          "Memahami klasifikasi alamat IP (IP Address Classes) dan konsep dasar pengalamatan jaringan.",
+          "Mempelajari prinsip dasar komunikasi data dan mekanisme pertukaran informasi antarperangkat dalam jaringan komputer.",
+          "Mengenal berbagai media transmisi jaringan yang digunakan untuk menghubungkan perangkat komunikasi.",
+          "Mengenal perangkat jaringan Cisco beserta fungsi dan perannya dalam membangun infrastruktur jaringan komputer.",
+          "Melakukan simulasi dan praktik konfigurasi serta pengujian pengalamatan IPv6 menggunakan Cisco Packet Tracer."
+        ],
+        "en": [
+          "Studied the fundamentals of IPv4 and IPv6 network addressing, including their characteristics and differences.",
+          "Understood IP address classes and the fundamentals of network addressing.",
+          "Studied the fundamentals of data communication and mechanisms for exchanging information between devices on a computer network.",
+          "Explored the network transmission media used to connect communication devices.",
+          "Learned about Cisco networking devices and their functions and roles in building computer network infrastructure.",
+          "Simulated and practiced IPv6 addressing configuration and testing using Cisco Packet Tracer."
+        ]
+      },
+      "tags": []
+    },
+    {
+      "title": {
+        "id": "Pelatihan Ubuntu System Administration",
+        "en": "Ubuntu System Administration Training"
+      },
+      "provider": "Manusia Edu Tech",
+      "period": {
+        "id": "Juli 2023 - Juli 2023 (1 bulan)",
+        "en": "July 2023 - July 2023 (1 month)"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: Manusia Edu Tech",
+          "Nama Pelatihan: Pelatihan Ubuntu System Administration",
+          "Periode: Juli 2023 - Juli 2023 (1 bulan)",
+          "Mentor: Muhammad Ivan Chriana (Pendiri Manusia Edu Tech)"
+        ],
+        "en": [
+          "Provider: Manusia Edu Tech",
+          "Training Name: Ubuntu System Administration Training",
+          "Period: July 2023 - July 2023 (1 month)",
+          "Mentor: Muhammad Ivan Chriana (Founder of Manusia Edu Tech)"
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. Linux Fundamental: Pengenalan dan penggunaan perintah dasar Linux (Basic Commands).",
+          "2. DNS Service: Konfigurasi dan pengelolaan layanan DNS menggunakan BIND9.",
+          "3. Web Service: Instalasi dan konfigurasi web server menggunakan Apache2.",
+          "4. Database Service: Instalasi dan pengelolaan database menggunakan MariaDB.",
+          "5. Load Balancing: Konfigurasi dan pengelolaan load balancer menggunakan HAProxy.",
+          "6. Monitoring Service: Implementasi monitoring server dan infrastruktur menggunakan Zabbix.",
+          "7. Mail Service: Konfigurasi layanan email berbasis web menggunakan Roundcube.",
+          "8. FTP Service: Instalasi dan konfigurasi FTP Server menggunakan VSFTPD.",
+          "9. Proxy Service: Konfigurasi dan pengelolaan proxy server menggunakan Squid Proxy."
+        ],
+        "en": [
+          "1. Linux Fundamentals: Introduction to and use of basic Linux commands.",
+          "2. DNS Service: Configuration and management of DNS services using BIND9.",
+          "3. Web Service: Installation and configuration of a web server using Apache2.",
+          "4. Database Service: Installation and management of databases using MariaDB.",
+          "5. Load Balancing: Configuration and management of a load balancer using HAProxy.",
+          "6. Monitoring Service: Implementation of server and infrastructure monitoring using Zabbix.",
+          "7. Mail Service: Configuration of web-based email services using Roundcube.",
+          "8. FTP Service: Installation and configuration of an FTP server using VSFTPD.",
+          "9. Proxy Service: Configuration and management of a proxy server using Squid Proxy."
+        ]
+      },
+      "tags": []
+    },
+    {
+      title: bilingual('JNCIA Online Bootcamp (Juniper Networks Training)'),
+      provider: 'IDN Boarding School',
+      period: bilingual(
+        'November 2022 (26–27 November 2022)',
+        'November 2022 (26–27 November 2022)'
+      ),
+      description: bilingual(
+        'Trainer: Ikrar Rancang Jati (IDN Trainer).',
+        'Trainer: Ikrar Rancang Jati (IDN Trainer).'
+      ),
+      materials: bilingualList([
+        'Teknologi jaringan Juniper Networks.',
+        'Networking dan arsitektur perangkat Juniper.',
+        'Sistem operasi Juniper Junos dan CLI.',
+        'Konfigurasi dasar perangkat Juniper.',
+        'Routing, switching, dan pengelolaan jaringan.',
+        'Network troubleshooting dan administrasi perangkat Juniper untuk persiapan JNCIA.',
+      ]),
+      tags: ['Juniper', 'Junos', 'JNCIA'],
+    },
+    {
+      title: bilingual('Pelatihan Accurate.id Online'),
+      provider: 'Universitas Pramita Indonesia',
+      period: bilingual('Oktober 2022', 'October 2022'),
+      description: bilingual(
+        'Pelatihan platform akuntansi berbasis cloud Accurate Online.',
+        'Training on the Accurate Online cloud accounting platform.'
+      ),
+      materials: bilingualList([
+        'Pengenalan dan penggunaan Accurate Online.',
+        'Registrasi dan pembuatan akun pengguna.',
+        'Membuat dan mengelola database perusahaan.',
+        'Simulasi transaksi pembelian dan penjualan.',
+        'Pengelolaan stok dan persediaan.',
+        'Pencatatan aset tetap.',
+        'Pengelolaan transaksi kas dan bank.',
+        'Pencatatan dan pengelolaan buku besar (General Ledger).',
+      ]),
+      tags: ['Accurate Online', 'Accounting'],
+    },
+    {
+      title: bilingual('Google IT Support Offline Training by Work in Tech & IDN'),
+      provider: 'SMK Catur Global',
+      period: bilingual(
+        'Juli 2022 (4–9 Juli, 6 hari, 07.00–20.00)',
+        'July 2022 (4–9 July, 6 days, 7 AM–8 PM)'
+      ),
+      description: bilingual(
+        'Trainer: Muhammad Royger (IDN Jonggol). Setelah pelatihan, menyampaikan sharing session tips dan trik CV serta LinkedIn agar tampil tinggi di pencarian Google, Bing, dan DuckDuckGo.',
+        'Trainer: Muhammad Royger (IDN Jonggol). After the training, delivered a sharing session on CV and LinkedIn tips for better visibility in Google, Bing, and DuckDuckGo searches.'
+      ),
+      materials: bilingualList([
+        'Cisco CCNA+NMS.',
+        'Linux Server.',
+        'DevOps (Git, Docker).',
+        'DevOps (CI/CD, Jenkins, Ansible).',
+        'AWS Cloud.',
+        'Fiber Optic.',
+        'Mikhmon/MikroTik Voucher Hotspot (Riko Firnando).',
+      ]),
+      tags: ['Cisco', 'Linux', 'DevOps', 'AWS'],
+    },
+    {
+      title: bilingual('Kecerdasan Awan (Cloud Intelligence Track – Cycle 2)'),
+      provider: 'MariBelajar (PT MariBelajar Indonesia Cerdas)',
+      period: bilingual(
+        'MSIB Kampus Merdeka 2022: Februari – Juli 2022 (7 Februari – 24 Juni 2022)',
+        'Kampus Merdeka MSIB 2022: February – July 2022 (7 February – 24 June 2022)'
+      ),
+      description: bilingual(
+        'Kelas Tricera. Misi: “Empowering Everyone to Learn”. Mentor: Agus Suparno, S.Si., S.Kom., M.Eng. (Microsoft MVP Indonesia). Dosen pembimbing: Manorang Sihotang, S.Kom., M.Kom.',
+        'Tricera class. Mission: “Empowering Everyone to Learn”. Mentor: Agus Suparno, S.Si., S.Kom., M.Eng. (Microsoft MVP Indonesia). Academic supervisor: Manorang Sihotang, S.Kom., M.Kom.'
+      ),
+      materials: bilingualList([
+        'Microsoft Azure Fundamentals (AZ-900).',
+        'Microsoft Azure Data Fundamentals.',
+        'Microsoft Azure AI Fundamentals.',
+        'Microsoft Power Platform Fundamentals.',
+        'Microsoft Dynamics 365 Fundamentals ERP.',
+        'Microsoft Dynamics 365 Fundamentals CRM.',
+        'Microsoft Security, Compliance, and Identity Fundamentals.',
+      ]),
+      tags: ['Azure', 'AI', 'Power Platform', 'Dynamics 365'],
+    },
+    {
+      title: bilingual('Pelatihan Jaringan Administrator & System Administrator (Angkatan 3)'),
+      provider: 'Rumah Ngoprek Homeschooling',
+      period: bilingual('Juni 2022 (1 bulan)', 'June 2022 (1 month)'),
+      description: bilingual(
+        'Mentor/trainer: Ibu Nikmah Daulae, Bapak Supriyadi, dan Bapak Ziad Sobri (MikroTik Academy Trainer). Mengikuti pelatihan intensif sekaligus program sertifikasi MTCNA dan MTCRE dengan semangat #PANTANGPULANGSEBELUMREPLY.',
+        'Mentors/trainers: Nikmah Daulae, Supriyadi, and Ziad Sobri (MikroTik Academy Trainer). Completed intensive training and the MTCNA and MTCRE certification programs with the motto #PANTANGPULANGSEBELUMREPLY.'
+      ),
+      materials: bilingualList([
+        'Dasar jaringan.',
+        'MikroTik (MTCNA & MTCRE).',
+        'Linux System Administrator (Sysadmin).',
+      ]),
+      tags: ['MikroTik', 'MTCNA', 'MTCRE', 'Linux'],
+    },
+    {
+      title: bilingual('Training Networking IDN Pamijahan'),
+      provider: 'IDN Boarding School',
+      period: bilingual(
+        'Maret 2022 (15–22 Maret, 8 hari di Klaten, Jawa Tengah)',
+        'March 2022 (15–22 March, 8 days in Klaten, Central Java)'
+      ),
+      description: bilingual(
+        'Mengikuti Superlab Competition dan memperoleh merchandise.',
+        'Joined the Superlab Competition and received merchandise.'
+      ),
+      materials: bilingualList([
+        'Cisco CCNA — trainer Ahmad Daffah, Aldavi Azka Mahendra, Fawwaz Abid Yassin.',
+        'MTCNA — trainer Kamal Hanif Mazaya, Rasyad Naufal Ibrahim, Muhammad Salman Alghozy.',
+        'MTCRE — trainer Ahmad Daffah, Rifaldino, Syamil Rasydin.',
+        'Mini ISP FTTH, NMS, dan MikroTik Voucher Hotspot — trainer Alvi Muhammad Al Fatih dan Rahill Muhammad Wildan.',
+        'Superlab Competition + Merchandise.',
+      ]),
+      tags: ['Cisco', 'MikroTik', 'FTTH', 'NMS'],
+    },
+    {
+      title: bilingual('Pelatihan Cisco CCNP Enterprise – Bootcamp 3 Hari'),
+      provider: 'IDN Boarding School × Tekaje Cyber Community',
+      period: bilingual('Oktober 2021', 'October 2021'),
+      description: bilingual(
+        'Trainer: Faris Zaidan dan Khoirul Syawal.',
+        'Trainers: Faris Zaidan and Khoirul Syawal.'
+      ),
+      materials: bilingualList([
+        'EIGRP: dasar, karakteristik, Administrative Distance, metrik, dan lab.',
+        'OSPF: dasar, fitur, Link-State, jenis paket, dan lab.',
+        'BGP: AS, Path Vector Protocol, pesan, status neighbor, dan lab.',
+        'IPv6: pengalamatan, format alamat, dan lab.',
+        'MPLS: arsitektur, router, forwarding, kelebihan dan kekurangan, dan lab.',
+        'Network Automation: konsep, tools, Python, simulasi, dan lab.',
+        'Advanced Switching: VLAN, trunking, inter-VLAN routing, STP, PortFast, EtherChannel LACP/PAgP/Static, port security, HSRP, VRRP, dan GLBP.',
+      ]),
+      tags: ['Cisco', 'CCNP', 'BGP', 'MPLS', 'Python'],
+    },
+    {
+      title: bilingual('Pelatihan D-Link Certified Network Associate (DCNA) dan Ujian'),
+      provider: 'D-Link Indonesia',
+      period: bilingual(
+        'Juli 2021 (26 Juli 2021, 09.00–17.00)',
+        'July 2021 (26 July 2021, 9 AM–5 PM)'
+      ),
+      description: bilingual('Trainer: Rahardian Fakhri.', 'Trainer: Rahardian Fakhri.'),
+      materials: bilingualList(['Pelatihan dan ujian D-Link Certified Network Associate.']),
+      tags: ['D-Link', 'DCNA'],
+    },
+    {
+      title: bilingual('Junior Web Developer Training'),
+      provider: 'BPPTIK Kominfo',
+      period: bilingual('April 2021 (19–27 April 2021)', 'April 2021 (19–27 April 2021)'),
+      description: bilingual(
+        'Pelatihan pengembangan web, kesiapan kerja, komunikasi, dan etos kerja.',
+        'Web-development, employability, communication, and work-ethic training.'
+      ),
+      materials: bilingualList([
+        'Implementasi User Interface.',
+        'Perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia.',
+        'Penyusunan fungsi, file, dan sumber daya pemrograman dalam organisasi rapi.',
+        'Penulisan kode sesuai guidelines dan best practices.',
+        'Pemrograman terstruktur.',
+        'Penggunaan library atau komponen pre-existing.',
+        'Strategi pengembangan SDM TIK nasional.',
+        'Pengenalan BPPTIK Kominfo.',
+        'Hak atas kekayaan intelektual.',
+        'Mengidentifikasi dan mengembangkan konsep diri.',
+        'Persiapan melamar pekerjaan.',
+        'Keterampilan komunikasi efektif.',
+        'Etos kerja.',
+      ]),
+      tags: ['Web Development', 'UI', 'Programming'],
+    },
+    {
+      title: bilingual('Program Pelatihan Kecakapan Kerja (PKK) – Teknik Komputer dan Jaringan'),
+      provider: 'SMK Muhammadiyah Lemahabang Cirebon',
+      period: bilingual(
+        'Oktober 2020 – Desember 2020 (3 bulan)',
+        'October 2020 – December 2020 (3 months)'
+      ),
+      description: bilingual(
+        'Pelatihan fundamental jaringan, cabling, Cisco, dan MikroTik.',
+        'Training in networking fundamentals, cabling, Cisco, and MikroTik.'
+      ),
+      materials: bilingualList([
+        'Fundamental Computer Networking: IP Addressing, Subnetting, OSI Model, TCP/IP, perangkat/konektor, Switch PoE Aktif & Pasif, instalasi, topologi, desain LAN, pemeliharaan, dan role IT.',
+        'Network Cabling & Cisco Networking: terminasi dan crimping UTP Straight-Through/Crossover, console Cisco, Packet Tracer, perangkat fisik, dan Cisco Superlab.',
+        'MikroTik Networking: fungsi dan konfigurasi Router MikroTik, simulasi, praktik langsung, MikroTik Superlab, dan persiapan MTCNA.',
+      ]),
+      tags: ['Networking', 'Cisco', 'MikroTik', 'MTCNA'],
+    },
+    {
+      title: bilingual(
+        'Pelatihan Daring Network Engineer: Cisco Certified Network Associate (CCNA)'
+      ),
+      provider: 'Tekaje Cyber ID Community',
+      period: bilingual(
+        'Juli 2020 – Agustus 2020 (24 Juli – 24 Agustus 2020)',
+        'July 2020 – August 2020 (24 July – 24 August 2020)'
+      ),
+      description: bilingual(
+        'Trainer: Yastril Ilyas. Mempraktikkan dasar konfigurasi Cisco CCNA melalui ebook dan mengerjakan Superlab Cisco sebagai proyek akhir.',
+        'Trainer: Yastril Ilyas. Practiced Cisco CCNA configuration fundamentals through an ebook and completed Cisco Superlab as the final project.'
+      ),
+      tags: ['Cisco', 'CCNA', 'Superlab'],
+    },
+    {
+      title: bilingual('Training Online 12 Days Road to MikroTik MTCNA'),
+      provider: 'Muslim IT Expert Indonesia',
+      period: bilingual(
+        'Maret 2020 (7–18 Maret 2020, 12 hari)',
+        'March 2020 (7–18 March 2020, 12 days)'
+      ),
+      description: bilingual(
+        'Trainer: Gilang Cendana Awari, pendiri komunitas Muslim IT Expert (MIT) di Indonesia.',
+        'Trainer: Gilang Cendana Awari, founder of the Muslim IT Expert (MIT) community in Indonesia.'
+      ),
+      materials: bilingualList([
+        'Persiapan dan materi menuju sertifikasi MikroTik Certified Network Associate (MTCNA).',
+      ]),
+      tags: ['MikroTik', 'MTCNA'],
+    },
+    {
+      title: bilingual('Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang'),
+      provider: 'Tekaje Cyber Community',
+      period: bilingual('Agustus 2019 (1 bulan)', 'August 2019 (1 month)'),
+      description: bilingual('Trainer: Yastril Ilyas.', 'Trainer: Yastril Ilyas.'),
+      materials: bilingualList(['Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA.']),
+      tags: ['MikroTik', 'MTCNA'],
+    },
+    {
+      title: bilingual('Pelatihan Pengelasan Shielded Metal Arc Welding (SMAW)'),
+      provider: 'UPTD BLK Disnaker Kabupaten Tangerang',
+      period: bilingual(
+        'Juni 2019 – Juli 2019 (20 Juni – 31 Juli 2019)',
+        'June 2019 – July 2019 (20 June – 31 July 2019)'
+      ),
+      description: bilingual(
+        'Proyek akhir: membuat tralis jendela.',
+        'Final project: built a window grille.'
+      ),
+      materials: bilingualList([
+        'Matematika teknik.',
+        'Pengetahuan material.',
+        'Teknik menggambar.',
+        'Metode pengukuran.',
+        'Kerja bangku.',
+        'Pengelasan busur listrik.',
+        'Teknik dasar kelistrikan.',
+        'Pemeliharaan peralatan.',
+      ]),
+      tags: ['SMAW', 'Welding'],
+    },
+    {
+      title: bilingual('Pelatihan KMK Microsoft Office PowerPoint'),
+      provider: 'PT KMK Global Sports',
+      period: bilingual(
+        'April 2019 (7 hari di SMK Prima Bakti Banten)',
+        'April 2019 (7 days at SMK Prima Bakti Banten)'
+      ),
+      description: bilingual(
+        'Instruktur: Bapak Yosep. Hasil akhir: proyek PowerPoint interaktif dan menarik.',
+        'Instructor: Yosep. Final result: an interactive and engaging PowerPoint project.'
+      ),
+      materials: bilingualList([
+        'Dasar-dasar Microsoft PowerPoint.',
+        'Penggunaan berbagai tools.',
+        'Pembuatan proyek desain sederhana.',
+      ]),
+      tags: ['Microsoft PowerPoint', 'Design'],
+    },
+    {
+      title: bilingual('Pelatihan Docker dan Kubernetes'),
+      provider: 'STT Terpadu Nurul Fikri (Kampus A – Sekretariat)',
+      period: bilingual('Periode tidak tercantum dalam profil', 'Dates not listed in the profile'),
+      description: bilingual(
+        'Trainer: Slamet Santoso. Pelatihan container, pengelolaan aplikasi, deployment cloud, dan alur pengemasan aplikasi ke dalam container.',
+        'Trainer: Slamet Santoso. Training in containers, application management, cloud deployment, and packaging applications into containers.'
+      ),
+      materials: bilingualList(
+        [
+          'Konsep cloud computing, virtual machine, container, Docker, dan Kubernetes.',
+          'Menyiapkan Docker serta mengelola image dan container dengan Docker CLI.',
+          'Membuat image dengan Dockerfile dan membagikannya melalui Docker Hub.',
+          'Docker networking dan volume.',
+          'Aplikasi multi-container dengan Docker Compose.',
+          'Dasar Kubernetes: cluster, node, Pod, Deployment, dan Service.',
+          'Deployment aplikasi container di Kubernetes, replika, dan pembaruan aplikasi.',
+          'Layanan AWS dan penerapan Docker di cloud.',
+        ],
+        [
+          'Cloud computing, virtual machines, containers, Docker, and Kubernetes concepts.',
+          'Set up Docker and manage images and containers with Docker CLI.',
+          'Build images with Dockerfiles and share them through Docker Hub.',
+          'Docker networking and volumes.',
+          'Multi-container applications with Docker Compose.',
+          'Kubernetes fundamentals: clusters, nodes, Pods, Deployments, and Services.',
+          'Container deployment in Kubernetes, replicas, and application updates.',
+          'AWS services and Docker in the cloud.',
+        ]
+      ),
+      tags: ['Docker', 'Kubernetes', 'AWS'],
+    },
+    {
+      title: bilingual('MikroTik Certified Routing Engineer (MTCRE) – Fast Track Bootcamp'),
+      provider: 'MikroTik training',
+      period: bilingual('4 hari, pukul 08.00–20.00 WIB', '4 days, 8 AM–8 PM WIB'),
+      description: bilingual(
+        'Bootcamp routing, OSPF, tunneling, VLAN, dan manajemen paket.',
+        'Bootcamp covering routing, OSPF, tunneling, VLANs, and packet management.'
+      ),
+      materials: bilingualList([
+        'Routing statis: Static Routing, Simple Static Route Challenge, failover dengan Distance dan Check Gateway, Recursive Next-Hop Resolving, Routing Policy dengan Load Sharing dan Routing Mark, dan ECMP load balancing.',
+        'Routing dinamis OSPF: Single Area, Multi-Area, Redistribution, Redistribute Connected Network, Stub, Totally Stub, NSSA, Totally NSSA, Area Range, OSPF-In/Out filtering, Virtual Link, filtering, autentikasi, dan passive mode.',
+        'Teknologi tunneling: GRE, IPIP, dan EoIP Tunnel.',
+        'VLAN dan manajemen paket: VLAN Access Port, VLAN Trunk Port, serta modifikasi TTL menggunakan Prerouting.',
+      ]),
+      tags: ['MTCRE', 'OSPF', 'Routing', 'VLAN'],
+    },
+  ];
+  Object.assign(window.PORTFOLIO_DATA, {
+    training,
+    certifications: [
+      {
+        title: bilingual('Sertifikasi Internasional', 'International Certifications'),
+        items: bilingualList([
+          'MTCNA (MikroTik Certified Network Associate)',
+          'MTCRE (MikroTik Certified Routing Engineer)',
+          'DCNA (D-Link Certified Network Associate)',
+          'OCNA (Omada Certified Network Associate)',
+          'Azure Data Fundamentals',
+          '365 Fundamentals',
+        ]),
+      },
+      {
+        title: bilingual('Sertifikasi Nasional (BNSP)', 'National Certifications (BNSP)'),
+        items: bilingualList([
+          'Junior Network Administrator BNSP',
+          'Advanced Computer Network Technician BNSP',
+        ]),
+      },
+    ]
+  });
+  Object.assign(window.PORTFOLIO_DATA.ui, {
+    trainingDialogTitle: bilingual('Detail pelatihan', 'Training details'),
+    materials: bilingual('Materi dan kompetensi', 'Topics and competencies'),
+    technology: bilingual('Teknologi & Alat Pendukung', 'Technologies & Supporting Tools'),
+    certifications: bilingual('Sertifikasi', 'Certifications')
+  });
+})();

@@ -1,0 +1,42 @@
+# Personal source documents and credentials (public content lives in assets/js/data/)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pdf
+!assets/documents/cv.pdf
+profile.md
+additional_profile.md
+profil_lengkap_riko_firnando.md
+tambahan_konten_portofolio_riko_firnando.md
+.aws/
+
+# Local output, backups, browser profiles and design drafts
+tmp/
+output/
+.hallmark/
+dist/
+wireframe-preview.html
+
+# Keep legacy paths excluded if an old backup is restored
+/data.js
+/app.js
+/styles.css
+/education.css
+/education.js
+/gallery.js
+/slider.js
+/assets/gallery/
+
+# OS/editor/deployment caches
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+node_modules/
+.vercel/
+.netlify/
