@@ -3,8 +3,8 @@
   'use strict';
   Object.assign(window.PORTFOLIO_DATA, {
   "sampleContent": false,
-  "cvUrl": "",
-  "cvAvailable": false,
+  "cvUrl": "assets/documents/cv.pdf",
+  "cvAvailable": true,
   "site": {
     "url": "https://learnwithriko.my.id/",
     "image": "https://learnwithriko.my.id/assets/images/social-preview.png",
