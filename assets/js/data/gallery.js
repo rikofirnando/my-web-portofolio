@@ -1,52 +1,206 @@
-/* Edit gallery content here. Keep id/en translations together; paths are relative to index.html. */
+/* Galeri: edited visually or manually. ID/EN content is JSON-escaped. */
 (() => {
   'use strict';
-  const { bilingual, bilingualList, photo } = window.PortfolioContent;
-  const gallery = [
-    ['workshop', 'Dokumentasi pelatihan jaringan', 'Network training documentation'],
-    ['discussion', 'Kolaborasi dan diskusi teknis', 'Technical collaboration and discussion'],
-    ['presentation', 'Presentasi dan berbagi pengetahuan', 'Presentation and knowledge sharing'],
-    ['coding', 'Pengujian dan pekerjaan teknis', 'Testing and technical work'],
-    ['community', 'Kegiatan komunitas IT', 'IT community activity'],
-    ['design', 'Perancangan solusi sistem', 'System solution design'],
-    ['learning', 'Pembelajaran dan sertifikasi', 'Learning and certification'],
-    ['planning', 'Perencanaan implementasi', 'Implementation planning'],
-    ['review', 'Review kualitas dan dokumentasi', 'Quality and documentation review'],
-    ['photography', 'Dokumentasi implementasi', 'Implementation documentation'],
-    ['mentoring', 'Mentoring dan pendampingan', 'Mentoring and guidance'],
-    ['volunteer', 'Kontribusi dan kegiatan sosial', 'Contribution and social activity'],
-  ].map(([id, title, en]) => ({
-    id,
-    image: `assets/images/gallery/${id}.svg`,
-    title: bilingual(title, en),
-    description: bilingual(
-      'Dokumentasi visual terkait perjalanan profesional Riko Firnando.',
-      'Visual documentation from Riko Firnando’s professional journey.'
-    ),
-    featured: !['mentoring', 'volunteer'].includes(id),
-  }));
   Object.assign(window.PORTFOLIO_DATA, {
-    gallery
-  });
+  "gallery": [
+    {
+      "id": "workshop",
+      "image": "assets/images/gallery/workshop.svg",
+      "title": {
+        "id": "Dokumentasi pelatihan jaringan",
+        "en": "Network training documentation"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "discussion",
+      "image": "assets/images/gallery/discussion.svg",
+      "title": {
+        "id": "Kolaborasi dan diskusi teknis",
+        "en": "Technical collaboration and discussion"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "presentation",
+      "image": "assets/images/gallery/presentation.svg",
+      "title": {
+        "id": "Presentasi dan berbagi pengetahuan",
+        "en": "Presentation and knowledge sharing"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "coding",
+      "image": "assets/images/gallery/coding.svg",
+      "title": {
+        "id": "Pengujian dan pekerjaan teknis",
+        "en": "Testing and technical work"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "community",
+      "image": "assets/images/gallery/community.svg",
+      "title": {
+        "id": "Kegiatan komunitas IT",
+        "en": "IT community activity"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "design",
+      "image": "assets/images/gallery/design.svg",
+      "title": {
+        "id": "Perancangan solusi sistem",
+        "en": "System solution design"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "learning",
+      "image": "assets/images/gallery/learning.svg",
+      "title": {
+        "id": "Pembelajaran dan sertifikasi",
+        "en": "Learning and certification"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "planning",
+      "image": "assets/images/gallery/planning.svg",
+      "title": {
+        "id": "Perencanaan implementasi",
+        "en": "Implementation planning"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "review",
+      "image": "assets/images/gallery/review.svg",
+      "title": {
+        "id": "Review kualitas dan dokumentasi",
+        "en": "Quality and documentation review"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "photography",
+      "image": "assets/images/gallery/photography.svg",
+      "title": {
+        "id": "Dokumentasi implementasi",
+        "en": "Implementation documentation"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": true
+    },
+    {
+      "id": "mentoring",
+      "image": "assets/images/gallery/mentoring.svg",
+      "title": {
+        "id": "Mentoring dan pendampingan",
+        "en": "Mentoring and guidance"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": false
+    },
+    {
+      "id": "volunteer",
+      "image": "assets/images/gallery/volunteer.svg",
+      "title": {
+        "id": "Kontribusi dan kegiatan sosial",
+        "en": "Contribution and social activity"
+      },
+      "description": {
+        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
+        "en": "Visual documentation from Riko Firnando’s professional journey."
+      },
+      "featured": false
+    }
+  ]
+});
   Object.assign(window.PORTFOLIO_DATA.ui, {
-    galleryTitle: bilingual('Galeri', 'Gallery'),
-    galleryViewAll: bilingual('Lihat Semua Galeri', 'View Full Gallery'),
-    galleryClose: bilingual('Tutup galeri', 'Close gallery'),
-    galleryPhoto: bilingual('Lihat foto', 'View photo'),
-    galleryPrevious: bilingual('Foto sebelumnya', 'Previous photo'),
-    galleryNext: bilingual('Foto berikutnya', 'Next photo'),
-    galleryPreview: bilingual(
-      'Dokumentasi kegiatan dan perjalanan profesional',
-      'Professional activity and journey documentation'
-    ),
-    galleryIntro: bilingual(
-      'Koleksi dokumentasi kegiatan, pembelajaran, dan pekerjaan teknis.',
-      'A collection of activity, learning, and technical-work documentation.'
-    ),
-    galleryEmpty: bilingual('Belum ada dokumentasi galeri.', 'No gallery documentation yet.'),
-    galleryImageFallback: bilingual(
-      'Dokumentasi visual belum tersedia',
-      'Visual documentation is not available'
-    )
-  });
+  "galleryTitle": {
+    "id": "Galeri",
+    "en": "Gallery"
+  },
+  "galleryViewAll": {
+    "id": "Lihat Semua Galeri",
+    "en": "View Full Gallery"
+  },
+  "galleryClose": {
+    "id": "Tutup galeri",
+    "en": "Close gallery"
+  },
+  "galleryPhoto": {
+    "id": "Lihat foto",
+    "en": "View photo"
+  },
+  "galleryPrevious": {
+    "id": "Foto sebelumnya",
+    "en": "Previous photo"
+  },
+  "galleryNext": {
+    "id": "Foto berikutnya",
+    "en": "Next photo"
+  },
+  "galleryPreview": {
+    "id": "Dokumentasi kegiatan dan perjalanan profesional",
+    "en": "Professional activity and journey documentation"
+  },
+  "galleryIntro": {
+    "id": "Koleksi dokumentasi kegiatan, pembelajaran, dan pekerjaan teknis.",
+    "en": "A collection of activity, learning, and technical-work documentation."
+  },
+  "galleryEmpty": {
+    "id": "Belum ada dokumentasi galeri.",
+    "en": "No gallery documentation yet."
+  },
+  "galleryImageFallback": {
+    "id": "Dokumentasi visual belum tersedia",
+    "en": "Visual documentation is not available"
+  }
+});
 })();
