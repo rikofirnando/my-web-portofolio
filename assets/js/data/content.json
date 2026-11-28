@@ -347,7 +347,7 @@
       "en": "MTCNA, MTCRE, DCNA, OCNA"
     },
     "initials": "RF",
-    "photo": "",
+    "photo": "assets/images/profile/img-20260706-wa0060-a910ae77.webp",
     "photoAlt": {
       "id": "Foto profil Riko Firnando",
       "en": "Portrait of Riko Firnando"
@@ -622,7 +622,8 @@
           "Practiced Taekwondo outside school."
         ]
       },
-      "photos": []
+      "photos": [],
+      "photoGallery": false
     },
     {
       "institution": "SDN Mekar Bakti 1",
@@ -642,7 +643,8 @@
         "id": "Pendidikan dasar di SDN Mekar Bakti 1.",
         "en": "Primary education at SDN Mekar Bakti 1."
       },
-      "photos": []
+      "photos": [],
+      "photoGallery": false
     }
   ],
   "educationUi": {
@@ -756,6 +758,10 @@
           "Prepared, completed, and finalized the administrative documents and supporting files required throughout the election activities.",
           "Distributed election invitations to residents in the assigned area one and two days before the regional elections."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -814,6 +820,10 @@
           "Printed and reported the results for each of the seven ballot papers, covering the presidential election (PPWP), DPR RI, DPD, Banten Provincial DPRD, and Tangerang Regency/City DPRD, for distribution to witnesses and polling-station supervisors.",
           "Ensured that the election process ran smoothly."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -856,6 +866,10 @@
         "en": [
           "Reviewed and completed work documentation left unfinished by other technicians to ensure that project reports were complete."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -902,6 +916,10 @@
           "Tested internet connection quality, including access speed, ping response, and the WAN failover mechanism, to ensure reliable network connectivity.",
           "Documented work activities and results as part of the project completion report."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -950,6 +968,10 @@
           "Organized and managed network equipment, cables, and adapters to keep the installation tidy and orderly.",
           "Prepared work-result documentation, including User Acceptance Test (UAT) records and the installation completion report (Berita Acara Instalasi/BAI)."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -998,6 +1020,10 @@
           "Organized and tidied all network equipment, including 4G LTE modems/routers, the firewall, switch, access point (AP), UTP cables, and adapters.",
           "Documented all work activities, including User Acceptance Test (UAT) testing and preparation of the installation completion report (Berita Acara Instalasi/BAI)."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1048,6 +1074,10 @@
           "Documented the User Acceptance Test (UAT) and prepared the installation completion report (Berita Acara Instalasi/BAI) as the work completion report.",
           "Collaborated with colleague Faqih to install an external antenna."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1092,6 +1122,10 @@
           "Coordinated a documentation session with participants at the end of the training activities.",
           "Reminded participants of training dates and times to keep activities aligned with the planned agenda."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1144,6 +1178,14 @@
           "Prepared work, operational activity, and task-result documentation.",
           "Backed up device and system configurations for recovery and infrastructure maintenance."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1176,6 +1218,10 @@
           "Deployed 10 Windows Server and Ubuntu Server 22.04 virtual machines in Proxmox.",
           "Imported VirtIO, Windows Server, and Ubuntu Server 22.04 ISO files for virtual-machine OS installation."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1206,6 +1252,10 @@
           "Installed and deployed Proxmox Virtual Environment (VE) as the server virtualization platform.",
           "Downloaded and imported Ubuntu Server 22.04 and VirtIO ISOs for Windows OS installation in Proxmox."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1248,6 +1298,14 @@
           "Inventoried device credentials, IP addresses, usernames, passwords, and serial numbers.",
           "Prepared the Management of Procedure (MOP) and supported User Acceptance Testing (UAT)."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1298,6 +1356,14 @@
           "Set up and configured Pertamina SM5.",
           "Created meeting attendance forms."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1328,6 +1394,14 @@
           "Served as Year 11 homeroom teacher and monitored student development.",
           "Processed academic grades and distributed report cards to parents or guardians."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1364,6 +1438,10 @@
           "Invigilated the TKJ vocational competency exam.",
           "Served as Year 12 homeroom teacher and monitored academic progress and discipline."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1390,6 +1468,14 @@
           "IT support and network administration: installed, configured, operated, repaired, and maintained computer hardware and software; managed school network infrastructure; troubleshot computers and networks; and kept the network ready for operations and learning.",
           "Exam supervision: ensured orderly exams; served as a Computer-Based National Assessment (ANBK) proctor; and helped prepare ANBK devices and infrastructure."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1416,6 +1502,14 @@
           "Printer maintenance and support: maintained printers, replaced ink at client sites, and provided operational support.",
           "Client and logistics support: delivered on-site technical service and operational supplies, including one-rim printer paper."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1444,6 +1538,14 @@
           "Maintained the university computer laboratory.",
           "Helped lecturers teach students correct UTP cabling and testing during laboratory classes."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1464,6 +1566,14 @@
         "en": [
           "Installed STP CAT 6A connectors at a paint-industry factory to connect machines."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1488,6 +1598,14 @@
           "Learned and practiced fiber-optic installation.",
           "Learned and practiced CCTV installation."
         ]
+      },
+      "description": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     },
     {
@@ -1514,6 +1632,10 @@
           "Counted 100 heating cables in each batch.",
           "Performed Quality Control (QC) on heating cables."
         ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
       }
     }
   ],
@@ -1540,7 +1662,8 @@
           "User privilege management: CREATE USER, GRANT, REVOKE.",
           "Client environment settings and output-formatting commands: SET, COLUMN, and other formatting commands."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1576,7 +1699,8 @@
           "Document APIs with Swagger.",
           "Create MoP (Method of Procedure) documents."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1608,7 +1732,8 @@
           "Task Scheduling.",
           "Shell Scripting."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1654,7 +1779,8 @@
           "PowerShell Fundamentals.",
           "Basic Windows Administration."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1682,7 +1808,8 @@
           "Support the performance-testing team during preparation and execution.",
           "Prepare daily operational reports and monitor systems with Grafana, Splunk, Dynatrace, and Elasticsearch."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1720,7 +1847,8 @@
           "WebDav.",
           "NFS."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1736,7 +1864,8 @@
           "Windows: 7, 8, 8.1, 10, 11.",
           "Linux: Debian, Ubuntu, Kubuntu, Lubuntu, Linux Mint, PopOS, Arch Linux, CentOS, RedHat."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -1754,7 +1883,8 @@
           "Create and assign tasks to yourself or other team members.",
           "Update the status and progress of assigned tasks."
         ]
-      }
+      },
+      "toolGroup": false
     },
     {
       "title": {
@@ -2707,7 +2837,11 @@
         "Cisco",
         "CCNA",
         "Superlab"
-      ]
+      ],
+      "materials": {
+        "id": [],
+        "en": []
+      }
     },
     {
       "title": {
@@ -3373,53 +3507,93 @@
   "contacts": [
     {
       "id": "whatsapp",
-      "label": "WhatsApp",
-      "url": "https://wa.me/6289629678468"
+      "label": {
+        "id": "WhatsApp",
+        "en": "WhatsApp"
+      },
+      "url": "https://wa.me/6289629678468",
+      "enabled": true
     },
     {
       "id": "email",
-      "label": "Email",
-      "url": "mailto:rikofirnando73@yahoo.com"
+      "label": {
+        "id": "Email",
+        "en": "Email"
+      },
+      "url": "mailto:rikofirnando73@yahoo.com",
+      "enabled": true
     },
     {
       "id": "linkedin",
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/riko-firnando/"
+      "label": {
+        "id": "LinkedIn",
+        "en": "LinkedIn"
+      },
+      "url": "https://www.linkedin.com/in/riko-firnando/",
+      "enabled": true
     },
     {
       "id": "github",
-      "label": "GitHub",
-      "url": "https://github.com/rikofirnando"
+      "label": {
+        "id": "GitHub",
+        "en": "GitHub"
+      },
+      "url": "https://github.com/rikofirnando",
+      "enabled": true
     },
     {
       "id": "discord",
-      "label": "Discord",
-      "url": "https://discordapp.com/users/474390620299984906"
+      "label": {
+        "id": "Discord",
+        "en": "Discord"
+      },
+      "url": "https://discordapp.com/users/474390620299984906",
+      "enabled": true
     },
     {
       "id": "youtube",
-      "label": "YouTube",
-      "url": "https://www.youtube.com/@mamangengineer"
+      "label": {
+        "id": "YouTube",
+        "en": "YouTube"
+      },
+      "url": "https://www.youtube.com/@mamangengineer",
+      "enabled": true
     },
     {
       "id": "facebook",
-      "label": "Facebook",
-      "url": "https://www.facebook.com/firnando.riko73/"
+      "label": {
+        "id": "Facebook",
+        "en": "Facebook"
+      },
+      "url": "https://www.facebook.com/firnando.riko73/",
+      "enabled": true
     },
     {
       "id": "instagram",
-      "label": "Instagram",
-      "url": "https://www.instagram.com/rikofirnando37/"
+      "label": {
+        "id": "Instagram",
+        "en": "Instagram"
+      },
+      "url": "https://www.instagram.com/rikofirnando37/",
+      "enabled": true
     },
     {
       "id": "threads",
-      "label": "Threads",
-      "url": "https://www.threads.com/@riko_firnando37"
+      "label": {
+        "id": "Threads",
+        "en": "Threads"
+      },
+      "url": "https://www.threads.com/@riko_firnando37",
+      "enabled": true
     },
     {
       "id": "quora",
-      "label": "Quora",
-      "url": "https://www.quora.com/profile/Riko-Firnando"
+      "label": {
+        "id": "Quora",
+        "en": "Quora"
+      },
+      "url": "https://www.quora.com/profile/Riko-Firnando",
+      "enabled": true
     }
   ]
 }
