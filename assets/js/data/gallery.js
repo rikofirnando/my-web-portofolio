@@ -4,160 +4,147 @@
   Object.assign(window.PORTFOLIO_DATA, {
   "gallery": [
     {
-      "id": "workshop",
-      "image": "assets/images/gallery/workshop.svg",
+      "id": "data-center-telkomsel-bsd-001",
+      "image": "assets/images/gallery/20260706_155018-848984f1.webp",
       "title": {
-        "id": "Dokumentasi pelatihan jaringan",
-        "en": "Network training documentation"
+        "id": "Dokumentasi 1",
+        "en": "Documentation 1"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "Developer sedang melakukan konfigurasi dan setup aplikasi.",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "discussion",
-      "image": "assets/images/gallery/discussion.svg",
+      "id": "data-center-telkomsel-bsd-002",
+      "image": "assets/images/gallery/20260706_155435-a80cd452.webp",
       "title": {
-        "id": "Kolaborasi dan diskusi teknis",
-        "en": "Technical collaboration and discussion"
+        "id": "Dokumentasi 2",
+        "en": "Documentation 2"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "presentation",
-      "image": "assets/images/gallery/presentation.svg",
+      "id": "data-center-telkomsel-bsd-003",
+      "image": "assets/images/gallery/20260706_154720-0500e577.webp",
       "title": {
-        "id": "Presentasi dan berbagi pengetahuan",
-        "en": "Presentation and knowledge sharing"
+        "id": "Dokumentasi 3",
+        "en": "Documentation 3"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "coding",
-      "image": "assets/images/gallery/coding.svg",
+      "id": "data-center-telkomsel-bsd-004",
+      "image": "assets/images/gallery/20260707_173420-d34ac54f.webp",
       "title": {
-        "id": "Pengujian dan pekerjaan teknis",
-        "en": "Testing and technical work"
+        "id": "Dokumentasi 4",
+        "en": "Documentation 4"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "community",
-      "image": "assets/images/gallery/community.svg",
+      "id": "data-center-telkomsel-bsd-005",
+      "image": "assets/images/gallery/20260706_152847-c13d307d.webp",
       "title": {
-        "id": "Kegiatan komunitas IT",
-        "en": "IT community activity"
+        "id": "Dokumentasi 5",
+        "en": "Documentation 5"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "design",
-      "image": "assets/images/gallery/design.svg",
+      "id": "data-center-telkomsel-bsd-006",
+      "image": "assets/images/gallery/20260706_152847-729a17e9.webp",
       "title": {
-        "id": "Perancangan solusi sistem",
-        "en": "System solution design"
+        "id": "Dokumentasi 6",
+        "en": "Documentation 6"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "learning",
-      "image": "assets/images/gallery/learning.svg",
+      "id": "data-center-telkomsel-bsd-007",
+      "image": "assets/images/gallery/20260706_140437-293d6c04.webp",
       "title": {
-        "id": "Pembelajaran dan sertifikasi",
-        "en": "Learning and certification"
+        "id": "Dokumentasi 7",
+        "en": "Documentation 7"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "planning",
-      "image": "assets/images/gallery/planning.svg",
+      "id": "data-center-telkomsel-bsd-008",
+      "image": "assets/images/gallery/20260612_163049-f15978c3.webp",
       "title": {
-        "id": "Perencanaan implementasi",
-        "en": "Implementation planning"
+        "id": "Dokumentasi 8",
+        "en": "Documentation 8"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "review",
-      "image": "assets/images/gallery/review.svg",
+      "id": "data-center-telkomsel-bsd-009",
+      "image": "assets/images/gallery/20260612_143100-8cbbfa69.webp",
       "title": {
-        "id": "Review kualitas dan dokumentasi",
-        "en": "Quality and documentation review"
+        "id": "Dokumentasi 9",
+        "en": "Documentation 9"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "photography",
-      "image": "assets/images/gallery/photography.svg",
+      "id": "data-center-telkomsel-bsd-010",
+      "image": "assets/images/gallery/20260610_155541-17335207.webp",
       "title": {
-        "id": "Dokumentasi implementasi",
-        "en": "Implementation documentation"
+        "id": "Dokumentasi 10",
+        "en": "Documentation 10"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
       "featured": true
     },
     {
-      "id": "mentoring",
-      "image": "assets/images/gallery/mentoring.svg",
+      "id": "data-center-telkomsel-bsd-011",
+      "image": "assets/images/gallery/20260610_142937-e91d99c1.webp",
       "title": {
-        "id": "Mentoring dan pendampingan",
-        "en": "Mentoring and guidance"
+        "id": "Dokumentasi 11",
+        "en": "Documentation 11"
       },
       "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
+        "id": "",
+        "en": ""
       },
-      "featured": false
-    },
-    {
-      "id": "volunteer",
-      "image": "assets/images/gallery/volunteer.svg",
-      "title": {
-        "id": "Kontribusi dan kegiatan sosial",
-        "en": "Contribution and social activity"
-      },
-      "description": {
-        "id": "Dokumentasi visual terkait perjalanan profesional Riko Firnando.",
-        "en": "Visual documentation from Riko Firnando’s professional journey."
-      },
-      "featured": false
+      "featured": true
     }
   ]
 });
