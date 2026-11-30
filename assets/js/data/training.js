@@ -5,22 +5,34 @@
   "training": [
     {
       "title": {
-        "id": "Item baru",
-        "en": "Item baru"
+        "id": "Student Development Initiative Program - Batch 4",
+        "en": "Student Development Initiative Program - Batch 4"
       },
-      "provider": "",
+      "provider": "Hacktiv8 Indonesia",
       "period": {
-        "id": "Mengikuti program pengembangan keterampilan teknologi IBM x Hacktiv8 Student Development Initiative Batch 4 melalui pembelajaran mandiri menggunakan platform IBM SkillsBuild serta sesi pembelajaran interaktif secara langsung melalui Zoom.\n\nLearning Management System (LMS): IBM SkillsBuild.\n\nJadwal Live Sessions:\nSesi 1: 7 Juli 2025, 19.00–20.00 WIB. Mentor: Mega Pratiwi.\nSesi 2: 8 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian.\nSesi 3: 10 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian.",
-        "en": "Learning Management System (LMS): IBM SkillsBuild.\n\nLive Session Schedule:\nSession 1: July 7, 2025, 7:00–8:00 PM WIB. Mentor: Mega Pratiwi.\nSession 2: July 8, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian.\nSession 3: July 10, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian."
+        "id": "Juli 2025",
+        "en": "Juli 2025"
       },
       "description": {
         "id": [
-          "Pemanfaatan Generative AI untuk mendukung proses pengembangan perangkat lunak (Software Development).",
-          "Pengenalan dan pemanfaatan IBM Granite Models untuk kebutuhan pengembangan perangkat lunak.",
-          "Teknik pembuatan dan optimasi kode program menggunakan IBM Granite."
+          "Penyelenggara: Hacktiv8 Indonesia x IBM",
+          "Periode: Juli 2025",
+          "Program: Student Development Initiative – Batch 4, Code Batch 7",
+          "Metode Pembelajaran: Online Learning (Self-Learning and Live Sessions)",
+          "Learning Management System (LMS): IBM SkillsBuild.",
+          "Mengikuti program pengembangan keterampilan teknologi IBM x Hacktiv8 Student Development Initiative Batch 4 melalui pembelajaran mandiri menggunakan platform IBM SkillsBuild serta sesi pembelajaran interaktif secara langsung melalui Zoom.",
+          "Jadwal Live Sessions:",
+          "Sesi 1: 7 Juli 2025, 19.00–20.00 WIB. Mentor: Mega Pratiwi.",
+          "Sesi 2: 8 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian.",
+          "Sesi 3: 10 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian."
         ],
         "en": [
+          "Penyelenggara: Hacktiv8 Indonesia x IBM",
+          "Period: Juli 2025",
+          "Program: Student Development Initiative – Batch 4, Code Batch 7",
+          "Learning Method: Online Learning (Self-Learning and Live Sessions)",
           "Learning Management System (LMS): IBM SkillsBuild.",
+          "Participated in the IBM x Hacktiv8 Student Development Initiative Program Batch 4 to enhance technical skills through self-paced learning on the IBM SkillsBuild platform and interactive live learning sessions via Zoom.",
           "Live Session Schedule:",
           "Session 1: July 7, 2025, 7:00–8:00 PM WIB. Mentor: Mega Pratiwi.",
           "Session 2: July 8, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian.",
