@@ -703,6 +703,73 @@
   },
   "experience": [
     {
+      "company": "ID-Networkers",
+      "role": {
+        "id": "Pelatihan Kubernetes Certified Kubernetes Administrator (CKA)",
+        "en": "Kubernetes Certified Kubernetes Administrator (CKA) Training"
+      },
+      "period": {
+        "id": "Februari 2025",
+        "en": "February 2025"
+      },
+      "description": {
+        "id": [
+          "Kubernetes Certified Kubernetes Administrator (CKA) Training",
+          "Penyelenggara Pelatihan: ID-Networkers",
+          "Trainer: Moch Rafi Riadi",
+          "Tanggal Pelatihan: Februari 15, 16, 22, and 23, 2025",
+          "Durasi: 4 Days",
+          "Jadwal: 09:00 AM – 05:00 PM",
+          "Materi dan Kompetensi yang Dipelajari:",
+          "1. Basic Containerization",
+          "Memahami konsep dasar kontainerisasi, melakukan containerization aplikasi, pembaruan dan distribusi aplikasi, serta mengelola aplikasi berbasis multi-container.",
+          "2. Cluster Architecture",
+          "Membangun infrastruktur Kubernetes, melakukan instalasi dan upgrade Kubeadm, mengelola Role-Based Access Control (RBAC), serta melakukan backup dan restore etcd.",
+          "3. Workloads and Scheduling",
+          "Mengelola Deployment dan Rolling Update, menggunakan ConfigMaps dan Secrets, melakukan scaling aplikasi, memahami mekanisme self-healing, mengatur resource requests dan limits Pod, serta mengelola manifest Kubernetes.",
+          "4. Services and Networking",
+          "Memahami jaringan node dan komunikasi antar-Pod, mengonfigurasi layanan ClusterIP, NodePort, dan LoadBalancer, mengelola Ingress dan CoreDNS, serta mengenal pemilihan plugin jaringan Kubernetes.",
+          "5. Storage",
+          "Memahami StorageClass, Persistent Volume (PV), Persistent Volume Claim (PVC), access modes, serta konfigurasi persistent storage untuk kebutuhan aplikasi.",
+          "6. Troubleshooting",
+          "Menganalisis log cluster dan node, memantau aplikasi, mengelola container logs, serta melakukan troubleshooting pada aplikasi, infrastruktur cluster, dan jaringan Kubernetes.",
+          "7. Helm and Monitoring",
+          "Melakukan deployment aplikasi menggunakan Helm serta memantau performa dan penggunaan resource cluster menggunakan Prometheus dan Grafana."
+        ],
+        "en": [
+          "Kubernetes Certified Kubernetes Administrator (CKA) Training",
+          "Training Provider: ID-Networkers",
+          "Trainer: Moch Rafi Riadi",
+          "Training Dates: February 15, 16, 22, and 23, 2025",
+          "Duration: 4 Days",
+          "Schedule: 09:00 AM – 05:00 PM",
+          "Training Topics and Skills Acquired:",
+          "1. Basic Containerization",
+          "Understood containerization fundamentals, performed application containerization, managed application updates and distribution, and explored multi-container application architectures.",
+          "2. Cluster Architecture",
+          "Built Kubernetes infrastructure, performed Kubeadm installation and upgrades, managed Role-Based Access Control (RBAC), and conducted etcd backup and restore operations.",
+          "3. Workloads and Scheduling",
+          "Managed Deployments and Rolling Updates, configured ConfigMaps and Secrets, performed application scaling, understood self-healing mechanisms, managed Pod resource requests and limits, and maintained Kubernetes manifests.",
+          "4. Services and Networking",
+          "Explored node networking and inter-Pod communication, configured ClusterIP, NodePort, and LoadBalancer services, managed Ingress and CoreDNS, and learned Kubernetes network plugin selection.",
+          "5. Storage",
+          "Explored StorageClasses, Persistent Volumes (PV), Persistent Volume Claims (PVC), access modes, and persistent storage configuration for application workloads.",
+          "6. Troubleshooting",
+          "Analyzed cluster and node logs, monitored applications, managed container logs, and performed troubleshooting across applications, Kubernetes clusters, and network infrastructure.",
+          "7. Helm and Monitoring",
+          "Deployed applications using Helm and monitored Kubernetes cluster performance and resource utilization using Prometheus and Grafana."
+        ]
+      },
+      "responsibilities": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
       "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
       "role": {
         "id": "KPPS 3 SiRekap Operator",
@@ -1632,73 +1699,6 @@
           "Counted 100 heating cables in each batch.",
           "Performed Quality Control (QC) on heating cables."
         ]
-      },
-      "contributions": {
-        "id": [],
-        "en": []
-      }
-    },
-    {
-      "company": "ID-Networkers",
-      "role": {
-        "id": "Pelatihan Kubernetes Certified Kubernetes Administrator (CKA)",
-        "en": "Kubernetes Certified Kubernetes Administrator (CKA) Training"
-      },
-      "period": {
-        "id": "Februari 2025",
-        "en": "February 2025"
-      },
-      "description": {
-        "id": [
-          "Kubernetes Certified Kubernetes Administrator (CKA) Training",
-          "Penyelenggara Pelatihan: ID-Networkers",
-          "Trainer: Moch Rafi Riadi",
-          "Tanggal Pelatihan: Februari 15, 16, 22, and 23, 2025",
-          "Durasi: 4 Days",
-          "Jadwal: 09:00 AM – 05:00 PM",
-          "Materi dan Kompetensi yang Dipelajari:",
-          "1. Basic Containerization",
-          "Memahami konsep dasar kontainerisasi, melakukan containerization aplikasi, pembaruan dan distribusi aplikasi, serta mengelola aplikasi berbasis multi-container.",
-          "2. Cluster Architecture",
-          "Membangun infrastruktur Kubernetes, melakukan instalasi dan upgrade Kubeadm, mengelola Role-Based Access Control (RBAC), serta melakukan backup dan restore etcd.",
-          "3. Workloads and Scheduling",
-          "Mengelola Deployment dan Rolling Update, menggunakan ConfigMaps dan Secrets, melakukan scaling aplikasi, memahami mekanisme self-healing, mengatur resource requests dan limits Pod, serta mengelola manifest Kubernetes.",
-          "4. Services and Networking",
-          "Memahami jaringan node dan komunikasi antar-Pod, mengonfigurasi layanan ClusterIP, NodePort, dan LoadBalancer, mengelola Ingress dan CoreDNS, serta mengenal pemilihan plugin jaringan Kubernetes.",
-          "5. Storage",
-          "Memahami StorageClass, Persistent Volume (PV), Persistent Volume Claim (PVC), access modes, serta konfigurasi persistent storage untuk kebutuhan aplikasi.",
-          "6. Troubleshooting",
-          "Menganalisis log cluster dan node, memantau aplikasi, mengelola container logs, serta melakukan troubleshooting pada aplikasi, infrastruktur cluster, dan jaringan Kubernetes.",
-          "7. Helm and Monitoring",
-          "Melakukan deployment aplikasi menggunakan Helm serta memantau performa dan penggunaan resource cluster menggunakan Prometheus dan Grafana."
-        ],
-        "en": [
-          "Kubernetes Certified Kubernetes Administrator (CKA) Training",
-          "Training Provider: ID-Networkers",
-          "Trainer: Moch Rafi Riadi",
-          "Training Dates: February 15, 16, 22, and 23, 2025",
-          "Duration: 4 Days",
-          "Schedule: 09:00 AM – 05:00 PM",
-          "Training Topics and Skills Acquired:",
-          "1. Basic Containerization",
-          "Understood containerization fundamentals, performed application containerization, managed application updates and distribution, and explored multi-container application architectures.",
-          "2. Cluster Architecture",
-          "Built Kubernetes infrastructure, performed Kubeadm installation and upgrades, managed Role-Based Access Control (RBAC), and conducted etcd backup and restore operations.",
-          "3. Workloads and Scheduling",
-          "Managed Deployments and Rolling Updates, configured ConfigMaps and Secrets, performed application scaling, understood self-healing mechanisms, managed Pod resource requests and limits, and maintained Kubernetes manifests.",
-          "4. Services and Networking",
-          "Explored node networking and inter-Pod communication, configured ClusterIP, NodePort, and LoadBalancer services, managed Ingress and CoreDNS, and learned Kubernetes network plugin selection.",
-          "5. Storage",
-          "Explored StorageClasses, Persistent Volumes (PV), Persistent Volume Claims (PVC), access modes, and persistent storage configuration for application workloads.",
-          "6. Troubleshooting",
-          "Analyzed cluster and node logs, monitored applications, managed container logs, and performed troubleshooting across applications, Kubernetes clusters, and network infrastructure.",
-          "7. Helm and Monitoring",
-          "Deployed applications using Helm and monitored Kubernetes cluster performance and resource utilization using Prometheus and Grafana."
-        ]
-      },
-      "responsibilities": {
-        "id": [],
-        "en": []
       },
       "contributions": {
         "id": [],
