@@ -2531,6 +2531,47 @@
   "training": [
     {
       "title": {
+        "id": "Item baru",
+        "en": "Item baru"
+      },
+      "provider": "",
+      "period": {
+        "id": "Mengikuti program pengembangan keterampilan teknologi IBM x Hacktiv8 Student Development Initiative Batch 4 melalui pembelajaran mandiri menggunakan platform IBM SkillsBuild serta sesi pembelajaran interaktif secara langsung melalui Zoom.\n\nLearning Management System (LMS): IBM SkillsBuild.\n\nJadwal Live Sessions:\nSesi 1: 7 Juli 2025, 19.00–20.00 WIB. Mentor: Mega Pratiwi.\nSesi 2: 8 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian.\nSesi 3: 10 Juli 2025, 19.00–22.00 WIB. Mentor: Willy Hardian.",
+        "en": "Learning Management System (LMS): IBM SkillsBuild.\n\nLive Session Schedule:\nSession 1: July 7, 2025, 7:00–8:00 PM WIB. Mentor: Mega Pratiwi.\nSession 2: July 8, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian.\nSession 3: July 10, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian."
+      },
+      "description": {
+        "id": [
+          "Pemanfaatan Generative AI untuk mendukung proses pengembangan perangkat lunak (Software Development).",
+          "Pengenalan dan pemanfaatan IBM Granite Models untuk kebutuhan pengembangan perangkat lunak.",
+          "Teknik pembuatan dan optimasi kode program menggunakan IBM Granite."
+        ],
+        "en": [
+          "Learning Management System (LMS): IBM SkillsBuild.",
+          "Live Session Schedule:",
+          "Session 1: July 7, 2025, 7:00–8:00 PM WIB. Mentor: Mega Pratiwi.",
+          "Session 2: July 8, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian.",
+          "Session 3: July 10, 2025, 7:00–10:00 PM WIB. Mentor: Willy Hardian."
+        ]
+      },
+      "materials": {
+        "id": [
+          "Pemanfaatan Generative AI untuk mendukung proses pengembangan perangkat lunak (Software Development).",
+          "Pengenalan dan pemanfaatan IBM Granite Models untuk kebutuhan pengembangan perangkat lunak.",
+          "Teknik pembuatan dan optimasi kode program menggunakan IBM Granite."
+        ],
+        "en": [
+          "Utilizing Generative AI to support software development processes.",
+          "Exploring IBM Granite Models and their applications in software development.",
+          "Applying code generation and optimization techniques using IBM Granite."
+        ]
+      },
+      "tags": [
+        "IBM WatsonX"
+      ],
+      "certificateUrl": ""
+    },
+    {
+      "title": {
         "id": "Pelatihan Kubernetes Certified Kubernetes Administrator (CKA)",
         "en": "Kubernetes Certified Kubernetes Administrator (CKA) Training"
       },
@@ -2559,7 +2600,6 @@
       },
       "materials": {
         "id": [
-          "Materi dan Kompetensi yang Dipelajari:",
           "1. Basic Containerization",
           "Memahami konsep dasar kontainerisasi, melakukan containerization aplikasi, pembaruan dan distribusi aplikasi, serta mengelola aplikasi berbasis multi-container.",
           "2. Cluster Architecture",
@@ -2576,7 +2616,6 @@
           "Melakukan deployment aplikasi menggunakan Helm serta memantau performa dan penggunaan resource cluster menggunakan Prometheus dan Grafana."
         ],
         "en": [
-          "Training Topics and Skills Acquired:",
           "1. Basic Containerization",
           "Understood containerization fundamentals, performed application containerization, managed application updates and distribution, and explored multi-container application architectures.",
           "2. Cluster Architecture",
