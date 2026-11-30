@@ -79,7 +79,8 @@
         "LoadBalancer",
         "Ingress \u0026 Egress",
         "CoreDNS"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -141,7 +142,8 @@
           "14. Basic Test Automation."
         ]
       },
-      "tags": []
+      "tags": [],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -197,7 +199,8 @@
           "Understood the differences between monolithic and microservices application architectures and the fundamentals of their implementation."
         ]
       },
-      "tags": []
+      "tags": [],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -245,7 +248,8 @@
           "Simulated and practiced IPv6 addressing configuration and testing using Cisco Packet Tracer."
         ]
       },
-      "tags": []
+      "tags": [],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -295,7 +299,8 @@
           "9. Proxy Service: Configuration and management of a proxy server using Squid Proxy."
         ]
       },
-      "tags": []
+      "tags": [],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -333,7 +338,8 @@
         "Juniper",
         "Junos",
         "JNCIA"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -374,7 +380,8 @@
       "tags": [
         "Accurate Online",
         "Accounting"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -415,7 +422,8 @@
         "Linux",
         "DevOps",
         "AWS"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -456,7 +464,8 @@
         "AI",
         "Power Platform",
         "Dynamics 365"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -489,7 +498,8 @@
         "MTCNA",
         "MTCRE",
         "Linux"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -526,7 +536,8 @@
         "MikroTik",
         "FTTH",
         "NMS"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -568,7 +579,8 @@
         "BGP",
         "MPLS",
         "Python"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -595,7 +607,8 @@
       "tags": [
         "D-Link",
         "DCNA"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -647,7 +660,8 @@
         "Web Development",
         "UI",
         "Programming"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -680,7 +694,8 @@
         "Cisco",
         "MikroTik",
         "MTCNA"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -704,7 +719,8 @@
       "materials": {
         "id": [],
         "en": []
-      }
+      },
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -731,7 +747,8 @@
       "tags": [
         "MikroTik",
         "MTCNA"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -772,7 +789,8 @@
       "tags": [
         "SMAW",
         "Welding"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -803,7 +821,8 @@
       "tags": [
         "Microsoft PowerPoint",
         "Design"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -845,7 +864,8 @@
         "Docker",
         "Kubernetes",
         "AWS"
-      ]
+      ],
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -882,7 +902,8 @@
         "Tunneling",
         "VLAN",
         "Filtering"
-      ]
+      ],
+      "certificateUrl": ""
     }
   ],
   "certifications": [
@@ -908,7 +929,8 @@
           "Azure Data Fundamentals",
           "365 Fundamentals"
         ]
-      }
+      },
+      "certificateUrl": ""
     },
     {
       "title": {
@@ -924,7 +946,8 @@
           "Junior Network Administrator BNSP",
           "Advanced Computer Network Technician BNSP"
         ]
-      }
+      },
+      "certificateUrl": ""
     }
   ],
   "courses": [],
