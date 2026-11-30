@@ -3414,7 +3414,7 @@
     },
     {
       "id": "data-center-telkomsel-bsd-006",
-      "image": "assets/images/gallery/20260706_152847-729a17e9.webp",
+      "image": "assets/images/gallery/20260706_140437-293d6c04.webp",
       "title": {
         "id": "Dokumentasi 6",
         "en": "Documentation 6"
@@ -3427,7 +3427,7 @@
     },
     {
       "id": "data-center-telkomsel-bsd-007",
-      "image": "assets/images/gallery/20260706_140437-293d6c04.webp",
+      "image": "assets/images/gallery/20260612_163049-f15978c3.webp",
       "title": {
         "id": "Dokumentasi 7",
         "en": "Documentation 7"
@@ -3440,7 +3440,7 @@
     },
     {
       "id": "data-center-telkomsel-bsd-008",
-      "image": "assets/images/gallery/20260612_163049-f15978c3.webp",
+      "image": "assets/images/gallery/20260612_143100-8cbbfa69.webp",
       "title": {
         "id": "Dokumentasi 8",
         "en": "Documentation 8"
@@ -3453,7 +3453,7 @@
     },
     {
       "id": "data-center-telkomsel-bsd-009",
-      "image": "assets/images/gallery/20260612_143100-8cbbfa69.webp",
+      "image": "assets/images/gallery/20260610_155541-17335207.webp",
       "title": {
         "id": "Dokumentasi 9",
         "en": "Documentation 9"
@@ -3466,7 +3466,7 @@
     },
     {
       "id": "data-center-telkomsel-bsd-010",
-      "image": "assets/images/gallery/20260610_155541-17335207.webp",
+      "image": "assets/images/gallery/20260610_142937-e91d99c1.webp",
       "title": {
         "id": "Dokumentasi 10",
         "en": "Documentation 10"
@@ -3479,10 +3479,75 @@
     },
     {
       "id": "data-center-telkomsel-bsd-011",
-      "image": "assets/images/gallery/20260610_142937-e91d99c1.webp",
+      "image": "assets/images/gallery/20260526_011125-ff25182e.webp",
       "title": {
         "id": "Dokumentasi 11",
         "en": "Documentation 11"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "data-center-telkomsel-bsd-012",
+      "image": "",
+      "title": {
+        "id": "Dokumentasi 12",
+        "en": "Documentation 12"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "data-center-telkomsel-bsd-013",
+      "image": "assets/images/gallery/20260521_153826-906fa9b0.webp",
+      "title": {
+        "id": "Dokumentasi 13",
+        "en": "Documentation 13"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "data-center-telkomsel-bsd-014",
+      "image": "assets/images/gallery/20260521_153159-e2b9ed92.webp",
+      "title": {
+        "id": "Dokumentasi 14",
+        "en": "Documentation 14"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "data-center-telkomsel-bsd-015",
+      "image": "assets/images/gallery/20260522_163427-2a335ec0.webp",
+      "title": {
+        "id": "Dokumentasi 15",
+        "en": "Documentation 15"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "data-center-telkomsel-bsd-016",
+      "image": "assets/images/gallery/20260521_153927-249f35c8.webp",
+      "title": {
+        "id": "Dokumentasi 16",
+        "en": "Documentation 16"
       },
       "description": {
         "id": "",
