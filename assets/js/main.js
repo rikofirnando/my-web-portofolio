@@ -11,7 +11,7 @@
   const label = key => t(data.ui[key]);
   const { escape, safeUrl } = window.PortfolioSecurity;
   const { icon, platformIcon } = window.PortfolioIcons;
-  const { mainMarkup, navMarkup, avatar, educationArt, projectPreview, entryTop, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
+  const { mainMarkup, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
   // Browser enhancement. Initial semantic HTML remains usable without JavaScript.
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -25,6 +25,8 @@
   if (!['dark', 'light'].includes(theme)) theme = scheme.matches ? 'dark' : 'light';
   document.documentElement.classList.replace('no-js', 'js');
   const isError = document.body.classList.contains('error-page');
+  const progress = $('#reading-progress');
+  const visitorStats = window.createVisitorStats?.(data.site.url);
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let toastTimer;
   let navObserver;
@@ -32,7 +34,7 @@
   let languageRevision = 0;
   let scrollFrame = false;
   const closingAnimations = new WeakMap();
-  const { setupExperienceDialog, setupContentDialog, openExperience, openContentDetail } = window.createDetailDialogs({ data, t, label, escape, icon, $, entryTop, textBlock, detailList, skillItems });
+  const { setupExperienceDialog, setupContentDialog, openExperience, openContentDetail } = window.createDetailDialogs({ data, t, label, escape, icon, $, credentialBody, learningCollection, textBlock, detailList, skillItems });
   const setupMotion = window.createPortfolioMotion({ $$ });
   function setMetadata(tag, attribute, key, valueAttribute, value) {
     let node = $(`${tag}[${attribute}="${key}"]`);
@@ -100,6 +102,7 @@
     $('#copyright').textContent = `© ${new Date().getFullYear()} ${data.profile.name}`;
     $('#footer-location').textContent = t(data.profile.footer);
     $('#footer-back').innerHTML = `${escape(label(isError ? 'home' : 'back'))}${icon('up')}`;
+    visitorStats?.render(language);
     document.title = isError ? `${label('errorPageTitle')} / ${data.profile.name}` : t(data.site.title);
     $('meta[name="description"]').content = isError ? label('errorDescription') : t(data.site.description);
     $('meta[property="og:title"]').content = document.title;
@@ -111,6 +114,7 @@
     syncControls();
     measureHeader();
     setupMotion();
+    scheduleScroll();
     // Cached broken images may fail before their event is observed.
     $$('img').filter(img => img.complete && !img.naturalWidth).forEach(img => imageFallback(img));
   }
@@ -152,6 +156,19 @@
     button.classList.toggle('is-visible', visible);
     button.setAttribute('aria-hidden', String(!visible));
     button.tabIndex = visible ? 0 : -1;
+  }
+  function scheduleScroll() {
+    if (scrollFrame) return;
+    scrollFrame = true;
+    requestAnimationFrame(() => {
+      scrollFrame = false;
+      updateBackTop();
+      if (!progress) return;
+      const root = document.scrollingElement;
+      const extent = root.scrollHeight - root.clientHeight;
+      const ratio = extent > 0 ? Math.max(0, Math.min(1, root.scrollTop / extent)) : 0;
+      progress.style.setProperty('--reading-progress', ratio);
+    });
   }
   function announce(message) {
     clearTimeout(toastTimer);
@@ -279,8 +296,8 @@
   document.addEventListener('focusin', event => { if (!event.composedPath().includes($('#site-header')) && !$('#mobile-navigation').hidden) closeMenu(); });
   document.addEventListener('toggle', event => { if (event.target.matches('.case-details')) updateDetails(event.target); }, true);
   document.addEventListener('error', event => imageFallback(event.target), true);
-  addEventListener('scroll', () => { if (!scrollFrame) { scrollFrame = true; requestAnimationFrame(() => { updateBackTop(); scrollFrame = false; }); } }, { passive: true });
-  addEventListener('resize', () => { measureHeader(); if (matchMedia('(min-width: 1024px)').matches) closeMenu(); });
+  addEventListener('scroll', scheduleScroll, { passive: true });
+  addEventListener('resize', () => { measureHeader(); scheduleScroll(); if (matchMedia('(min-width: 1024px)').matches) closeMenu(); });
   addEventListener('popstate', () => { if (!isError) navigate(location.hash.slice(1) || 'beranda', false); });
   addEventListener('hashchange', () => { if (!isError) navigate(location.hash.slice(1) || 'beranda', false); });
   scheme.addEventListener('change', event => { if (!['light', 'dark'].includes(storage.get('portfolio-theme'))) { theme = event.matches ? 'dark' : 'light'; syncControls(); } });
@@ -289,6 +306,7 @@
     if (event.key === 'portfolio-language') { language = event.newValue === 'en' ? 'en' : 'id'; render(); }
   });
   if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe($('.header-row'));
+  if (progress && 'ResizeObserver' in window) new ResizeObserver(scheduleScroll).observe(document.body);
   render();
   updateBackTop();
   if (!isError && location.hash) requestAnimationFrame(() => navigate(location.hash.slice(1), false));

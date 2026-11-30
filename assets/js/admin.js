@@ -10,6 +10,9 @@
   const state = { adapter: null, data: null, saved: null, section: 'about', group: 'profile', index: 0, dirty: false, busy: false, pending: new Map(), urls: new Set(), generation: 0, mode: '' };
   const names = { profile:'Profil / Hero', about:'Tentang Saya', site:'SEO & Situs', education:'Pendidikan', experience:'Pengalaman', skills:'Keahlian / IT Tools', training:'Pelatihan', certifications:'Sertifikasi', projects:'Proyek', previews:'Ilustrasi Preview', gallery:'Galeri', contacts:'Kontak', ui:'Teks Antarmuka', educationUi:'Teks Pendidikan', name:'Nama', fullName:'Nama lengkap & gelar', academicName:'Nama & gelar akademik', credentials:'Gelar non-akademik', initials:'Inisial', role:'Jabatan / Peran', company:'Perusahaan', institution:'Institusi', degree:'Gelar / Jenjang', major:'Jurusan', period:'Periode bulan–tahun', start:'Tanggal mulai / Urutan', description:'Deskripsi', responsibilities:'Tanggung jawab', contributions:'Kontribusi', title:'Judul / Kategori', text:'Isi', items:'Daftar poin', toolGroup:'Kategori IT Tools', provider:'Penyelenggara', materials:'Materi', tags:'Tech stack / Tags', summary:'Ringkasan', imageAlt:'Teks alternatif gambar', image:'Gambar', photo:'Foto profil', photoAlt:'Teks alternatif foto', photoCaption:'Keterangan foto', photoGallery:'Aktifkan dokumentasi foto', photos:'Foto dokumentasi', featured:'Tampilkan di slider', caption:'Keterangan foto', links:'Tautan', demo:'Demo', repository:'Repository', documentation:'Dokumentasi', caseStudy:'Studi kasus', context:'Konteks', goal:'Tujuan', contribution:'Kontribusi pribadi', result:'Hasil', url:'URL', label:'Nama tautan', enabled:'Tautan aktif', bio:'Ringkasan Hero', location:'Domisili', footer:'Teks footer', email:'Email publik', languages:'Bahasa', id:'ID unik', art:'Jenis ilustrasi preview' };
   const label = key => names[key] || key;
+  Object.assign(names, { careerTimeline: 'Career Timeline', experienceId: 'Buka detail pengalaman', certificateUrl: 'Link sertifikat (HTTPS, opsional)', courses: 'Kursus', workshops: 'Workshop', mode: 'Mode belajar', platform: 'Platform / Penyelenggara' });
+  const selected = new Set();
+  const galleryQueue = new Set();
   const text = value => typeof value === 'object' && value ? value.id || '' : String(value ?? '');
   function element(tag, value, className) { const node = document.createElement(tag); if (value !== undefined) node.textContent = value; if (className) node.className = className; return node; }
   function status(message, error = false) { $('#status').textContent = message; $('#status').dataset.error = String(error); }
@@ -20,7 +23,15 @@
     if (path.join('.') === 'profile.email') { const email = state.data.contacts.find(item => item.id === 'email'); if (email) email.url = `mailto:${value}`; }
     if (path[0] === 'contacts' && path.at(-1) === 'url' && state.data.contacts[path[1]]?.id === 'email' && value.startsWith('mailto:')) state.data.profile.email = value.slice(7);
     markDirty();
-    const selected = $('#item-list [aria-current="true"]'); if (selected && Array.isArray(state.data[state.group])) selected.textContent = itemTitle(state.data[state.group][state.index], state.index);
+    const index = path[0] === state.group ? path[1] : undefined;
+    const row = Number.isInteger(index) ? $(`#item-list [data-index="${index}"]`) : null;
+    if (row) {
+      const title = itemTitle(state.data[state.group][index], index);
+      row.querySelector('.item-button').textContent = title;
+      row.querySelector('.item-select').setAttribute('aria-label', `Pilih ${title}`);
+      row.querySelector('.drag-handle').setAttribute('aria-label', `Geser ${title}`);
+      if (index === state.index) $('#editor-title').textContent = title;
+    }
   }
   function controls() {
     $('#dirty-label').textContent = state.dirty ? `${state.pending.size ? state.pending.size + ' aset · ' : ''}Perubahan belum diterbitkan` : 'Tersimpan';
@@ -36,7 +47,7 @@
     const field = element('div', undefined, 'field'); const id = `content-field-${++fieldCounter}`;
     const caption = element('label', title); caption.htmlFor = id;
     const input = element(multiline || list ? 'textarea' : 'input'); input.id = id; input.name = path.join('.'); input.maxLength = 50000;
-    if (input.tagName === 'INPUT') input.type = path.at(-1) === 'email' ? 'email' : 'text';
+    if (input.tagName === 'INPUT') input.type = { email: 'email', certificateUrl: 'url' }[path.at(-1)] || 'text';
     input.value = list ? value.join('\n') : String(value ?? '');
     if (list) { input.rows = Math.min(12, Math.max(4, value.length + 1)); input.setAttribute('aria-description', 'Satu poin per baris.'); }
     input.addEventListener('input', () => edit(path, list ? input.value.split('\n').map(line => line.trim()).filter(Boolean) : input.value));
@@ -69,15 +80,16 @@
       return blob;
     } finally { bitmap.close(); }
   }
-  function uploadZone(pdf, receive) {
+  function uploadZone(pdf, receive, multiple = false) {
     const zone = element('label', undefined, 'upload-zone');
-    zone.append(element('strong', pdf ? 'Upload / Ganti CV aktif' : 'Pilih atau tarik gambar ke sini'), element('small', pdf ? 'PDF · maksimal 10 MB · mengganti assets/documents/cv.pdf' : 'JPEG, PNG, WebP · maksimal 5 MB · WebP 82%, lebar maksimal 1600 px'));
-    const input = document.createElement('input'); input.type = 'file'; input.accept = pdf ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'; input.setAttribute('aria-label', pdf ? 'Pilih file CV PDF' : 'Pilih gambar untuk diunggah'); zone.append(input);
+    const title = pdf ? 'Upload / Ganti CV aktif' : multiple ? 'Pilih atau tarik beberapa gambar' : 'Pilih atau tarik gambar ke sini';
+    zone.append(element('strong', title), element('small', pdf ? 'PDF · maksimal 10 MB · mengganti assets/documents/cv.pdf' : 'JPEG, PNG, WebP · maksimal 5 MB per file · WebP 82%, lebar maksimal 1600 px'));
+    const input = document.createElement('input'); input.type = 'file'; input.multiple = multiple; input.accept = pdf ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'; input.setAttribute('aria-label', title); zone.append(input);
     const choose = async files => {
-      if (!files?.length) return;
-      if (files.length !== 1) { status('Pilih satu file per unggahan.', true); return; }
+      if (!files?.length || input.disabled || state.busy || !zone.isConnected) return;
+      if (!multiple && files.length !== 1) { status('Pilih satu file per unggahan.', true); return; }
       input.disabled = true;
-      try { await receive(files[0]); }
+      try { await receive(multiple ? Array.from(files) : files[0]); }
       catch (error) { status(error.message || 'File tidak dapat diproses.', true); }
       finally { input.disabled = false; input.value = ''; }
     };
@@ -87,15 +99,18 @@
     zone.addEventListener('drop', event => { event.preventDefault(); zone.classList.remove('is-over'); choose(event.dataTransfer.files); });
     return zone;
   }
+  async function stageImage(file, section) {
+    const blob = await compress(file);
+    const path = `assets/images/${section}/${safeFilename(file.name)}-${crypto.randomUUID()}.webp`;
+    if (!M.allowedPath(path)) throw Error('Folder gambar tidak diizinkan.');
+    return { path, bytes: new Uint8Array(await blob.arrayBuffer()) };
+  }
   function imageField(value, path, title) {
     const field = element('fieldset'); field.append(element('legend', title), element('p', value || 'Belum ada gambar.', 'asset-path'));
     const section = path[0] === 'profile' ? 'profile' : path[0];
     field.append(uploadZone(false, async file => {
       const generation = state.generation;
-      const blob = await compress(file);
-      const asset = `assets/images/${section}/${safeFilename(file.name)}-${crypto.randomUUID().slice(0,8)}.webp`;
-      if (!M.allowedPath(asset)) throw Error('Folder gambar tidak diizinkan.');
-      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const { path: asset, bytes } = await stageImage(file, section);
       if (generation !== state.generation || !state.data) return;
       state.pending.set(asset, bytes); edit(path, asset); renderEditor(); status('Gambar siap. Perubahan akan diterapkan saat Simpan & Publish.');
     }));
@@ -115,8 +130,46 @@
     }
     return field;
   }
+  function selectField(path, title, options, current = at(path), onChange = value => edit(path, value)) {
+    const field = element('div', undefined, 'field');
+    const input = element('select');
+    input.id = `content-field-${++fieldCounter}`;
+    input.name = path.join('.');
+    const caption = element('label', title);
+    caption.htmlFor = input.id;
+    for (const [value, name] of options) {
+      const option = element('option', name);
+      option.value = value;
+      input.append(option);
+    }
+    input.value = current;
+    input.addEventListener('change', () => onChange(input.value));
+    field.append(caption, input);
+    return field;
+  }
+  function courseProvider(value, path) {
+    const manual = !M.courseProviders.includes(value);
+    const custom = inputField(value, path, 'Nama platform / penyelenggara');
+    custom.hidden = !manual;
+    const input = custom.querySelector('input');
+    const menu = selectField(path, label('platform'), [...M.courseProviders.map(name => [name, name]), ['', 'Lainnya / Isi manual']], manual ? '' : value, choice => {
+      custom.hidden = Boolean(choice);
+      input.value = choice;
+      edit(path, choice);
+      if (!choice) input.focus();
+    });
+    const fieldset = element('div', undefined, 'plain-fields');
+    fieldset.append(menu, custom);
+    return fieldset;
+  }
   function fieldEditor(value, path, title) {
     const key = path.at(-1);
+    if (path[0] === 'careerTimeline' && key === 'experienceId') {
+      const options = state.data.experience.map(item => [item.id, `${item.role.id} — ${item.company} · ${item.period.id}`]);
+      return selectField(path, title, [['', 'Belum dipetakan'], ...options]);
+    }
+    if (path[0] === 'courses' && key === 'mode') return selectField(path, title, M.learningModes.map(mode => [mode, mode]));
+    if (path[0] === 'courses' && key === 'provider') return courseProvider(value, path);
     if (typeof value === 'string' && ['image','photo'].includes(key)) return imageField(value, path, title);
     if (typeof value === 'boolean') {
       const wrap = element('label', undefined, 'check'); const input = document.createElement('input'); input.type = 'checkbox'; input.checked = value; input.name = path.join('.'); input.addEventListener('change', () => edit(path, input.checked)); wrap.append(input, element('span', title)); return wrap;
@@ -146,30 +199,168 @@
     const fields = element('div', undefined, 'object-fields');
     for (const [child, item] of Object.entries(value || {})) {
       if (path[0] === 'profile' && child === 'email') continue;
-      fields.append(fieldEditor(item, [...path, child], label(child)));
+      if (path[0] === 'experience' && child === 'id') continue;
+      if (galleryQueue.has(value) && ['title', 'description'].includes(child)) continue;
+      const captions = path[0] === 'courses' ? { title: 'Judul kursus' } : path[0] === 'careerTimeline' ? { company: 'Perusahaan / institusi' } : {};
+      const caption = captions[child] || label(child);
+      fields.append(fieldEditor(item, [...path, child], caption));
     }
     fieldset.append(fields); return fieldset;
   }
-  function itemTitle(item, index) { return `${index + 1}. ${text(item.role || item.name || item.title || item.label || item.institution || 'Item')}`; }
+  function itemTitle(item, index) {
+    const caption = text(item.role || item.name || item.title || item.label || item.institution);
+    return `${index + 1}. ${caption || item.image?.split('/').at(-1) || 'Item baru'}`;
+  }
+  const stopReordering = window.setupAdminReordering($('#item-list'), moveItem);
+  function moveItem(from, to, focusHandle = false) {
+    const collection = state.data?.[state.group];
+    if (state.busy || !Array.isArray(collection) || from === to || !collection[from] || !collection[to]) return;
+    const active = collection[state.index];
+    collection.splice(to, 0, collection.splice(from, 1)[0]);
+    state.index = collection.indexOf(active);
+    markDirty(); renderList(); renderEditor();
+    const row = $(`#item-list [data-index="${to}"]`);
+    row.scrollIntoView({ block: 'nearest' });
+    if (focusHandle) row.querySelector('.drag-handle').focus({ preventScroll: true });
+  }
+  function updateBulkControls(values) {
+    const all = $('#select-all');
+    all.checked = selected.size > 0 && selected.size === values.length;
+    all.indeterminate = selected.size > 0 && !all.checked;
+    all.disabled = !values.length;
+    $('#selected-count').textContent = `${selected.size} terpilih`;
+    $('#delete-selected').disabled = !selected.size;
+  }
   function renderList() {
-    const values = state.data[state.group]; const list = $('#item-list'); list.replaceChildren();
+    stopReordering();
+    const values = state.data[state.group]; const list = $('#item-list');
+    const scrollTop = list.scrollTop;
+    list.replaceChildren();
     $('#add-item').hidden = !Array.isArray(values); $('#item-count').textContent = Array.isArray(values) ? `${values.length} item` : 'Pengaturan';
+    $('#collection-actions').hidden = !Array.isArray(values);
     if (Array.isArray(values)) {
-      values.forEach((item, index) => { const control = button(itemTitle(item,index), () => { state.index = index; renderList(); renderEditor(); }, 'item-button'); control.setAttribute('aria-current', String(state.index === index)); list.append(control); });
+      values.forEach((item, index) => {
+        const title = itemTitle(item, index);
+        const row = element('div', undefined, 'collection-row');
+        row.dataset.index = index;
+        const handle = element('button', '⋮⋮', 'drag-handle');
+        handle.type = 'button';
+        handle.setAttribute('aria-label', `Geser ${title}`);
+        handle.setAttribute('aria-description', 'Tahan dan geser, atau gunakan tombol panah atas dan bawah.');
+        handle.addEventListener('keydown', event => {
+          const delta = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+          if (delta) { event.preventDefault(); moveItem(index, index + delta, true); }
+        });
+        const check = element('input');
+        check.type = 'checkbox';
+        check.className = 'item-select';
+        check.checked = selected.has(item);
+        check.setAttribute('aria-label', `Pilih ${title}`);
+        check.addEventListener('change', () => {
+          if (check.checked) selected.add(item); else selected.delete(item);
+          updateBulkControls(values);
+        });
+        const control = button(title, () => {
+          state.index = index;
+          list.querySelector('[aria-current="true"]')?.setAttribute('aria-current', 'false');
+          control.setAttribute('aria-current', 'true');
+          renderEditor();
+        }, 'item-button');
+        control.setAttribute('aria-current', String(state.index === index));
+        row.append(handle, check, control); list.append(row);
+      });
       if (!values.length) list.append(element('p','Daftar masih kosong. Tambahkan item pertama.','empty'));
+      updateBulkControls(values);
     } else list.append(element('p', 'Edit isian di sebelah kanan. Perubahan ID dan EN disimpan bersama.', 'empty'));
+    list.scrollTop = scrollTop;
+  }
+  async function deleteItems(items) {
+    const collection = state.data[state.group];
+    const active = collection[state.index];
+    const multiple = items.length > 1;
+    const ids = state.group === 'experience' ? new Set(items.map(item => item.id)) : new Set();
+    const linked = state.data.careerTimeline.filter(item => ids.has(item.experienceId));
+    const result = await review(multiple ? `Hapus ${items.length} item?` : 'Hapus item?', `Perubahan diterapkan saat publish. File aset asli tetap tersimpan.${linked.length ? ` ${linked.length} entri Career Timeline perlu dipetakan ulang.` : ''}`, [], multiple ? 'Hapus terpilih' : 'Hapus item');
+    if (!result) return;
+    const remove = new Set(items);
+    const remaining = collection.filter(item => !remove.has(item));
+    for (const item of items) {
+      selected.delete(item);
+      if (galleryQueue.delete(item)) state.pending.delete(item.image);
+    }
+    for (const item of linked) item.experienceId = '';
+    state.data[state.group] = remaining;
+    state.index = remaining.includes(active) ? remaining.indexOf(active) : Math.max(0, Math.min(state.index, remaining.length - 1));
+    markDirty(); renderList(); renderEditor();
+  }
+  async function queueGallery(files) {
+    const data = state.data;
+    const available = 500 - data.gallery.length;
+    if (files.length > available) throw Error(`Galeri dapat menerima ${available} gambar lagi (maksimal 500 item).`);
+    state.busy = true; controls();
+    const queued = [];
+    const rejected = [];
+    try {
+      for (const [index, file] of files.entries()) {
+        if (state.data !== data) return;
+        status(`Mengompresi gambar ${index + 1} dari ${files.length}…`);
+        try { queued.push(await stageImage(file, 'gallery')); }
+        catch (error) { rejected.push(`${file.name}: ${error.message}`); }
+      }
+      if (state.data !== data) return;
+      const items = queued.map(({ path, bytes }) => {
+        const item = Object.assign(M.newItem('gallery'), { image: path, title: M.bilingual() });
+        state.pending.set(path, bytes);
+        galleryQueue.add(item);
+        return item;
+      });
+      if (items.length) {
+        data.gallery.unshift(...items);
+        state.index = 0;
+        markDirty(); renderList(); renderEditor();
+        $('#item-list').scrollTop = 0;
+      }
+      status(`${queued.length} gambar masuk antrean.${rejected.length ? ` ${rejected.length} gagal. ${rejected.slice(0, 3).join(' · ')}` : ' Lengkapi judul dan deskripsi ID & EN sebelum publish.'}`, Boolean(rejected.length));
+    } finally {
+      if (state.data === data) { state.busy = false; controls(); }
+    }
+  }
+  function galleryTools(collection) {
+    const tools = $('#special-tools');
+    tools.append(uploadZone(false, queueGallery, true));
+    if (!galleryQueue.size) return;
+    const queue = element('section', undefined, 'gallery-queue');
+    queue.append(element('h3', `Antrean unggahan (${galleryQueue.size})`));
+    for (const [index, item] of collection.entries()) {
+      if (!galleryQueue.has(item)) continue;
+      const card = element('article', undefined, 'gallery-queue-card');
+      const bytes = state.pending.get(item.image);
+      if (bytes) {
+        const preview = element('img');
+        preview.src = blobUrl(new Blob([bytes], { type: 'image/webp' }));
+        preview.alt = `Pratinjau gambar ${index + 1}`;
+        preview.width = 320; preview.height = 200; preview.loading = 'lazy';
+        preview.className = 'media-preview';
+        card.append(preview);
+      }
+      if (item.image) card.append(element('p', item.image.split('/').at(-1), 'asset-path'));
+      card.append(fieldEditor(item.title, ['gallery', index, 'title'], 'Judul'), fieldEditor(item.description, ['gallery', index, 'description'], 'Deskripsi'));
+      queue.append(card);
+    }
+    tools.append(queue);
   }
   function renderEditor() {
     state.generation++; clearUrls(); fieldCounter = 0;
     const fields = $('#fields'); fields.replaceChildren(); $('#item-actions').replaceChildren(); $('#special-tools').replaceChildren();
     const collection = state.data[state.group];
+    if (state.group === 'gallery') galleryTools(collection);
     if (Array.isArray(collection)) {
       const item = collection[state.index];
       $('#editor-title').textContent = item ? itemTitle(item,state.index) : 'Tambahkan item';
       if (!item) return;
-      const up = button('Naik', () => { [collection[state.index-1],collection[state.index]] = [collection[state.index],collection[state.index-1]]; state.index--; markDirty(); renderList(); renderEditor(); }); up.disabled = state.index === 0;
-      const down = button('Turun', () => { [collection[state.index+1],collection[state.index]] = [collection[state.index],collection[state.index+1]]; state.index++; markDirty(); renderList(); renderEditor(); }); down.disabled = state.index === collection.length - 1;
-      $('#item-actions').append(up, down, button('Hapus item', async () => { if (await review('Hapus item?', 'Hanya menghapus item dari draft. Aset aslinya tetap disimpan; penghapusan diterapkan saat publish.', [], 'Hapus item')) { collection.splice(state.index,1); state.index = Math.max(0,state.index-1); markDirty(); renderList(); renderEditor(); } }, 'danger'));
+      const up = button('Naik', () => moveItem(state.index, state.index - 1)); up.disabled = state.index === 0;
+      const down = button('Turun', () => moveItem(state.index, state.index + 1)); down.disabled = state.index === collection.length - 1;
+      $('#item-actions').append(up, down, button('Hapus item', () => deleteItems([item]), 'danger'));
       fields.append(fieldEditor(item, [state.group,state.index], label(state.group)));
     } else { $('#editor-title').textContent = label(state.group); fields.append(fieldEditor(collection,[state.group],label(state.group))); }
     if (state.section === 'about') {
@@ -183,13 +374,15 @@
     if (state.section === 'contact') $('#special-tools').append(inputField(state.data.profile.email,['profile','email'],'Email publik (tautan, tampilan dan tombol salin)'));
   }
   function renderSection() {
+    selected.clear();
     const section = M.sections[state.section];
     $('#section-title').textContent = section.title;
-    $('#section-help').textContent = state.section === 'experience' ? 'Urutkan terbaru ke terlama. Kartu, timeline dan modal selalu memakai daftar yang sama.' : 'Edit kedua bahasa. Gambar dan perubahan konten diterapkan bersama saat publish.';
+    $('#section-help').textContent = state.section === 'careerTimeline' ? 'Atur urutan timeline dan pilih pengalaman yang akan dibuka di halaman utama.' : 'Edit kedua bahasa. Gambar dan perubahan konten diterapkan bersama saat publish.';
     const groups = $('#group-select'); groups.replaceChildren();
     section.groups.forEach(key => { const option = element('option',label(key)); option.value = key; groups.append(option); }); groups.value = state.group;
     $('#section-nav').querySelectorAll('button').forEach(node => { if (node.dataset.section === state.section) node.setAttribute('aria-current','page'); else node.removeAttribute('aria-current'); });
     renderList(); renderEditor();
+    $('#item-list').scrollTop = 0;
   }
   function showWorkspace(data, identity, mode) {
     state.data = M.clone(data);
@@ -197,7 +390,8 @@
     state.data.education.forEach(item => { item.photos ??= []; item.photoGallery ??= false; });
     state.data.skills.forEach(item => { item.toolGroup ??= false; });
     state.data.experience.forEach(item => { for (const key of ['description','responsibilities','contributions']) item[key] ??= {id:[],en:[]}; });
-    state.data.training.forEach(item => { item.description ??= {id:[],en:[]}; item.materials ??= {id:[],en:[]}; item.tags ??= []; });
+    [...state.data.training, ...state.data.workshops].forEach(item => { item.description ??= {id:[],en:[]}; item.materials ??= {id:[],en:[]}; item.tags ??= []; });
+    [...state.data.training, ...state.data.certifications, ...state.data.courses].forEach(item => { item.certificateUrl ??= ''; });
     state.saved = M.clone(state.data); state.mode = mode; state.pending.clear(); state.dirty = false; state.section = 'about'; state.group = 'profile'; state.index = 0;
     $('#connection').textContent = identity; $('#login-screen').hidden = true; $('#workspace').hidden = false; $('#logout').hidden = false; $('#github-token').value = '';
     $('#section-nav').replaceChildren();
@@ -212,10 +406,19 @@
   document.querySelectorAll('[data-cancel]').forEach(node => node.addEventListener('click', () => $('#review-dialog').close('cancel')));
   $('#review-dialog').addEventListener('cancel', event => { event.preventDefault(); $('#review-dialog').close('cancel'); });
   $('#editor-form').addEventListener('submit', event => event.preventDefault());
-  $('#group-select').addEventListener('change', event => { state.group=event.target.value;state.index=0;renderList();renderEditor(); });
-  $('#add-item').addEventListener('click', () => { const list=state.data[state.group];list.push(M.newItem(state.group));state.index=list.length-1;markDirty();renderList();renderEditor(); });
-  $('#discard').addEventListener('click', async () => { if (await review('Batalkan perubahan?', 'Draft dan unggahan yang belum diterbitkan akan dilepas. Repository/folder tidak diubah.', [], 'Batalkan perubahan')) { state.data=M.clone(state.saved);state.pending.clear();state.dirty=false;state.index=0;renderSection();controls();status('Draft dikembalikan ke versi terakhir yang dimuat/disimpan.'); } });
+  $('#group-select').addEventListener('change', event => { selected.clear();state.group=event.target.value;state.index=0;renderList();$('#item-list').scrollTop=0;renderEditor(); });
+  $('#select-all').addEventListener('change', event => {
+    const values = state.data[state.group];
+    selected.clear();
+    if (event.target.checked) values.forEach(item => selected.add(item));
+    updateBulkControls(values);
+    $('#item-list').querySelectorAll('.item-select').forEach(check => { check.checked = event.target.checked; });
+  });
+  $('#delete-selected').addEventListener('click', () => deleteItems([...selected]));
+  $('#add-item').addEventListener('click', () => { const list=state.data[state.group];if (list.length >= 500) { status('Maksimal 500 item per daftar.', true); return; }list.unshift(M.newItem(state.group));state.index=0;markDirty();renderList();$('#item-list').scrollTop=0;renderEditor(); });
+  $('#discard').addEventListener('click', async () => { if (await review('Batalkan perubahan?', 'Draft dan unggahan yang belum diterbitkan akan dilepas. Repository/folder tidak diubah.', [], 'Batalkan perubahan')) { state.data=M.clone(state.saved);state.pending.clear();galleryQueue.clear();state.dirty=false;state.index=0;renderSection();controls();status('Draft dikembalikan ke versi terakhir yang dimuat/disimpan.'); } });
   $('#publish').addEventListener('click', async () => {
+    const adapter = state.adapter;
     try {
       const sourceFiles = M.serializeAll(state.data);
       const references = M.safeJson(state.data);
@@ -223,14 +426,15 @@
       const files = new Map([...assets,...sourceFiles]);
       if (!await review('Tinjau & terbitkan', state.mode === 'github' ? 'Perubahan disiapkan di cabang sementara, lalu branch tujuan diperbarui sekaligus. GitHub menyimpan riwayat commit. Aset yang dilepas dari item tidak dihapus dari repository.' : 'File pada folder proyek terpilih akan diperbarui. Setelah selesai, jalankan build untuk menyinkronkan HTML statis dan SEO.', [...files.keys()])) return;
       state.busy=true;controls();
-      const result = await state.adapter.publish(files);
-      state.saved=M.clone(state.data);state.pending.clear();state.dirty=false;clearUrls();
+      const result = await adapter.publish(files);
+      if (state.adapter !== adapter) return;
+      state.saved=M.clone(state.data);state.pending.clear();galleryQueue.clear();state.dirty=false;renderEditor();
       status(`${result.count} file berhasil ${state.mode === 'github' ? 'diterbitkan. Tunggu deployment hosting selesai, lalu muat ulang portofolio.' : 'disimpan.'}${result.warning ? ' '+result.warning : ''}`);
-    } catch (error) { status(error.message || 'Publikasi gagal. Draft dipertahankan.',true); }
-    finally { state.busy=false;controls(); }
+    } catch (error) { if (state.adapter === adapter) status(error.message || 'Publikasi gagal. Draft dipertahankan.',true); }
+    finally { if (state.adapter === adapter) { state.busy=false;controls(); } }
   });
   function logout() {
-    state.generation++; state.adapter?.cancel(); clearSession(); state.adapter=null;state.data=null;state.saved=null;state.pending.clear();state.dirty=false;state.busy=false;clearUrls();
+    stopReordering(); selected.clear(); galleryQueue.clear(); state.generation++; state.adapter?.cancel(); clearSession(); state.adapter=null;state.data=null;state.saved=null;state.pending.clear();state.dirty=false;state.busy=false;clearUrls();
     if ($('#review-dialog').open) $('#review-dialog').close('cancel'); $('#fields').replaceChildren();$('#special-tools').replaceChildren();$('#item-list').replaceChildren();$('#connection').textContent='';$('#github-token').value='';$('#workspace').hidden=true;$('#workspace').inert=false;$('#login-screen').hidden=false;$('#logout').hidden=true;status('Sesi dan token sudah dihapus.');$('#github-token').focus();
   }
   $('#logout').addEventListener('click',logout);

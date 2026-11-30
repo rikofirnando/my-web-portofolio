@@ -30,14 +30,19 @@ Pilih section pada sidebar, kelompok pada dropdown, lalu item pada daftar. Isian
 | Profil & Tentang | Identitas, gelar, Hero, bio, About, foto profil, SEO, CV |
 | Pendidikan | Institusi, gelar/jurusan, periode, deskripsi; foto, caption ID/EN, pilihan slider |
 | Pengalaman | Perusahaan, jabatan, periode, deskripsi, tanggung jawab dan kontribusi ID/EN |
+| Career Timeline | Perusahaan/institusi, jabatan dan periode ID/EN, pemetaan ke modal Pengalaman |
 | Keahlian & Tools | Kategori, daftar poin ID/EN, penanda kategori IT Tools |
-| Pelatihan & Sertifikasi | Judul, penyelenggara, periode, deskripsi, materi, tags dan sertifikasi |
+| Pelatihan & Sertifikasi | Pelatihan, Sertifikasi, Kursus, dan Workshop. Kursus mendukung mode belajar, platform pilihan/manual, serta judul, periode, dan deskripsi ID/EN. Tautan sertifikat HTTPS tersedia untuk Pelatihan, Sertifikasi, dan Kursus. |
 | Proyek | Judul, ringkasan, peran, tags, studi kasus, demo/repo/dokumentasi, thumbnail dan alt |
 | Galeri | Foto, judul/deskripsi ID/EN, pilihan slider |
 | Kontak | Email publik tunggal, tautan/label ID/EN, ID platform, aktif/nonaktif |
 | Teks Antarmuka | Label navbar, judul section, petunjuk dan teks modal termasuk Pendidikan |
 
-Urutan Pengalaman dipakai langsung oleh kartu dan [Career Timeline](../assets/js/timeline.js); tidak ada array pengalaman kedua. Untuk foto Pendidikan, buka daftar **Foto dokumentasi**, tambah foto, unggah gambar, isi caption, dan tandai **Tampilkan di slider** bila diinginkan. Galeri juga memiliki penanda featured; item lain tetap ada pada modal koleksi.
+Daftar konten memakai urutan terbaru ke terlama. Geser item lewat gagangnya atau gunakan tombol **Naik** dan **Turun**. Centang beberapa item atau gunakan **Pilih semua**, lalu konfirmasikan **Hapus terpilih**.
+
+Career Timeline memiliki urutan sendiri. Pilih **Buka detail pengalaman** untuk menghubungkan entri timeline ke modal Pengalaman. Jika pengalaman dihapus, entri timeline tetap tampil dan dapat dipetakan ulang dari Studio.
+
+Untuk foto Pendidikan, buka **Foto dokumentasi**, tambah foto, isi caption, dan aktifkan **Tampilkan di slider** bila diperlukan. Di Galeri, pilih atau jatuhkan beberapa gambar sekaligus. Isi judul dan deskripsi ID/EN pada setiap kartu antrean sebelum publish.
 
 ID proyek/galeri/kontak harus unik, dengan huruf kecil, angka, `-` atau `_`. Platform kontak baru dapat memakai ikon tautan umum. Link harus HTTPS atau `mailto:`. Email publik diubah dari section Kontak agar tautan, tampilan dan tombol salin selalu sinkron.
 

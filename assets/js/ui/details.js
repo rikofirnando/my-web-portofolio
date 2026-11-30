@@ -1,6 +1,6 @@
 /* Existing Experience, Skills and Training dialogs; shared by cards and timeline. */
 'use strict';
-window.createDetailDialogs = ({ data, t, label, escape, icon, $, entryTop, textBlock, detailList, skillItems }) => {
+window.createDetailDialogs = ({ data, t, label, escape, icon, $, credentialBody, learningCollection, textBlock, detailList, skillItems }) => {
   let experienceDialog;
   let experienceOpener;
   let activeExperienceIndex = -1;
@@ -56,12 +56,19 @@ window.createDetailDialogs = ({ data, t, label, escape, icon, $, entryTop, textB
   }
   function contentDialogMarkup(key) {
     const [kind, index] = key.split('-');
-    const item = kind === 'skill' ? data.skills[Number(index)] : data.training[Number(index)];
-    if (!item) return '';
-    const body = kind === 'skill'
-      ? `<h3>${escape(t(item.title))}</h3><ul class="description-list">${skillItems(item).map(point => `<li>${escape(point)}</li>`).join('')}</ul>`
-      : `${entryTop(item.title, item.provider, item.period)}${textBlock(item.description)}${detailList(label('materials'), item.materials)}${detailList(label('technology'), item.tags)}`;
-    return `<div class="experience-dialog-panel"><header class="experience-dialog-header"><h2 id="content-dialog-heading">${escape(label(kind === 'skill' ? 'skillDialogTitle' : 'trainingDialogTitle'))}</h2><button type="button" class="icon-button" data-content-close aria-label="${escape(label('detailClose'))}">${icon('close')}</button></header><div class="experience-dialog-content content-dialog-body">${body}</div></div>`;
+    const titles = { skill: 'skillDialogTitle', training: 'trainingDialogTitle', certification: 'certifications', courses: 'courses', workshops: 'workshops' };
+    let body;
+    if (kind === 'courses' || kind === 'workshops') {
+      body = learningCollection(kind);
+    } else {
+      const collections = { skill: data.skills, training: data.training, certification: data.certifications };
+      const item = collections[kind]?.[Number(index)];
+      if (!item) return '';
+      body = kind === 'skill'
+        ? `<h3>${escape(t(item.title))}</h3><ul class="description-list">${skillItems(item).map(point => `<li>${escape(point)}</li>`).join('')}</ul>`
+        : credentialBody(item, kind, true);
+    }
+    return `<div class="experience-dialog-panel"><header class="experience-dialog-header"><h2 id="content-dialog-heading">${escape(label(titles[kind]))}</h2><button type="button" class="icon-button" data-content-close aria-label="${escape(label('detailClose'))}">${icon('close')}</button></header><div class="experience-dialog-content content-dialog-body">${body}</div></div>`;
   }
   function setupContentDialog() {
     if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;

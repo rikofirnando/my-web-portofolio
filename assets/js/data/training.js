@@ -735,33 +735,6 @@
     },
     {
       "title": {
-        "id": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang",
-        "en": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang"
-      },
-      "provider": "Tekaje Cyber Community",
-      "period": {
-        "id": "Agustus 2019 (1 bulan)",
-        "en": "August 2019 (1 month)"
-      },
-      "description": {
-        "id": "Trainer: Yastril Ilyas.",
-        "en": "Trainer: Yastril Ilyas."
-      },
-      "materials": {
-        "id": [
-          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
-        ],
-        "en": [
-          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
-        ]
-      },
-      "tags": [
-        "MikroTik",
-        "MTCNA"
-      ]
-    },
-    {
-      "title": {
         "id": "Pelatihan Pengelasan Shielded Metal Arc Welding (SMAW)",
         "en": "Pelatihan Pengelasan Shielded Metal Arc Welding (SMAW)"
       },
@@ -953,6 +926,36 @@
         ]
       }
     }
+  ],
+  "courses": [],
+  "workshops": [
+    {
+      "title": {
+        "id": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang",
+        "en": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang"
+      },
+      "provider": "Tekaje Cyber Community",
+      "period": {
+        "id": "Agustus 2019 (1 bulan)",
+        "en": "August 2019 (1 month)"
+      },
+      "description": {
+        "id": "Trainer: Yastril Ilyas.",
+        "en": "Trainer: Yastril Ilyas."
+      },
+      "materials": {
+        "id": [
+          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
+        ],
+        "en": [
+          "Pengenalan dan praktik dasar konfigurasi MikroTik / MTCNA."
+        ]
+      },
+      "tags": [
+        "MikroTik",
+        "MTCNA"
+      ]
+    }
   ]
 });
   Object.assign(window.PORTFOLIO_DATA.ui, {
@@ -971,6 +974,42 @@
   "certifications": {
     "id": "Sertifikasi",
     "en": "Certifications"
+  },
+  "viewCertificate": {
+    "id": "Lihat Sertifikat",
+    "en": "View Certificate"
+  },
+  "courses": {
+    "id": "Kursus",
+    "en": "Courses"
+  },
+  "workshops": {
+    "id": "Workshop",
+    "en": "Workshops"
+  },
+  "viewCourses": {
+    "id": "Lihat Daftar Kursus ({count})",
+    "en": "View Courses ({count})"
+  },
+  "viewWorkshops": {
+    "id": "Lihat Daftar Workshop ({count})",
+    "en": "View Workshops ({count})"
+  },
+  "learningEmpty": {
+    "id": "Daftar ini masih kosong.",
+    "en": "This list is empty."
+  },
+  "modeOnline": {
+    "id": "Online",
+    "en": "Online"
+  },
+  "modeOffline": {
+    "id": "Offline",
+    "en": "Offline"
+  },
+  "modeHybrid": {
+    "id": "Hybrid",
+    "en": "Hybrid"
   }
 });
 })();

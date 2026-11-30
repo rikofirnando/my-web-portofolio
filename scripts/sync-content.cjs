@@ -6,13 +6,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadPortfolio } = require('./render-static.cjs');
-const { scripts, styles, getPolicy, getHeaders } = require('./config.cjs');
+const { scripts, homeScripts, styles, getPolicy, getHeaders } = require('./config.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const { data, renderer, model, seo } = loadPortfolio();
 model.validate(data);
 const schema = seo.stringify(seo.person(data));
-const csp = getPolicy(schema);
 const headers = getHeaders(schema);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -24,6 +23,9 @@ const replace = (html, pattern, value) => {
 // Prepare both files before writing; preserve the existing head, shell, and scripts.
 const outputs = ['index.html', '404.html'].map(name => {
   let html = read(name);
+  const error = name === '404.html';
+  const csp = getPolicy(schema, !error);
+  const pageScripts = error ? scripts : homeScripts;
   // Replace head scripts only; the body/shell remains owned by the HTML file.
   html = html.replace(/\s*<script\b[\s\S]*?<\/script>/g, '');
   html = html.replace(/\s*<link rel="stylesheet" href="(?:styles|education)\.css">/g, '');
@@ -31,9 +33,8 @@ const outputs = ['index.html', '404.html'].map(name => {
   html = html.replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/g, '');
   html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    <meta http-equiv="Content-Security-Policy" content="${escape(csp)}">\n    <script defer src="assets/js/theme-init.js"></script>`);
   html = html.replace(/(href="https:\/\/fonts.googleapis.com[^\"]+")(?= rel="stylesheet")/g, '$1 crossorigin="anonymous"');
-  html = html.replace(/\s*<\/head>/, `\n${styles.map(href => `    <link rel="stylesheet" href="${href}">`).join('\n')}\n${scripts.map(src => `    <script defer src="${src}"></script>`).join('\n')}\n  </head>`);
+  html = html.replace(/\s*<\/head>/, `\n${styles.map(href => `    <link rel="stylesheet" href="${href}">`).join('\n')}\n${pageScripts.map(src => `    <script defer src="${src}"></script>`).join('\n')}\n  </head>`);
   html = html.replaceAll('assets/gallery/', 'assets/images/gallery/');
-  const error = name === '404.html';
   // A hosting fallback can be served at /missing/deep/path, so its assets/home links
   // must resolve from the site root rather than from the unknown request directory.
   if (error) html = html.replace(/((?:src|href)=")(?=assets\/|index\.html)/g, '$1/');
@@ -82,7 +83,7 @@ fs.writeFileSync(path.join(root, 'assets/js/data/content.json'), model.safeJson(
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(seo.canonical(data))}</loc></url></urlset>\n`);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${new URL('sitemap.xml',seo.canonical(data)).href}\n`);
 let admin = read('admin/index.html').replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/g,'');
-admin = admin.replace(/(<meta name="viewport"[^>]*>)/, `$1\n  <meta http-equiv="Content-Security-Policy" content="${escape(csp)}">`);
+admin = admin.replace(/(<meta name="viewport"[^>]*>)/, `$1\n  <meta http-equiv="Content-Security-Policy" content="${escape(getPolicy(schema))}">`);
 fs.writeFileSync(path.join(root,'admin/index.html'),admin);
 fs.writeFileSync(path.join(root, '_headers'), '/*\n' + Object.entries(headers).map(([key, value]) => `  ${key}: ${value}`).join('\n') + '\n');
 fs.writeFileSync(path.join(root, 'vercel.json'), JSON.stringify({ buildCommand: 'node scripts/build.cjs', outputDirectory: 'dist', headers: [{ source: '/(.*)', headers: Object.entries(headers).map(([key, value]) => ({ key, value })) }, {source:'/admin/(.*)',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'},{key:'Cache-Control',value:'no-store'}]},{source:'/assets/documents/cv.pdf',headers:[{key:'Content-Disposition',value:'attachment; filename="riko-firnando-cv.pdf"'},{key:'Cache-Control',value:'no-cache, max-age=0, must-revalidate'}]}] }, null, 2) + '\n');

@@ -12,7 +12,7 @@ function loadPortfolio() {
   const data = window.PORTFOLIO_DATA;
   const t = value => value && typeof value === 'object' && !Array.isArray(value) && 'id' in value ? value.id : value;
   const sections = ['beranda', 'tentang', 'pendidikan', 'pengalaman', 'keahlian', 'pelatihan', 'proyek', 'kontak'];
-  const renderer = window.createPortfolioRenderer({ data, t, label: key => t(data.ui[key]), ...window.PortfolioSecurity, ...window.PortfolioIcons, sections, navigationSections: [...sections.slice(0, -1), 'galeri', 'kontak'] });
+  const renderer = window.createPortfolioRenderer({ data, t, label: key => t(data.ui[key]), ...window.PortfolioSecurity, ...window.PortfolioIcons, sections, navigationSections: [...sections.slice(0, -1), 'galeri', 'kontak'], staticFallback: true });
   return { data, renderer, escape: window.PortfolioSecurity.escape, model: window.PortfolioContentModel, seo: window.PortfolioSEO };
 }
 module.exports = { loadPortfolio };

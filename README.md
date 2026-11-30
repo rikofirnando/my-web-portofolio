@@ -17,9 +17,9 @@ assets/
       shared.js                   Helper bilingual, navigasi dan label umum
       about.js                    Hero, profil, Tentang, metadata dan konfigurasi CV
       education.js                Riwayat, foto dan label modal Pendidikan
-      experience.js               Pengalaman lengkap + label detail/timeline
+      experience.js               Pengalaman dan Career Timeline yang terhubung lewat ID
       skills.js                   Keahlian dan kategori IT Tools
-      training.js                 Pelatihan, materi dan sertifikasi
+      training.js                 Pelatihan, sertifikasi, kursus dan workshop
       projects.js                 Proyek, link bukti dan ilustrasi preview
       gallery.js                  Koleksi foto, caption, featured dan label Galeri
       contact.js                  Kontak, media sosial dan label salin email
@@ -30,14 +30,14 @@ assets/
     seo.js                        Metadata dan Schema Person
     security.js                   Escape HTML dan validasi URL bersama
     icons.js                      Ikon SVG lokal
-    timeline.js                   Ringkasan dari data.experience, tanpa salinan data
+    timeline.js                   Pemetaan entri timeline ke modal Pengalaman
     render.js                     Markup section dan komposisi halaman
     main.js                       Tema, bahasa, navigasi, event dan clipboard
     ui/
       slider.js                   Drag slider bersama
       education.js                Slider, koleksi dan lightbox Pendidikan
       gallery.js                  Slider, koleksi dan lightbox Galeri
-      details.js                  Modal Pengalaman, Keahlian dan Pelatihan
+      details.js                  Modal Pengalaman, Keahlian dan kategori pembelajaran
       motion.js                   Reveal, spotlight, tilt dan magnetic interaction
   images/
     profile/ education/ gallery/ projects/
@@ -59,8 +59,8 @@ _headers / vercel.json / netlify.toml
 
 1. Edit file section yang sesuai di [assets/js/data/](assets/js/data/). `bilingual('Indonesia', 'English')` menyimpan kedua bahasa berdampingan; `bilingualList([...], [...])` untuk daftar. Bila teks sama di kedua bahasa, argumen kedua boleh tidak diisi.
 2. Tambahkan gambar ke subfolder [assets/images/](assets/images/). Semua path dihitung dari **index.html**, misalnya `assets/images/education/pens-01.webp`, bukan dari lokasi file JS. `image: ''` tetap memakai fallback yang sudah ada dan tidak membuat request kosong/404. `featured: true` memasukkan foto ke slider, sedangkan semua foto tetap tersedia di modal koleksi.
-3. Pengalaman diurutkan terbaru ke terlama dalam [experience.js](assets/js/data/experience.js). Kartu, timeline dan modal membaca array yang sama. Jangan membuat array timeline kedua. Periode memakai format teks ID/EN yang ada; ringkasan otomatis menyembunyikan keterangan durasi dalam tanda kurung.
-4. [skills.js](assets/js/data/skills.js) memisahkan `skillGroups` dan `toolGroups`. [training.js](assets/js/data/training.js) menyimpan sertifikasi. Nama platform kontak bersifat sama untuk ID/EN; label aksi dan petunjuk sudah bilingual. Link tidak tersedia boleh tetap `''`; URL publik harus HTTPS atau `mailto:`.
+3. Urutkan `experience` dan `careerTimeline` dari terbaru ke terlama dalam [experience.js](assets/js/data/experience.js). Hubungkan entri timeline ke detail pengalaman dengan `experienceId` yang sama dengan `id` pengalaman. Periode memakai format teks ID/EN.
+4. [training.js](assets/js/data/training.js) menyimpan `training`, `certifications`, `courses`, dan `workshops`. Isi `certificateUrl` dengan HTTPS untuk menampilkan verifikasi sertifikat. Biarkan kosong jika tautannya belum tersedia.
 5. Jalankan sinkronisasi agar HTML fallback ikut diperbarui:
 
 ```sh

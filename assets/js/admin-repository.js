@@ -23,7 +23,7 @@
     const baselines = new Map();
     let head = '';
     let controller = new AbortController();
-    async function request(endpoint, method = 'GET', body, allowMissing = false, raw = false) {
+    async function request(endpoint, method = 'GET', body, raw = false) {
       if (!sessionStorage.getItem(TOKEN_KEY)) throw Error('Sesi berakhir. Masuk kembali.');
       const timeout = new AbortController();
       const cancel = () => timeout.abort();
@@ -35,7 +35,6 @@
           headers: { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', Authorization: `Bearer ${sessionStorage.getItem(TOKEN_KEY)}`, 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
           ...(body ? { body: JSON.stringify(body) } : {})
         });
-        if (allowMissing && response.status === 404) return null;
         if (!response.ok) {
           const messages = { 401: 'Token tidak valid atau kedaluwarsa.', 403: 'Akses ditolak. Periksa Contents: Read and write, aturan branch, atau rate limit GitHub.', 404: 'Repository, branch atau file CMS tidak ditemukan. Pastikan snapshot content.json sudah di-commit.', 409: 'Repository berubah atau branch tidak dapat diperbarui. Muat ulang konten sebelum mencoba kembali.', 422: 'GitHub menolak perubahan. Periksa aturan branch dan nama file.' };
           throw Error(messages[response.status] || `GitHub tidak dapat memproses permintaan (${response.status}). Coba kembali nanti.`);
@@ -45,6 +44,36 @@
     }
     const reference = branch => `${repo}/git/ref/heads/${encodePath(branch)}`;
     const contents = (path, branch = settings.branch) => `${repo}/contents/${encodePath(path)}?ref=${encodeURIComponent(branch)}`;
+    async function assetVersions(paths, commitSha) {
+      const versions = new Map();
+      if (!paths.length) return versions;
+      const commit = await request(`${repo}/git/commits/${encodeURIComponent(commitSha)}`);
+      const trees = new Map();
+      async function entries(sha) {
+        if (!trees.has(sha)) {
+          const result = await request(`${repo}/git/trees/${encodeURIComponent(sha)}`);
+          if (result.truncated || !Array.isArray(result.tree)) throw Error('Daftar aset GitHub tidak lengkap. Publikasi dibatalkan.');
+          trees.set(sha, new Map(result.tree.map(item => [item.path, item])));
+        }
+        return trees.get(sha);
+      }
+      for (const path of paths) {
+        let directory = commit.tree.sha;
+        const parts = path.split('/');
+        for (const [index, part] of parts.entries()) {
+          const entry = (await entries(directory)).get(part);
+          if (!entry) break;
+          if (index === parts.length - 1) {
+            if (path !== 'assets/documents/cv.pdf' || !['100644', '100755'].includes(entry.mode)) throw Error('Path aset sudah terpakai. Pilih ulang gambar yang akan diunggah.');
+            versions.set(path, entry.sha);
+          } else {
+            if (entry.type !== 'tree') throw Error('Folder aset GitHub tidak valid.');
+            directory = entry.sha;
+          }
+        }
+      }
+      return versions;
+    }
     async function connect() {
       controller = new AbortController();
       const user = await request('/user');
@@ -65,7 +94,7 @@
       const data = model().validate(JSON.parse(decodeText(snapshot.content)));
       baselines.set(model().contentPath, { sha: snapshot.sha, text: decodeText(snapshot.content) });
       // Read source metadata/text only. Never evaluate JavaScript from a repository.
-      await Promise.all(Object.keys(model().sections).map(async name => {
+      await Promise.all(model().dataSections.map(async name => {
         const path = `assets/js/data/${name}.js`;
         const file = await request(contents(path));
         if (!file?.content) throw Error('File data CMS tidak tersedia.');
@@ -79,6 +108,7 @@
       if (current.object.sha !== head) throw Error('Branch telah berubah sejak konten dimuat. Muat ulang dashboard untuk menghindari penimpaan perubahan orang lain.');
       const changes = [...files].filter(([path, value]) => typeof value !== 'string' || baselines.get(path)?.text !== value);
       if (!changes.length) return { count: 0, warning: '' };
+      const versions = await assetVersions(changes.filter(([, value]) => typeof value !== 'string').map(([path]) => path), head);
       const staging = `cms-publish-${crypto.randomUUID()}`;
       await request(`${repo}/git/refs`, 'POST', { ref: `refs/heads/${staging}`, sha: head });
       const written = new Map();
@@ -88,10 +118,10 @@
       try {
         for (const [index, [path, value]] of changes.entries()) {
           report(`Menyiapkan ${index + 1}/${changes.length}: ${path}`);
-          const previous = await request(contents(path, staging), 'GET', undefined, true);
-          if (baselines.has(path) && previous?.sha !== baselines.get(path).sha) throw Error('SHA file berubah. Publikasi dibatalkan sebelum branch tujuan diperbarui.');
+          const previous = typeof value === 'string' ? (await request(contents(path, staging))).sha : versions.get(path);
+          if (baselines.has(path) && previous !== baselines.get(path).sha) throw Error('SHA file berubah. Publikasi dibatalkan sebelum branch tujuan diperbarui.');
           const content = typeof value === 'string' ? encodeText(value) : base64(value);
-          const result = await request(`${repo}/contents/${encodePath(path)}`, 'PUT', { message: `content: update ${path} via portfolio CMS`, content, branch: staging, ...(previous?.sha ? { sha: previous.sha } : {}) });
+          const result = await request(`${repo}/contents/${encodePath(path)}`, 'PUT', { message: `content: update ${path} via portfolio CMS`, content, branch: staging, ...(previous ? { sha: previous } : {}) });
           nextHead = result.commit.sha;
           written.set(path, { sha: result.content.sha, ...(typeof value === 'string' ? { text: value } : {}) });
         }
@@ -108,7 +138,7 @@
     }
     const preview = path => {
       if (!/^assets\/images\/(?:profile|education|projects|gallery)\/[a-z0-9_-]+\.(?:svg|png|jpe?g|webp)$/i.test(path)) throw Error('Path gambar tidak valid.');
-      return request(contents(path), 'GET', undefined, false, true);
+      return request(contents(path), 'GET', undefined, true);
     };
     return { connect, publish, preview, cancel: () => controller.abort() };
   }

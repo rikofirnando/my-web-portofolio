@@ -14,6 +14,24 @@ const json=value=>JSON.parse(JSON.stringify(value));
 const roundTrip={window:{}};
 for(const [file,code] of M.serializeAll(data))if(file.endsWith('.js'))vm.runInNewContext(code,roundTrip,{filename:file});
 assert.deepStrictEqual(json(roundTrip.window.PORTFOLIO_DATA),data);
+const legacy = json(data);
+delete legacy.careerTimeline;
+delete legacy.courses;
+delete legacy.workshops;
+for (const item of legacy.experience) delete item.id;
+legacy.training.push(...data.workshops);
+delete legacy.ui.viewCourses;
+M.validate(legacy);
+assert.equal(legacy.careerTimeline.length, legacy.experience.length);
+assert.equal(legacy.careerTimeline[0].experienceId, legacy.experience[0].id);
+assert.deepStrictEqual(json(legacy.workshops), data.workshops);
+assert.equal(legacy.ui.viewCourses.en, 'View Courses ({count})');
+const missingLink = json(data);
+missingLink.careerTimeline[0].experienceId = 'missing';
+assert.throws(() => M.validate(missingLink), /Pemetaan Career Timeline/);
+const insecureCertificate = json(data);
+insecureCertificate.training[0].certificateUrl = 'http://example.com/certificate';
+assert.throws(() => M.validate(insecureCertificate), /URL HTTPS/);
 const hostile=json(data);hostile.profile.bio.id='</script><img src=x onerror="alert(1)"> ` ${alert(1)} \\ Unicode 日本語';
 const code=M.serializeSection('about',hostile);assert(!code.includes('</script>'));assert(!code.includes('<img'));
 assert.throws(()=>M.validate(JSON.parse('{"__proto__":{}}')));
@@ -28,6 +46,19 @@ simulated=async(url,options)=>{
   const endpoint=new URL(url);const route=endpoint.pathname;const body=options.body?JSON.parse(options.body):null;calls.push({method:options.method,path:route,body});
   if(route==='/user')return response(200,{login:'fixture-user'});
   if(route==='/repos/fixture-owner/portfolio')return response(200,{permissions:{push:true},archived:false});
+  if(route.includes('/git/commits/'))return response(200,{tree:{sha:'root'}});
+  if(route.includes('/git/trees/')){
+    const treeName=route.split('/').at(-1);
+    const files=fixtures.get('main');
+    const trees={
+      root:[{path:'assets',type:'tree',sha:'assets'}],
+      assets:[{path:'images',type:'tree',sha:'images'},{path:'documents',type:'tree',sha:'documents'}],
+      images:[{path:'gallery',type:'tree',sha:'gallery'}],
+      gallery:[],
+      documents:[{path:'cv.pdf',type:'blob',mode:'100644',sha:files.get('assets/documents/cv.pdf')?.sha}]
+    };
+    return response(200,{tree:trees[treeName],truncated:false});
+  }
   if(route.includes('/git/ref/heads/'))return response(200,{object:{sha:heads.get(route.split('/heads/')[1])}});
   if(route.endsWith('/git/refs')&&options.method==='POST'){const branch=body.ref.replace('refs/heads/','');fixtures.set(branch,new Map(fixtures.get('main')));heads.set(branch,body.sha);return response(201,{});}
   if(route.includes('/git/refs/heads/')){const branch=route.split('/heads/')[1];if(options.method==='DELETE'){fixtures.delete(branch);heads.delete(branch);return response(204);}
@@ -44,6 +75,13 @@ async function run(){
   assert.equal([...heads.keys()].length,1,'Login probe should be cleaned');
   const edited=json(data);edited.profile.bio.id='CMS round-trip é 日本語';let result=await client.publish(M.serializeAll(edited));assert.equal(result.count,2);assert.equal([...heads.keys()].length,1);assert.equal(JSON.parse(fixtures.get('main').get(M.contentPath).text).profile.bio.id,edited.profile.bio.id);
   assert.equal(calls.filter(call=>call.method==='PATCH').length,1,'One atomic target ref update');
+  reset();fixtures.get('main').set('assets/documents/cv.pdf',{text:'old PDF',sha:'old-cv'});
+  client=R.github({owner:'fixture-owner',repo:'portfolio',branch:'main'});await client.connect();
+  const newImage='assets/images/gallery/new-image.webp';
+  result=await client.publish(new Map([[newImage,new Uint8Array([1,2,3])],['assets/documents/cv.pdf',new Uint8Array([4,5,6])]]));
+  assert.equal(result.count,2);
+  assert(!calls.some(call=>call.method==='GET'&&call.path.endsWith(newImage)),'New assets should not produce a 404 during publish');
+  assert.equal(calls.find(call=>call.method==='PUT'&&call.path.endsWith('/cv.pdf')).body.sha,'old-cv');
   reset();client=R.github({owner:'fixture-owner',repo:'portfolio',branch:'main'});await client.connect();heads.set('main','external-change');await assert.rejects(()=>client.publish(M.serializeAll(edited)),/Branch telah berubah/);assert.equal(calls.filter(call=>call.method==='PUT').length,0);
   reset();client=R.github({owner:'fixture-owner',repo:'portfolio',branch:'main'});await client.connect();failPut=true;await assert.rejects(()=>client.publish(M.serializeAll(edited)),/Akses ditolak/);assert.equal(heads.get('main'),'initial-head');assert.equal([...heads.keys()].length,1);
   reset();client=R.github({owner:'fixture-owner',repo:'portfolio',branch:'main'});await client.connect();conflictAfterUploads=true;await assert.rejects(()=>client.publish(M.serializeAll(edited)),/Branch tujuan berubah/);assert.equal(calls.filter(call=>call.method==='PATCH').length,0);assert.equal([...heads.keys()].length,1);

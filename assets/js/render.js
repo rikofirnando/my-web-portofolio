@@ -1,6 +1,6 @@
 /* Semantic section markup. Every data string is escaped before HTML insertion. */
 'use strict';
-window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections }) => {
+window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections, staticFallback = false }) => {
   function avatar() {
     return `<svg viewBox="0 0 400 400" role="img" aria-label="${escape(data.profile.name)}"><path class="avatar-guide" d="M0 100h400M0 300h400M100 0v400M300 0v400"/><text class="avatar-initials" x="195" y="245" text-anchor="middle">${escape(data.profile.initials)}</text></svg>`;
   }
@@ -52,7 +52,43 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
   function section(index, content, className = '', split = true, intro = '') {
     return `<section id="${sections[index]}" class="section ${className}" aria-labelledby="heading-${sections[index]}" tabindex="-1"><div class="container${split ? ' section-split' : ''}">${split ? heading(index) + content : `<div class="section-lead">${heading(index)}${intro ? `<p class="section-intro">${escape(intro)}</p>` : ''}</div>${content}`}</div></section>`;
   }
-  function entryTop(title, organization, period) { return `<div class="entry-top"><div><h3>${escape(t(title))}</h3><p class="organization">${escape(organization)}</p></div><p class="meta">${escape(t(period))}</p></div>`; }
+  function entryTop(title, organization, period) { return `<div class="entry-top"><div><h3>${escape(t(title))}</h3>${organization ? `<p class="organization">${escape(organization)}</p>` : ''}</div><p class="meta">${escape(t(period))}</p></div>`; }
+  function certificateLink(item) {
+    const href = safeUrl(item.certificateUrl);
+    return /^https:\/\//i.test(href) ? `<a class="certificate-link" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(label('viewCertificate'))}${icon('external')}</a>` : '';
+  }
+  function detailTrigger(key, title, className = 'detail-card-trigger') {
+    return `<button class="${className}" type="button" data-detail-open="${key}" aria-label="${escape(`${title}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="content-dialog">${escape(label('experienceHint'))}${icon('arrow')}</button>`;
+  }
+  function credentialBody(item, kind, modal = false) {
+    if (kind === 'certification') return `<h3>${escape(t(item.title))}</h3>${tags(item.items)}${certificateLink(item)}`;
+    if (kind === 'courses') {
+      return `${entryTop(item.title, '', item.period)}${tags([label(`mode${item.mode}`), item.provider])}${textBlock(item.description)}${certificateLink(item)}`;
+    }
+    const topics = modal ? detailList(label('technology'), item.tags) : tags(item.tags || []);
+    return `${entryTop(item.title, item.provider, item.period)}${textBlock(item.description)}${detailList(label('materials'), item.materials)}${topics}${certificateLink(item)}`;
+  }
+  function learningCollection(kind) {
+    return data[kind].length
+      ? `<ol class="learning-list" role="list">${data[kind].map(item => `<li><article>${credentialBody(item, kind)}</article></li>`).join('')}</ol>`
+      : `<p>${escape(label('learningEmpty'))}</p>`;
+  }
+  function learningCaption(kind) {
+    const caption = label(kind === 'courses' ? 'viewCourses' : 'viewWorkshops');
+    const count = data[kind].length;
+    return escape(caption.includes('{count}') ? caption.replace('{count}', count) : `${caption} (${count})`);
+  }
+  function trainingMarkup() {
+    const training = data.training.map((item, index) => {
+      const certificate = certificateLink(item);
+      return `<article class="detail-card training-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3><p class="detail-card-provider">${escape(item.provider)}</p><p class="meta">${escape(t(item.period))}</p>${cardPreview([...descriptionPoints(item.description), ...(t(item.materials) || [])])}<div class="training-card-actions">${detailTrigger(`training-${index}`, `${t(item.title)} — ${item.provider}`)}${certificate}</div></div><div class="detail-card-static">${credentialBody(item, 'training')}</div></article>`;
+    }).join('');
+    const certifications = data.certifications.map((item, index) => `<article class="skill-card"><h4>${escape(t(item.title))}</h4>${tags(item.items)}<div class="training-card-actions">${detailTrigger(`certification-${index}`, t(item.title), 'certification-trigger')}${certificateLink(item)}</div></article>`).join('');
+    const kinds = ['courses', 'workshops'];
+    const triggers = kinds.map(kind => `<button class="button secondary" type="button" data-detail-open="${kind}" aria-haspopup="dialog" aria-controls="content-dialog">${learningCaption(kind)}${icon('arrow')}</button>`).join('');
+    const fallback = staticFallback ? `<noscript>${kinds.map(kind => `<details class="case-details learning-fallback"><summary>${learningCaption(kind)}${icon('plus')}</summary>${learningCollection(kind)}</details>`).join('')}</noscript>` : '';
+    return `<div><div class="training-grid">${training}</div><div class="certifications"><h3>${escape(label('certifications'))}</h3><div class="skills-grid">${certifications}</div></div><div class="learning-triggers">${triggers}</div>${fallback}</div>`;
+  }
   function evidence(item) {
     return ['demo', 'repository', 'documentation'].map(key => {
       const href = safeUrl(item.links[key]);
@@ -78,11 +114,11 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
       return `<article class="experience-card"><div class="experience-card-summary"><h3 class="experience-card-role">${escape(t(item.role))}</h3><p class="experience-card-company">${escape(item.company)}</p><p class="experience-card-period">${escape(t(item.period))}</p><ul class="experience-card-preview">${preview.map(point => `<li>${escape(point)}</li>`).join('')}</ul><button class="experience-card-trigger" type="button" data-experience-open="${index}" aria-label="${escape(`${t(item.role)} — ${item.company}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="experience-dialog"><span class="experience-card-hint">${escape(label('experienceHint'))}${icon('arrow')}</span></button></div><div class="experience-static">${entryTop(item.role, item.company, item.period)}${textBlock(item.description)}${detailList(label('responsibilities'), item.responsibilities)}${detailList(label('contributions'), item.contributions)}</div></article>`;
     }).join('')}</div>${window.renderCareerTimeline({ data, t, label, escape, icon })}</div>`);
     const skills = section(4, `<div class="skills-grid">${data.skills.map((item, index) => `<article class="detail-card skill-detail-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3>${cardPreview(skillItems(item))}<button class="detail-card-trigger" type="button" data-detail-open="skill-${index}" aria-label="${escape(`${t(item.title)}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="content-dialog">${escape(label('experienceHint'))}${icon('arrow')}</button></div><div class="detail-card-static"><h3>${escape(t(item.title))}</h3><ul class="description-list">${skillItems(item).map(point => `<li>${escape(point)}</li>`).join('')}</ul></div></article>`).join('')}</div>`, 'skills-section', false);
-    const training = section(5, `<div><div class="training-grid">${data.training.map((item, index) => `<article class="detail-card training-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3><p class="detail-card-provider">${escape(item.provider)}</p><p class="meta">${escape(t(item.period))}</p>${cardPreview([...descriptionPoints(item.description), ...(t(item.materials) || [])])}<button class="detail-card-trigger" type="button" data-detail-open="training-${index}" aria-label="${escape(`${t(item.title)} — ${item.provider}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="content-dialog">${escape(label('experienceHint'))}${icon('arrow')}</button></div><div class="detail-card-static">${entryTop(item.title, item.provider, item.period)}${textBlock(item.description)}${detailList(label('materials'), item.materials)}${tags(item.tags)}</div></article>`).join('')}</div><div class="certifications"><h3>${escape(label('certifications'))}</h3><div class="skills-grid">${data.certifications.map(group => `<article class="skill-card"><h4>${escape(t(group.title))}</h4>${tags(group.items)}</article>`).join('')}</div></div></div>`);
+    const training = section(5, trainingMarkup());
     const projects = section(6, `<div class="projects-grid">${data.projects.map((item, index) => `<article class="project-card" id="project-${escape(item.id)}"><div class="project-media" data-media="${escape(item.id)}" role="img" aria-label="${escape(t(item.imageAlt) || t(item.name))}">${media(item.image, t(item.imageAlt) || t(item.name), projectPreview(item), 'project')}</div><div class="project-body"><div class="project-title-row"><h3>${escape(t(item.name))}</h3><span>${String(index + 1).padStart(2, '0')}</span></div>${textBlock(item.summary, 'project-summary')}<p class="project-role"><strong>${escape(label('role'))}:</strong> ${escape(t(item.role))}</p>${tags(item.tags)}<details class="case-details" id="case-${escape(item.id)}"><summary aria-controls="panel-${escape(item.id)}"><span>${escape(label('details'))}</span>${icon('plus')}</summary><div class="case-panel" id="panel-${escape(item.id)}">${Object.entries(item.caseStudy).map(([key, value]) => `<div><h4>${escape(label(key))}</h4>${textBlock(value)}</div>`).join('')}<div class="evidence-links">${evidence(item)}</div></div></details></div></article>`).join('')}</div>`, 'projects-section', false, label('projectIntro'));
-    const contact = section(7, `<div class="contact-grid">${data.contacts.filter(item => item.enabled !== false).map(item => { const href = safeUrl(item.id === 'email' ? `mailto:${data.profile.email}` : item.url); return href ? `<a class="contact-link" aria-label="${escape(t(item.label))}" title="${escape(t(item.label))}" href="${escape(href)}"${item.id !== 'email' ? ' target="_blank" rel="noopener noreferrer"' : ''}>${platformIcon(item.id)}</a>` : `<button class="contact-link" aria-label="${escape(t(item.label))}" title="${escape(t(item.label))}" type="button" data-unavailable>${platformIcon(item.id)}</button>`; }).join('')}</div>${data.contacts.some(item => item.id === 'email' && item.enabled === false) ? '' : `<div class="email-block"><a class="email-address" href="mailto:${escape(data.profile.email)}">${escape(data.profile.email)}</a><button type="button" class="button secondary copy-button" id="copy-email">${icon('copy')}<span>${escape(label('copy'))}</span></button></div><p id="copy-status" class="inline-status" role="status" aria-live="polite" aria-atomic="true"></p>`}${data.sampleContent ? `<p class="sample-notice">${escape(label('sample'))} ${escape(label('contactSample'))}</p>` : ''}`, 'contact-section', false, label('contactIntro'));
+    const contact = section(7, `<div class="contact-grid">${data.contacts.filter(item => item.enabled !== false).map(item => { const href = safeUrl(item.id === 'email' ? `mailto:${data.profile.email}` : item.url); return href ? `<a class="contact-link" aria-label="${escape(t(item.label))}" title="${escape(t(item.label))}" href="${escape(href)}"${item.id !== 'email' ? ' target="_blank" rel="noopener noreferrer"' : ''}>${platformIcon(item.id)}</a>` : `<button class="contact-link" aria-label="${escape(t(item.label))}" title="${escape(t(item.label))}" type="button" data-unavailable>${platformIcon(item.id)}</button>`; }).join('')}</div>${!data.contacts.some(item => item.id === 'email' && item.enabled !== false) ? '' : `<div class="email-block"><a class="email-address" href="mailto:${escape(data.profile.email)}">${escape(data.profile.email)}</a><button type="button" class="button secondary copy-button" id="copy-email">${icon('copy')}<span>${escape(label('copy'))}</span></button></div><p id="copy-status" class="inline-status" role="status" aria-live="polite" aria-atomic="true"></p>`}${data.sampleContent ? `<p class="sample-notice">${escape(label('sample'))} ${escape(label('contactSample'))}</p>` : ''}`, 'contact-section', false, label('contactIntro'));
     return hero + about + education + experience + skills + training + projects + (gallery?.markup() || '') + contact;
   }
 
-  return { mainMarkup, navMarkup, avatar, educationArt, projectPreview, entryTop, textBlock, detailList, skillItems, gallery, educationPhotos };
+  return { mainMarkup, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos };
 };
