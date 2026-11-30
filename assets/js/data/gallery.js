@@ -4,6 +4,110 @@
   Object.assign(window.PORTFOLIO_DATA, {
   "gallery": [
     {
+      "id": "item-7bdd1038",
+      "image": "assets/images/gallery/20260414_113254-7695d0de-a628-41b1-b95a-d44ca91825ef.webp",
+      "title": {
+        "id": "Dokumentasi 21",
+        "en": "Documentation 21"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-9beddb08",
+      "image": "assets/images/gallery/20260414_121524-e9f7d4c3-4d59-43e9-87f5-3e783f1c1e15.webp",
+      "title": {
+        "id": "Dokumentasi 22",
+        "en": "Documentation 22"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-3c9eb2cc",
+      "image": "assets/images/gallery/20260428_162145-a1d6c3f9-5bc9-4d39-9111-f2fcf29a03c0.webp",
+      "title": {
+        "id": "Dokumentasi 23",
+        "en": "Documentation 23"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-186b570d",
+      "image": "assets/images/gallery/20260512_091956-6ead5f2d-5c4a-4991-9b67-9a6d9a955114.webp",
+      "title": {
+        "id": "Dokumentasi 24",
+        "en": "Documentation 24"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-f067acf7",
+      "image": "assets/images/gallery/20260513_134247-0c9096f6-0d12-48c7-85c3-6fd3f19f87f1.webp",
+      "title": {
+        "id": "Dokumentasi 20",
+        "en": "Documentation 20"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-34e9e2dd",
+      "image": "assets/images/gallery/20260519_225749-ac33b59b-32ad-4b4c-83d9-5d3af0c71df8.webp",
+      "title": {
+        "id": "Dokumentasi 19",
+        "en": "Documentation 19"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-77a7b6ed",
+      "image": "assets/images/gallery/20260609_183834-8d2c1731-5490-4e0c-8b29-8f74b57d634c.webp",
+      "title": {
+        "id": "Dokumentasi 17",
+        "en": "Documentation 17"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "item-ebf69af4",
+      "image": "assets/images/gallery/20260610_143657-0d9a6235-49ad-4d6e-af70-91396aa7dc3a.webp",
+      "title": {
+        "id": "Dokumentasi 18",
+        "en": "Documentation 18"
+      },
+      "description": {
+        "id": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
       "id": "data-center-telkomsel-bsd-001",
       "image": "assets/images/gallery/20260706_155018-848984f1.webp",
       "title": {
