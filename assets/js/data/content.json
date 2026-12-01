@@ -2534,6 +2534,58 @@
   "training": [
     {
       "title": {
+        "id": "Pelatihan OCNA Wireless – OMADA B2B Indonesia",
+        "en": "OCNA Wireless – OMADA B2B Indonesia Training"
+      },
+      "provider": "TP-Link Indonesia",
+      "period": {
+        "id": "Mei 2025",
+        "en": "May 2025"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: TP-Link Indonesia",
+          "Tanggal Pelatihan: 9 Mei 2025",
+          "Durasi Pelatihan: 2 Jam",
+          "Tanggal Ujian: 16 Mei 2025",
+          "Waktu Ujian: 15.00–16.00 WIB",
+          "Mentor: Yudhanto Kurniawan",
+          "Deskripsi:",
+          "Mengikuti pelatihan OCNA Wireless – OMADA B2B Indonesia yang diselenggarakan oleh TP-Link Indonesia untuk mempelajari teknologi jaringan nirkabel serta solusi networking berbasis ekosistem TP-Link Omada."
+        ],
+        "en": [
+          "Provider: TP-Link Indonesia",
+          "Training Date: 9 Mei 2025",
+          "Training Duration: 2 Jam",
+          "Exam Date: 16 Mei 2025",
+          "Exam Time: 15.00–16.00",
+          "Mentor: Yudhanto Kurniawan",
+          "Description:",
+          "Attended the OCNA Wireless – OMADA B2B Indonesia training organized by TP-Link Indonesia to explore wireless networking technologies and networking solutions within the TP-Link Omada ecosystem."
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mengikuti pelatihan dan pengenalan teknologi wireless networking pada platform TP-Link Omada.",
+          "Mempelajari solusi jaringan wireless untuk kebutuhan bisnis dan infrastruktur B2B.",
+          "Mengikuti ujian OCNA Wireless pada 16 Mei 2025 sebagai evaluasi pemahaman materi pelatihan."
+        ],
+        "en": [
+          "Participated in training sessions covering wireless networking technologies and the TP-Link Omada platform.",
+          "Explored wireless networking solutions for business and B2B infrastructure requirements.",
+          "Completed the OCNA Wireless examination on May 16, 2025, to assess understanding of the training materials."
+        ]
+      },
+      "tags": [
+        "TP-Link Omada",
+        "Omada",
+        "OCNA (Omada Certified Network Associate)",
+        "OCNA Exam"
+      ],
+      "certificateUrl": ""
+    },
+    {
+      "title": {
         "id": "Student Development Initiative Program - Batch 4",
         "en": "Student Development Initiative Program - Batch 4"
       },
