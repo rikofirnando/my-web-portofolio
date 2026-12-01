@@ -2534,6 +2534,83 @@
   "training": [
     {
       "title": {
+        "id": "Moderator \u0026 Mentee - QA Automation (Katalon Studio) Class",
+        "en": "Moderator \u0026 Mentee - QA Automation (Katalon Studio) Class"
+      },
+      "provider": "TumbuHub",
+      "period": {
+        "id": "Juni-Agustus 2025",
+        "en": "July-August 2025"
+      },
+      "description": {
+        "id": [
+          "Mentor: Muhammad Taufan dan Aldo Syahputra",
+          "Durasi: 6 Minggu (Juni–Agustus 2025)",
+          "Mengikuti bootcamp QA Automation sebagai Moderator sekaligus Mentee selama enam minggu. Program mencakup pembelajaran teori, praktik, diskusi, dan mentoring untuk memahami proses Quality Assurance serta penerapan automation testing menggunakan Katalon Studio."
+        ],
+        "en": [
+          "Mentors: Muhammad Taufan and Aldo Syahputra",
+          "Duration: 6 Weeks (June–August 2025)",
+          "Participated in a six-week QA Automation bootcamp as both a Moderator and Mentee. The program included theoretical learning, hands-on practice, discussions, and mentoring sessions covering Quality Assurance processes and test automation using Katalon Studio."
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. QA Fundamentals",
+          "Memahami SDLC dan STLC.",
+          "Mempelajari tips wawancara QA dan contoh technical test QA Automation.",
+          "Membahas tantangan serta efisiensi Mobile App Testing dan Web App Testing.",
+          "2. Automation Basics",
+          "Memahami konsep dan alur automation testing serta mengenal berbagai tools automation.",
+          "Mempelajari Katalon Studio.",
+          "Membuat, menjalankan, dan memvalidasi Test Case menggunakan Record Web, scripting, dan import script.",
+          "3. XPath \u0026 CSS Selector",
+          "Mempelajari teknik penggunaan dan pencarian XPath secara manual melalui browser.",
+          "Membandingkan kelebihan dan kekurangan XPath serta CSS Selector, termasuk pemilihan locator sesuai kondisi pengujian.",
+          "Menggunakan Pick Element dan Inspect Element serta memahami perbedaannya pada browser dan Katalon.",
+          "4. Katalon Studio Advanced",
+          "Menggunakan Spy Web dan membuat Test Case dengan Cucumber.",
+          "Membandingkan Katalon Studio dengan Robot Framework.",
+          "Mempelajari sintaks scripting, Object, Function, Class, serta variasi format penulisan script.",
+          "Memahami perbedaan pembuatan Test Case manual dan berbasis script.",
+          "Mempelajari shortcut, toolbar, Find \u0026 Replace, dan jenis komentar.",
+          "Membuat Object Repository secara manual maupun melalui Spy Web.",
+          "Menjalankan Test Case, memahami Console dan Log Viewer, serta melakukan verifikasi UI setelah eksekusi."
+        ],
+        "en": [
+          "1. QA Fundamentals",
+          "Understanding SDLC and STLC.",
+          "Learning QA interview tips and reviewing sample technical test questions for QA Automation roles.",
+          "Discussing the challenges and efficiency of Mobile App Testing versus Web App Testing.",
+          "2. Automation Basics",
+          "Understanding automation testing fundamentals, workflows, and various automation tools.",
+          "Learning Katalon Studio.",
+          "Creating, executing, and validating Test Cases using Record Web, scripting, and script import features.",
+          "3. XPath \u0026 CSS Selector",
+          "Learning XPath and CSS Selector techniques, including manually locating XPath through browsers.",
+          "Comparing their advantages and disadvantages and selecting appropriate locators based on testing conditions.",
+          "Using Pick Element and Inspect Element, including understanding implementation differences between browsers and Katalon Studio.",
+          "4. Katalon Studio Advanced",
+          "Utilizing Spy Web and creating Test Cases with Cucumber.",
+          "Comparing Katalon Studio and Robot Framework.",
+          "Learning scripting syntax, Object, Function, Class, and different script formats.",
+          "Understanding manual versus script-based Test Case creation.",
+          "Exploring shortcuts, toolbar functions, Find \u0026 Replace, and comment types.",
+          "Creating Object Repositories manually or through Spy Web.",
+          "Executing Test Cases, understanding Console and Log Viewer, and performing UI verification after execution."
+        ]
+      },
+      "tags": [
+        "Katalon Studio",
+        "Xpath CSS Selector",
+        "SDLC",
+        "STLC",
+        "Interview QA"
+      ],
+      "certificateUrl": ""
+    },
+    {
+      "title": {
         "id": "Pelatihan Artificial Intelligence – Infradigital Foundation",
         "en": "Artificial Intelligence Training – Infradigital Foundation"
       },
