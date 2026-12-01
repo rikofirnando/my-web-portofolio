@@ -126,7 +126,8 @@
           },
           "featured": true
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "institution": "SMP Darussalam Panongan",
@@ -153,7 +154,8 @@
         ]
       },
       "photos": [],
-      "photoGallery": false
+      "photoGallery": false,
+      "hidden": true
     },
     {
       "institution": "SDN Mekar Bakti 1",
@@ -174,7 +176,8 @@
         "en": "Primary education at SDN Mekar Bakti 1."
       },
       "photos": [],
-      "photoGallery": false
+      "photoGallery": false,
+      "hidden": true
     }
   ],
   "educationUi": {
