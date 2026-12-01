@@ -404,7 +404,8 @@
         "id": "",
         "en": ""
       },
-      "featured": true
+      "featured": true,
+      "hidden": false
     },
     {
       "id": "data-center-telkomsel-bsd-006",
