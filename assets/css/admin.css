@@ -48,3 +48,12 @@ dialog { max-width:min(640px,calc(100% - 32px)); width:640px; max-height:85dvh; 
 .gallery-queue-card { min-width:0; padding:12px; border:1px solid var(--rule); border-radius:8px; background:var(--paper); }
 .gallery-queue-card .media-preview { max-width:none; margin:0 0 8px; background:var(--card); }
 .gallery-queue-card fieldset { margin:10px 0 0; }
+
+.collection-row { grid-template-columns:40px 24px minmax(0,1fr) auto; }
+.collection-row.is-hidden .item-button { opacity:.6; }
+.hidden-badge { grid-column:3; color:var(--muted); font-size:11px; padding:0 8px 5px; }
+.visibility-toggle { grid-column:4; grid-row:1 / span 2; min-width:44px; min-height:44px; padding:10px; }
+.visibility-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.gallery-queue-card { position:relative; }
+.queue-remove { position:absolute; z-index:1; top:16px; right:16px; width:44px; height:44px; padding:0; border-radius:50%; font-size:25px; line-height:1; }
+.queue-remove:hover { color:#b42318; background:#fee4e2; }

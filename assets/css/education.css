@@ -39,8 +39,9 @@
 .education-photos-lightbox .education-photos-header { justify-content: space-between; }
 .education-photos-lightbox .education-photos-header h2 { font-size: var(--text-title); }
 .education-photos-full { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--space-lg); }
-.education-photos-full .education-photo-media { flex: 1; min-height: 0; aspect-ratio: auto; }
-.education-photos-full .education-photo-media > img { object-fit: contain; }
+.education-photos-full .education-photo-media { display:flex; align-items:center; justify-content:center; flex:1; min-height:0; height:auto; aspect-ratio:auto; }
+.education-photos-full .education-photo-media > img { position:static; width:auto; height:auto; max-width:100%; max-height:min(75vh, 100%); object-fit:contain; }
+.education-photos-full .education-photo-media:has(> img) > svg { display:none; }
 .education-photos-full figcaption { flex-shrink: 0; }
 .education-lightbox-navigation { display: flex; justify-content: space-between; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg); }
 .education-lightbox-navigation .button { min-width: 0; font-size: var(--text-xs); }
@@ -72,3 +73,5 @@
   .education-photo-track { animation: none; }
   .education-photo-group[aria-hidden="true"], .education-photo-group > [data-education-duplicate] { display: none; }
 }
+
+@media (max-width: 639px) { .education-photos-full .education-photo-media > img { max-height:min(70vh, 100%); } }

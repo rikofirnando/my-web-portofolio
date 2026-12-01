@@ -59,8 +59,6 @@ window.createVisitorStats = canonical => {
       let record = false;
       try {
         if (!sessionStorage.getItem(sessionKey)) {
-          // Reserve the visit before sending it so a refresh during the request cannot count twice.
-          sessionStorage.setItem(sessionKey, '1');
           record = true;
         }
       } catch { /* Read the public report without incrementing when session storage is blocked. */ }
@@ -70,7 +68,8 @@ window.createVisitorStats = canonical => {
         const hit = new URL('/index.php', service);
         hit.search = new URLSearchParams({ action: 'pic', s4uid: counterId, s4ustyleid: '981', url: `${site.origin}/`, sndref: '', nocache: Date.now() });
         try {
-          await fetch(hit, { ...options, referrerPolicy: 'origin', mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(4000) });
+          const hitResponse = await fetch(hit, { ...options, referrerPolicy: 'origin', cache: 'no-store', signal: AbortSignal.timeout(4000) });
+          if (hitResponse.ok) { try { sessionStorage.setItem(sessionKey, '1'); } catch { /* Storage is optional. */ } }
         } catch { /* The public report can still be available when tracking requests are blocked. */ }
       }
 

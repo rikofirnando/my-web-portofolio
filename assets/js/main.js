@@ -2,7 +2,7 @@
  * Edit public content in assets/js/data/. */
 (() => {
   'use strict';
-  const data = window.PORTFOLIO_DATA;
+  const data = window.PORTFOLIO_DATA && window.PortfolioContentModel.visibleData(window.PORTFOLIO_DATA);
   if (!data) return;
   let language = 'id';
   const sections = ['beranda', 'tentang', 'pendidikan', 'pengalaman', 'keahlian', 'pelatihan', 'proyek', 'kontak'];

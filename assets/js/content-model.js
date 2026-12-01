@@ -149,6 +149,11 @@
     body += `Object.assign(window.PORTFOLIO_DATA.ui, ${safeJson(labels)});`;
     return `/* ${sections[name].title}: edited visually or manually. ID/EN content is JSON-escaped. */\n(() => {\n  'use strict';\n  ${body}\n})();\n`;
   }
+  function visibleData(data) {
+    const result = { ...data };
+    for (const key of ['education','experience','careerTimeline','training','certifications','courses','workshops','skills','projects','gallery','contacts']) result[key] = (data[key] || []).filter(item => !item.hidden);
+    return result;
+  }
   const contentPath = 'assets/js/data/content.json';
   function serializeAll(model) {
     validate(model);
@@ -160,5 +165,5 @@
       || value === contentPath || value === 'assets/documents/cv.pdf'
       || /^assets\/images\/(?:profile|education|gallery|projects)\/[a-z0-9_-]+\.(?:webp|png|jpe?g)$/.test(value));
   }
-  window.PortfolioContentModel = Object.freeze({ sections, dataSections, clone, bilingual, newItem, safeJson, validate, serializeSection, serializeAll, allowedPath, contentPath, learningModes, courseProviders });
+  window.PortfolioContentModel = Object.freeze({ visibleData, sections, dataSections, clone, bilingual, newItem, safeJson, validate, serializeSection, serializeAll, allowedPath, contentPath, learningModes, courseProviders });
 })();

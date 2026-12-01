@@ -1,9 +1,9 @@
 'use strict';
 const dataScripts = ['shared', 'about', 'education', 'experience', 'skills', 'training', 'projects', 'gallery', 'contact'].map(name => `assets/js/data/${name}.js`);
-const scripts = [...dataScripts, 'assets/js/security.js', 'assets/js/icons.js', 'assets/js/seo.js', 'assets/js/ui/slider.js', 'assets/js/ui/gallery.js', 'assets/js/ui/education.js', 'assets/js/timeline.js', 'assets/js/render.js', 'assets/js/ui/details.js', 'assets/js/ui/motion.js', 'assets/js/main.js'];
+const scripts = [...dataScripts, 'assets/js/content-model.js', 'assets/js/security.js', 'assets/js/icons.js', 'assets/js/seo.js', 'assets/js/ui/slider.js', 'assets/js/ui/gallery.js', 'assets/js/ui/education.js', 'assets/js/timeline.js', 'assets/js/render.js', 'assets/js/ui/details.js', 'assets/js/ui/motion.js', 'assets/js/main.js'];
 const homeScripts = [...scripts.slice(0, -1), 'assets/js/ui/visitor-stats.js', scripts.at(-1)];
 const styles = ['assets/css/styles.css', 'assets/css/education.css'];
-const csp = "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
+const csp = "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 const headers = {
   'Content-Security-Policy': `${csp}; frame-ancestors 'none'`,
   'X-Frame-Options': 'DENY',
@@ -12,7 +12,7 @@ const headers = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 function getPolicy(schema = '', visitors = false) {
-  const policy = visitors ? csp.replace('connect-src \'self\' https://api.github.com', "connect-src 'self' https://api.github.com https://www.stats4u.net") : csp;
+  const policy = visitors ? csp.replace("connect-src 'self' blob: https://api.github.com", "connect-src 'self' blob: https://api.github.com https://www.stats4u.net https://api.counterapi.dev https://ipwho.is https://ipapi.co https://freeipapi.com") : csp;
   return schema ? policy.replace("script-src 'self'", `script-src 'self' 'sha256-${require('node:crypto').createHash('sha256').update(schema).digest('base64')}'`) : policy;
 }
 const getHeaders = (schema = '') => ({ ...headers, 'Content-Security-Policy': `${getPolicy(schema, true)}; frame-ancestors 'none'` });

@@ -58,33 +58,40 @@
     return value.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'image';
   }
   async function validateFile(file, pdf = false) {
-    const allowed = pdf ? { 'application/pdf':['pdf'] } : { 'image/jpeg':['jpg','jpeg'], 'image/png':['png'], 'image/webp':['webp'] };
+    const allowed = pdf ? { 'application/pdf':['pdf'] } : { 'image/jpeg':['jpg','jpeg'], 'image/png':['png'], 'image/webp':['webp'], 'image/heic':['heic'], 'image/heif':['heif'], '':['heic','heif'] };
     const extension = file.name.split('.').at(-1).toLowerCase();
     if (!allowed[file.type]?.includes(extension)) throw Error(pdf ? 'CV harus file .pdf dengan MIME application/pdf.' : 'Hanya JPEG, PNG atau WebP dengan ekstensi dan MIME yang sesuai.');
     if (!file.size || file.size > (pdf ? 10 : 5) * 1024 * 1024) throw Error(`Ukuran file harus lebih dari 0 dan maksimal ${pdf ? 10 : 5} MB.`);
     const signature = new Uint8Array(await file.slice(0, 16).arrayBuffer());
     const ascii = (a,b) => new TextDecoder().decode(signature.slice(a,b));
-    const valid = pdf ? ascii(0,5) === '%PDF-' : file.type === 'image/jpeg' ? signature[0] === 255 && signature[1] === 216 && signature[2] === 255 : file.type === 'image/png' ? signature.slice(0,8).join(',') === '137,80,78,71,13,10,26,10' : ascii(0,4) === 'RIFF' && ascii(8,12) === 'WEBP';
+    const valid = pdf ? ascii(0,5) === '%PDF-' : file.type === 'image/jpeg' ? signature[0] === 255 && signature[1] === 216 && signature[2] === 255 : file.type === 'image/png' ? signature.slice(0,8).join(',') === '137,80,78,71,13,10,26,10' : /^(image\/hei[cf]|)$/.test(file.type) && /hei[cf]/.test(extension) ? ascii(4,8) === 'ftyp' && /^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(ascii(8,12)) : ascii(0,4) === 'RIFF' && ascii(8,12) === 'WEBP';
     if (!valid) throw Error('Isi file tidak cocok dengan tipe file yang diizinkan.');
   }
   async function compress(file) {
     await validateFile(file);
-    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const heic = /\.hei[cf]$/i.test(file.name);
+    if (heic) {
+      status('Mengonversi HEIC…');
+      // Some browsers can decode HEIC natively. Unsupported browsers fail cleanly.
+    }
+    let bitmap;
+    try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (error) { if (heic) throw Error('Browser ini belum mendukung konversi HEIC/HEIF. Ubah ke JPEG terlebih dahulu.'); throw error; }
     try {
       if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > 40000000) throw Error('Dimensi gambar terlalu besar (maksimal 40 megapiksel).');
       const scale = Math.min(1, 1600 / bitmap.width);
       const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
       const context = canvas.getContext('2d'); if (!context) throw Error('Canvas tidak tersedia.'); context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', .82));
-      if (!blob || blob.type !== 'image/webp') throw Error('Browser ini belum dapat menghasilkan WebP. Gunakan Chrome/Edge terbaru.');
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, heic ? 'image/jpeg' : 'image/webp', heic ? .85 : .82));
+      if (!blob || blob.type !== (heic ? 'image/jpeg' : 'image/webp')) throw Error('Browser ini belum dapat menghasilkan WebP. Gunakan Chrome/Edge terbaru.');
       return blob;
     } finally { bitmap.close(); }
   }
   function uploadZone(pdf, receive, multiple = false) {
     const zone = element('label', undefined, 'upload-zone');
     const title = pdf ? 'Upload / Ganti CV aktif' : multiple ? 'Pilih atau tarik beberapa gambar' : 'Pilih atau tarik gambar ke sini';
-    zone.append(element('strong', title), element('small', pdf ? 'PDF · maksimal 10 MB · mengganti assets/documents/cv.pdf' : 'JPEG, PNG, WebP · maksimal 5 MB per file · WebP 82%, lebar maksimal 1600 px'));
-    const input = document.createElement('input'); input.type = 'file'; input.multiple = multiple; input.accept = pdf ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'; input.setAttribute('aria-label', title); zone.append(input);
+    zone.append(element('strong', title), element('small', pdf ? 'PDF · maksimal 10 MB · mengganti assets/documents/cv.pdf' : 'JPEG, PNG, WebP, HEIC, HEIF · maksimal 5 MB per file · WebP 82%, lebar maksimal 1600 px'));
+    const input = document.createElement('input'); input.type = 'file'; input.multiple = multiple; input.accept = pdf ? '.pdf,application/pdf' : 'image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif'; input.setAttribute('aria-label', title); zone.append(input);
     const choose = async files => {
       if (!files?.length || input.disabled || state.busy || !zone.isConnected) return;
       if (!multiple && files.length !== 1) { status('Pilih satu file per unggahan.', true); return; }
@@ -101,7 +108,7 @@
   }
   async function stageImage(file, section) {
     const blob = await compress(file);
-    const path = `assets/images/${section}/${safeFilename(file.name)}-${crypto.randomUUID()}.webp`;
+    const path = `assets/images/${section}/${safeFilename(file.name)}-${crypto.randomUUID()}.${blob.type === 'image/jpeg' ? 'jpg' : 'webp'}`;
     if (!M.allowedPath(path)) throw Error('Folder gambar tidak diizinkan.');
     return { path, bytes: new Uint8Array(await blob.arrayBuffer()) };
   }
@@ -117,7 +124,7 @@
     if (value) {
       const preview = async () => {
         try {
-          const blob = state.pending.has(value) ? new Blob([state.pending.get(value)], { type: 'image/webp' }) : await state.adapter.preview(value);
+          const blob = state.pending.has(value) ? new Blob([state.pending.get(value)], { type: value.endsWith('.jpg') ? 'image/jpeg' : 'image/webp' }) : await state.adapter.preview(value);
           if (!field.isConnected) return;
           const mime = value.endsWith('.svg') ? 'image/svg+xml' : blob.type;
           const image = document.createElement('img'); image.alt = `Pratinjau ${title}`; image.className = 'media-preview'; image.width = 320; image.height = 200; image.decoding = 'async'; image.src = blobUrl(new Blob([blob], { type: mime }));
@@ -198,6 +205,7 @@
     }
     const fields = element('div', undefined, 'object-fields');
     for (const [child, item] of Object.entries(value || {})) {
+      if (child === 'hidden') continue;
       if (path[0] === 'profile' && child === 'email') continue;
       if (path[0] === 'experience' && child === 'id') continue;
       if (galleryQueue.has(value) && ['title', 'description'].includes(child)) continue;
@@ -267,7 +275,17 @@
           renderEditor();
         }, 'item-button');
         control.setAttribute('aria-current', String(state.index === index));
-        row.append(handle, check, control); list.append(row);
+        row.append(handle, check, control);
+        if (['education','experience','careerTimeline','training','certifications','courses','workshops','skills','projects','gallery','contacts'].includes(state.group)) {
+          row.classList.toggle('is-hidden', Boolean(item.hidden));
+          if (item.hidden) row.append(element('span', 'Hidden / Disembunyikan', 'hidden-badge'));
+          const toggle = button('', () => { item.hidden = !item.hidden; markDirty(); renderList(); renderEditor(); }, 'visibility-toggle');
+          toggle.setAttribute('aria-label', item.hidden ? `Tampilkan ${title}` : `Sembunyikan ${title}`);
+          toggle.setAttribute('aria-pressed', String(Boolean(item.hidden)));
+          toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>${item.hidden ? '<path d="M3 3l18 18"/>' : ''}</svg>`;
+          row.append(toggle);
+        }
+        list.append(row);
       });
       if (!values.length) list.append(element('p','Daftar masih kosong. Tambahkan item pertama.','empty'));
       updateBulkControls(values);
@@ -334,10 +352,18 @@
     for (const [index, item] of collection.entries()) {
       if (!galleryQueue.has(item)) continue;
       const card = element('article', undefined, 'gallery-queue-card');
+      const remove = button('×', () => {
+        const position = collection.indexOf(item);
+        if (position < 0) return;
+        galleryQueue.delete(item); state.pending.delete(item.image); selected.delete(item); collection.splice(position, 1);
+        state.index = Math.max(0, Math.min(state.index > position ? state.index - 1 : state.index, collection.length - 1));
+        markDirty(); renderList(); renderEditor();
+      }, 'queue-remove');
+      remove.setAttribute('aria-label', 'Hapus gambar dari antrean'); card.append(remove);
       const bytes = state.pending.get(item.image);
       if (bytes) {
         const preview = element('img');
-        preview.src = blobUrl(new Blob([bytes], { type: 'image/webp' }));
+        preview.src = blobUrl(new Blob([bytes], { type: item.image.endsWith('.jpg') ? 'image/jpeg' : 'image/webp' }));
         preview.alt = `Pratinjau gambar ${index + 1}`;
         preview.width = 320; preview.height = 200; preview.loading = 'lazy';
         preview.className = 'media-preview';

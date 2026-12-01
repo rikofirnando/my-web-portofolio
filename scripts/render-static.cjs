@@ -10,9 +10,10 @@ function loadPortfolio() {
   for (const name of [...dataScripts, 'assets/js/security.js', 'assets/js/icons.js', 'assets/js/content-model.js', 'assets/js/seo.js', 'assets/js/ui/gallery.js', 'assets/js/ui/education.js', 'assets/js/timeline.js', 'assets/js/render.js']) load(name);
   const { window } = sandbox;
   const data = window.PORTFOLIO_DATA;
+  const visible = window.PortfolioContentModel.visibleData(data);
   const t = value => value && typeof value === 'object' && !Array.isArray(value) && 'id' in value ? value.id : value;
   const sections = ['beranda', 'tentang', 'pendidikan', 'pengalaman', 'keahlian', 'pelatihan', 'proyek', 'kontak'];
-  const renderer = window.createPortfolioRenderer({ data, t, label: key => t(data.ui[key]), ...window.PortfolioSecurity, ...window.PortfolioIcons, sections, navigationSections: [...sections.slice(0, -1), 'galeri', 'kontak'], staticFallback: true });
+  const renderer = window.createPortfolioRenderer({ data: visible, t, label: key => t(data.ui[key]), ...window.PortfolioSecurity, ...window.PortfolioIcons, sections, navigationSections: [...sections.slice(0, -1), 'galeri', 'kontak'], staticFallback: true });
   return { data, renderer, escape: window.PortfolioSecurity.escape, model: window.PortfolioContentModel, seo: window.PortfolioSEO };
 }
 module.exports = { loadPortfolio };
