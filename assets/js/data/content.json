@@ -3534,6 +3534,57 @@
   "workshops": [
     {
       "title": {
+        "id": "WhaTap Fundamentals Workshop",
+        "en": "WhaTap Fundamentals Workshop"
+      },
+      "provider": "WhaTap Labs",
+      "period": {
+        "id": "April 2025",
+        "en": ""
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: WhaTap Labs",
+          "Tanggal: 29 April 2025",
+          "Waktu: 09.30–14.00 WIB",
+          "Mentors:",
+          "Andy Phan (Country Director)",
+          "Hady Tandibali (Senior Software Engineer)",
+          "Mengikuti WhaTap Fundamentals Workshop untuk memperoleh pengenalan mengenai platform WhaTap serta konsep dasar monitoring dan observability dalam pengelolaan infrastruktur dan aplikasi."
+        ],
+        "en": [
+          "Provider: WhaTap Labs",
+          "Date: 29 April 2025",
+          "Time: 09.30–14.00 WIB",
+          "Mentors:",
+          "Andy Phan (Country Director)",
+          "Hady Tandibali (Senior Software Engineer)",
+          "Attended the WhaTap Fundamentals Workshop to gain an introduction to the WhaTap platform and fundamental monitoring and observability concepts for application and infrastructure management."
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mengenal platform WhaTap dan fungsi utamanya.",
+          "Memahami konsep dasar monitoring dan observability.",
+          "Mengenal pemantauan performa aplikasi dan infrastruktur.",
+          "Memperoleh wawasan mengenai penerapan monitoring untuk mendukung operasional dan troubleshooting sistem."
+        ],
+        "en": [
+          "Explored the WhaTap platform and its core functionalities.",
+          "Learned the fundamentals of monitoring and observability.",
+          "Gained insights into application and infrastructure performance monitoring.",
+          "Explored monitoring practices to support system operations and troubleshooting."
+        ]
+      },
+      "tags": [
+        "WhaTap",
+        "Monitoring",
+        "Implement Monitoring Dashboard",
+        "Monitoring App Performance"
+      ]
+    },
+    {
+      "title": {
         "id": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang",
         "en": "Workshop Pelatihan MikroTik untuk Seluruh SMK di Kabupaten Tangerang"
       },
@@ -4219,7 +4270,8 @@
         "id": "",
         "en": ""
       },
-      "featured": true
+      "featured": true,
+      "hidden": false
     },
     {
       "id": "data-center-telkomsel-bsd-006",
