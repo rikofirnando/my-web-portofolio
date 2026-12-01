@@ -38,9 +38,9 @@
 .education-photos-lightbox .education-photos-panel { display: flex; flex-direction: column; }
 .education-photos-lightbox .education-photos-header { justify-content: space-between; }
 .education-photos-lightbox .education-photos-header h2 { font-size: var(--text-title); }
-.education-photos-full { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--space-lg); }
-.education-photos-full .education-photo-media { display:flex; align-items:center; justify-content:center; flex:1; min-height:0; height:auto; aspect-ratio:auto; }
-.education-photos-full .education-photo-media > img { position:static; width:auto; height:auto; max-width:100%; max-height:min(75vh, 100%); object-fit:contain; }
+.education-photos-full { display: flex; flex: 1; flex-direction: column; min-height: min-content; padding: var(--space-lg); }
+.education-photos-full .education-photo-media { display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; height: auto; min-height: min(25vh, 8rem); aspect-ratio: auto; contain: size; }
+.education-photos-full .education-photo-media > img { position: static; display: block; flex: none; width: auto; height: auto; max-width: 100%; max-height: min(75vh, 100%); object-fit: contain; margin: 0 auto; }
 .education-photos-full .education-photo-media:has(> img) > svg { display:none; }
 .education-photos-full figcaption { flex-shrink: 0; }
 .education-lightbox-navigation { display: flex; justify-content: space-between; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg); }
@@ -54,6 +54,7 @@
   .education-photos-header, .education-photos-content, .education-photos-full { padding: var(--space-md); }
   .education-photos-header { gap: var(--space-md); }
   .education-photos-grid { grid-template-columns: minmax(0, 1fr); }
+  .education-photos-full .education-photo-media > img { max-height: min(68vh, 100%); }
   .education-lightbox-navigation { padding: 0 var(--space-md) var(--space-md); }
   .education-lightbox-navigation .button { padding-inline: var(--space-xs); }
 }
@@ -73,5 +74,3 @@
   .education-photo-track { animation: none; }
   .education-photo-group[aria-hidden="true"], .education-photo-group > [data-education-duplicate] { display: none; }
 }
-
-@media (max-width: 639px) { .education-photos-full .education-photo-media > img { max-height:min(70vh, 100%); } }

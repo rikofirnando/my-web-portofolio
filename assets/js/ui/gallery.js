@@ -9,9 +9,9 @@ window.createPortfolioGallery = ({ data, t, label, escape, safeUrl, icon }) => {
   let outsidePress = false;
   const items = () => Array.isArray(data.gallery) ? data.gallery : [];
   const fallback = () => `<svg viewBox="0 0 640 400" role="img" aria-label="${escape(label('galleryImageFallback'))}"><rect width="640" height="400" fill="currentColor" opacity=".08"/><path d="M160 290 260 170l80 90 60-60 80 90H160Z" fill="currentColor" opacity=".35"/><circle cx="405" cy="115" r="32" fill="currentColor" opacity=".35"/></svg>`;
-  function image(item, decorative = false) {
+  function image(item, decorative = false, fullSize = false) {
     const src = safeUrl(item.image, true);
-    return `<div class="gallery-image"${decorative ? ' aria-hidden="true"' : ''}>${src ? `<img src="${escape(src)}" alt="${decorative ? '' : escape(t(item.title))}" width="640" height="400" loading="lazy" decoding="async">` : fallback()}</div>`;
+    return `<div class="gallery-image"${decorative ? ' aria-hidden="true"' : ''}>${src ? `<img src="${escape(src)}" alt="${decorative ? '' : escape(t(item.title))}"${fullSize ? '' : ' width="640" height="400"'} loading="lazy" decoding="async">` : fallback()}</div>`;
   }
   function gridMarkup() {
     return items().length ? `<div class="gallery-grid">${items().map(item => `<figure class="gallery-card" data-gallery-id="${escape(item.id)}"><button type="button" class="gallery-grid-photo" data-gallery-preview="${escape(item.id)}" aria-label="${escape(`${label('galleryPhoto')}: ${t(item.title)}`)}" aria-haspopup="dialog" aria-controls="gallery-lightbox">${image(item)}</button><figcaption><h3>${escape(t(item.title))}</h3>${t(item.description) ? `<p>${escape(t(item.description))}</p>` : ''}</figcaption></figure>`).join('')}</div>` : `<p class="gallery-empty">${escape(label('galleryEmpty'))}</p>`;
@@ -36,7 +36,7 @@ window.createPortfolioGallery = ({ data, t, label, escape, safeUrl, icon }) => {
     document.body.classList.toggle('gallery-modal-open', Boolean(dialog?.open || lightbox?.open));
   }
   function lightboxMarkup(item) {
-    return `<div class="gallery-panel gallery-lightbox-panel"><div class="gallery-lightbox-header"><button type="button" class="icon-button" data-gallery-lightbox-close aria-label="${escape(label('galleryClose'))}">${icon('close')}</button></div><figure class="gallery-lightbox-figure">${image(item)}<figcaption><h2 id="gallery-lightbox-title">${escape(t(item.title))}</h2>${t(item.description) ? `<p>${escape(t(item.description))}</p>` : ''}</figcaption></figure><div class="gallery-lightbox-navigation"><button type="button" class="button secondary" data-gallery-step="-1" aria-label="${escape(label('galleryPrevious'))}">${icon('arrow')}${escape(label('galleryPrevious'))}</button><button type="button" class="button secondary" data-gallery-step="1" aria-label="${escape(label('galleryNext'))}">${escape(label('galleryNext'))}${icon('arrow')}</button></div></div>`;
+    return `<div class="gallery-panel gallery-lightbox-panel"><div class="gallery-lightbox-header"><button type="button" class="icon-button" data-gallery-lightbox-close aria-label="${escape(label('galleryClose'))}">${icon('close')}</button></div><figure class="gallery-lightbox-figure">${image(item, false, true)}<figcaption><h2 id="gallery-lightbox-title">${escape(t(item.title))}</h2>${t(item.description) ? `<p>${escape(t(item.description))}</p>` : ''}</figcaption></figure><div class="gallery-lightbox-navigation"><button type="button" class="button secondary" data-gallery-step="-1" aria-label="${escape(label('galleryPrevious'))}">${icon('arrow')}${escape(label('galleryPrevious'))}</button><button type="button" class="button secondary" data-gallery-step="1" aria-label="${escape(label('galleryNext'))}">${escape(label('galleryNext'))}${icon('arrow')}</button></div></div>`;
   }
   function showPhoto(trigger) {
     const item = items().find(photo => photo.id === trigger.dataset.galleryPreview);

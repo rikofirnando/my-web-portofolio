@@ -20,7 +20,7 @@ window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
   const fallback = (decorative = false) => `<svg viewBox="0 0 640 400"${decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${escape(ui('unavailable'))}"`}><rect x="1" y="1" width="638" height="398" rx="16"/><path d="m130 285 125-140 105 115 65-65 85 90H130Z"/><circle cx="435" cy="105" r="30"/></svg>`;
   function image(photo, fullSize = false) {
     const src = safeUrl(photo.image, true);
-    return `<span class="education-photo-media">${fallback(Boolean(src))}${src ? `<img src="${escape(src)}" alt="${escape(photoLabel(photo))}" width="640" height="400" loading="lazy" decoding="async">` : ''}</span>`;
+    return `<span class="education-photo-media">${fallback(Boolean(src))}${src ? `<img src="${escape(src)}" alt="${escape(photoLabel(photo))}"${fullSize ? '' : ' width="640" height="400"'} loading="lazy" decoding="async">` : ''}</span>`;
   }
   function photoButton(photo, duplicate = false, grid = false) {
     return `<button type="button" class="education-photo-button${grid ? ' education-grid-photo' : ''}" data-education-${grid ? 'enlarge' : 'open'}="${photo.key}" aria-label="${escape([ui('enlarge'), photoLabel(photo)].join(': '))}" aria-haspopup="dialog" aria-controls="education-lightbox"${duplicate ? ' data-education-duplicate aria-hidden="true" tabindex="-1"' : ''} disabled>${image(photo)}</button>`;

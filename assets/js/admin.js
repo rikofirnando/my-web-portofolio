@@ -12,7 +12,9 @@
   const label = key => names[key] || key;
   Object.assign(names, { careerTimeline: 'Career Timeline', experienceId: 'Buka detail pengalaman', certificateUrl: 'Link sertifikat (HTTPS, opsional)', courses: 'Kursus', workshops: 'Workshop', mode: 'Mode belajar', platform: 'Platform / Penyelenggara' });
   const selected = new Set();
-  const galleryQueue = new Set();
+  const galleryQueue = new Map();
+  const galleryTitlePrefixes = { id: 'Dokumentasi', en: 'Documentation' };
+  const galleryTitleLanguages = Object.keys(galleryTitlePrefixes);
   const text = value => typeof value === 'object' && value ? value.id || '' : String(value ?? '');
   function element(tag, value, className) { const node = document.createElement(tag); if (value !== undefined) node.textContent = value; if (className) node.className = className; return node; }
   function status(message, error = false) { $('#status').textContent = message; $('#status').dataset.error = String(error); }
@@ -20,6 +22,7 @@
   const at = path => path.reduce((value, key) => value[key], state.data);
   function edit(path, value) {
     const parent = at(path.slice(0, -1)); parent[path.at(-1)] = value;
+    if (path[0] === 'gallery' && path[2] === 'title') galleryQueue.get(state.data.gallery[path[1]])?.add(path[3]);
     if (path.join('.') === 'profile.email') { const email = state.data.contacts.find(item => item.id === 'email'); if (email) email.url = `mailto:${value}`; }
     if (path[0] === 'contacts' && path.at(-1) === 'url' && state.data.contacts[path[1]]?.id === 'email' && value.startsWith('mailto:')) state.data.profile.email = value.slice(7);
     markDirty();
@@ -224,7 +227,12 @@
     const collection = state.data?.[state.group];
     if (state.busy || !Array.isArray(collection) || from === to || !collection[from] || !collection[to]) return;
     const active = collection[state.index];
+    const moving = collection[from];
+    const queueMoved = galleryQueue.has(moving) && collection
+      .slice(Math.min(from, to), Math.max(from, to) + 1)
+      .some(item => item !== moving && galleryQueue.has(item));
     collection.splice(to, 0, collection.splice(from, 1)[0]);
+    if (queueMoved) renumberGalleryQueue(collection);
     state.index = collection.indexOf(active);
     markDirty(); renderList(); renderEditor();
     const row = $(`#item-list [data-index="${to}"]`);
@@ -302,6 +310,7 @@
     if (!result) return;
     const remove = new Set(items);
     const remaining = collection.filter(item => !remove.has(item));
+    if (items.some(item => galleryQueue.has(item))) renumberGalleryQueue(remaining);
     for (const item of items) {
       selected.delete(item);
       if (galleryQueue.delete(item)) state.pending.delete(item.image);
@@ -310,6 +319,32 @@
     state.data[state.group] = remaining;
     state.index = remaining.includes(active) ? remaining.indexOf(active) : Math.max(0, Math.min(state.index, remaining.length - 1));
     markDirty(); renderList(); renderEditor();
+  }
+  function highestGalleryTitle(collection, includeAutomatic = true) {
+    let highest = 0n;
+    for (const item of collection) {
+      const manual = galleryQueue.get(item);
+      for (const language of galleryTitleLanguages) {
+        if (!includeAutomatic && manual && !manual.has(language)) continue;
+        const match = item.title?.[language]?.trim().match(/^(?:Dokumentasi|Documentation)\s+(\d+)$/i);
+        if (match) {
+          const number = BigInt(match[1]);
+          if (number > highest) highest = number;
+        }
+      }
+    }
+    return highest;
+  }
+  function renumberGalleryQueue(collection) {
+    let number = highestGalleryTitle(collection, false);
+    for (const item of collection) {
+      const manual = galleryQueue.get(item);
+      if (!manual || manual.size === galleryTitleLanguages.length) continue;
+      number++;
+      for (const language of galleryTitleLanguages) {
+        if (!manual.has(language)) item.title[language] = `${galleryTitlePrefixes[language]} ${number}`;
+      }
+    }
   }
   async function queueGallery(files) {
     const data = state.data;
@@ -326,36 +361,44 @@
         catch (error) { rejected.push(`${file.name}: ${error.message}`); }
       }
       if (state.data !== data) return;
+      let number = highestGalleryTitle(data.gallery);
       const items = queued.map(({ path, bytes }) => {
-        const item = Object.assign(M.newItem('gallery'), { image: path, title: M.bilingual() });
+        number++;
+        const item = Object.assign(M.newItem('gallery'), { image: path, title: { id: `${galleryTitlePrefixes.id} ${number}`, en: `${galleryTitlePrefixes.en} ${number}` } });
         state.pending.set(path, bytes);
-        galleryQueue.add(item);
+        galleryQueue.set(item, new Set());
         return item;
       });
       if (items.length) {
-        data.gallery.unshift(...items);
-        state.index = 0;
+        const index = data.gallery.findLastIndex(item => galleryQueue.has(item)) + 1;
+        data.gallery.splice(index, 0, ...items);
+        state.index = index;
         markDirty(); renderList(); renderEditor();
         $('#item-list').scrollTop = 0;
       }
-      status(`${queued.length} gambar masuk antrean.${rejected.length ? ` ${rejected.length} gagal. ${rejected.slice(0, 3).join(' · ')}` : ' Lengkapi judul dan deskripsi ID & EN sebelum publish.'}`, Boolean(rejected.length));
+      status(`${queued.length} gambar masuk antrean.${rejected.length ? ` ${rejected.length} gagal. ${rejected.slice(0, 3).join(' · ')}` : ' Judul otomatis bisa diedit. Lengkapi deskripsi ID & EN sebelum publish.'}`, Boolean(rejected.length));
     } finally {
       if (state.data === data) { state.busy = false; controls(); }
     }
   }
   function galleryTools(collection) {
     const tools = $('#special-tools');
-    tools.append(uploadZone(false, queueGallery, true));
+    const upload = uploadZone(false, queueGallery, true);
+    tools.append(upload);
     if (!galleryQueue.size) return;
     const queue = element('section', undefined, 'gallery-queue');
     queue.append(element('h3', `Antrean unggahan (${galleryQueue.size})`));
+    const positions = [];
     for (const [index, item] of collection.entries()) {
       if (!galleryQueue.has(item)) continue;
+      positions.push(index);
       const card = element('article', undefined, 'gallery-queue-card');
       const remove = button('×', () => {
         const position = collection.indexOf(item);
         if (position < 0) return;
         galleryQueue.delete(item); state.pending.delete(item.image); selected.delete(item); collection.splice(position, 1);
+        if (!galleryQueue.size) upload.querySelector('input').value = '';
+        else renumberGalleryQueue(collection);
         state.index = Math.max(0, Math.min(state.index > position ? state.index - 1 : state.index, collection.length - 1));
         markDirty(); renderList(); renderEditor();
       }, 'queue-remove');
@@ -367,6 +410,7 @@
         preview.alt = `Pratinjau gambar ${index + 1}`;
         preview.width = 320; preview.height = 200; preview.loading = 'lazy';
         preview.className = 'media-preview';
+        preview.draggable = false;
         card.append(preview);
       }
       if (item.image) card.append(element('p', item.image.split('/').at(-1), 'asset-path'));
@@ -374,6 +418,15 @@
       queue.append(card);
     }
     tools.append(queue);
+    window.setupGalleryQueueReordering(queue, (from, to) => {
+      const active = collection[state.index];
+      const items = positions.map(index => collection[index]);
+      items.splice(to, 0, items.splice(from, 1)[0]);
+      positions.forEach((index, position) => { collection[index] = items[position]; });
+      state.index = collection.indexOf(active);
+      renumberGalleryQueue(collection);
+      markDirty(); renderList(); renderEditor();
+    });
   }
   function renderEditor() {
     state.generation++; clearUrls(); fieldCounter = 0;

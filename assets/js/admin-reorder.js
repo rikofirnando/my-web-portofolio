@@ -67,3 +67,69 @@ window.setupAdminReordering = (list, move) => {
   document.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); });
   return finish;
 };
+
+window.setupGalleryQueueReordering = (queue, move) => {
+  const cards = [...queue.querySelectorAll('.gallery-queue-card')];
+  let drag;
+  let frame;
+
+  function markTarget() {
+    const hit = document.elementFromPoint(drag.x, drag.y);
+    const card = hit?.closest('.gallery-queue-card');
+    const target = cards.includes(card) && card !== drag.card ? card : null;
+    if (target === drag.target) return;
+    drag.target?.classList.remove('queue-drop-target');
+    drag.target = target;
+    target?.classList.add('queue-drop-target');
+  }
+
+  function scrollWhileDragging() {
+    if (!queue.isConnected) { finish(); return; }
+    const direction = drag.y < 48 ? -1 : drag.y > innerHeight - 48 ? 1 : 0;
+    if (direction) {
+      window.scrollBy({ top: direction * 14, behavior: 'instant' });
+      markTarget();
+    }
+    frame = requestAnimationFrame(scrollWhileDragging);
+  }
+
+  function finish(commit = false) {
+    const { card, target } = drag;
+    drag = undefined;
+    cancelAnimationFrame(frame);
+    frame = undefined;
+    card.classList.remove('is-dragging');
+    target?.classList.remove('queue-drop-target');
+    if (commit && target) move(cards.indexOf(card), cards.indexOf(target));
+  }
+
+  queue.addEventListener('pointerdown', event => {
+    const preview = event.target.closest('.media-preview');
+    if (drag || !preview || cards.length < 2 || !event.isPrimary || event.button !== 0) return;
+    const card = preview.closest('.gallery-queue-card');
+    drag = { card, pointer: event.pointerId, startX: event.clientX, startY: event.clientY };
+    preview.setPointerCapture(event.pointerId);
+  });
+  queue.addEventListener('pointermove', event => {
+    if (drag?.pointer !== event.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (frame === undefined) {
+      if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 5) return;
+      drag.card.classList.add('is-dragging');
+      frame = requestAnimationFrame(scrollWhileDragging);
+    }
+    markTarget();
+  });
+  queue.addEventListener('pointerup', event => {
+    if (drag?.pointer !== event.pointerId) return;
+    if (frame !== undefined) {
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      markTarget();
+    }
+    finish(true);
+  });
+  queue.addEventListener('pointercancel', event => { if (drag?.pointer === event.pointerId) finish(); });
+  queue.addEventListener('lostpointercapture', event => { if (drag?.pointer === event.pointerId) finish(); });
+};
