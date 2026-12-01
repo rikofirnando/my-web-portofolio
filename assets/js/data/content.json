@@ -2534,6 +2534,57 @@
   "training": [
     {
       "title": {
+        "id": "Pelatihan Artificial Intelligence – Infradigital Foundation",
+        "en": "Artificial Intelligence Training – Infradigital Foundation"
+      },
+      "provider": "Infradigital Foundation",
+      "period": {
+        "id": "Juni 2025",
+        "en": "Juni 2025"
+      },
+      "description": {
+        "id": [
+          "Privoider: Infradigital Foundation",
+          "Period: Juni 2025",
+          "Training Date: 14–29 Juni 2025",
+          "Duration: Sekitar 1 bulan (sesuai informasi pelatihan)",
+          "Trainer: Abdurachim",
+          "Mentors: Diaz Adhari dan Pradipa Ananta",
+          "Deskripsi:",
+          "Mengikuti program pelatihan Artificial Intelligence (AI) dari Infradigital Foundation untuk mempelajari dasar-dasar kecerdasan buatan, teknologi Generative AI, serta penerapan AI yang bertanggung jawab dalam kehidupan dan lingkungan profesional."
+        ],
+        "en": [
+          "Privoider: Infradigital Foundation",
+          "Period: Juni 2025",
+          "Training Date: 14–29 Juni 2025",
+          "Duration: Sekitar 1 bulan (sesuai informasi pelatihan)",
+          "Trainer: Abdurachim",
+          "Mentors: Diaz Adhari dan Pradipa Ananta",
+          "Description:",
+          "Participated in an Artificial Intelligence (AI) training program organized by Infradigital Foundation, focusing on AI fundamentals, Generative AI technologies, and responsible AI practices in everyday and professional environments."
+        ]
+      },
+      "materials": {
+        "id": [
+          "1. AI Fundamentals: Explored fundamental AI concepts, working principles, and practical applications.",
+          "2. Generative AI: Learned the concepts and applications of Generative AI for content generation and productivity enhancement.",
+          "3. Responsible AI: Studied ethical, responsible, and security-conscious approaches to AI utilization."
+        ],
+        "en": [
+          "1. AI Fundamentals: Explored fundamental AI concepts, working principles, and practical applications.",
+          "2. Generative AI: Learned the concepts and applications of Generative AI for content generation and productivity enhancement.",
+          "3. Responsible AI: Studied ethical, responsible, and security-conscious approaches to AI utilization."
+        ]
+      },
+      "tags": [
+        "AI Fundamelas",
+        "Generative AI",
+        "Responsible AI"
+      ],
+      "certificateUrl": ""
+    },
+    {
+      "title": {
         "id": "Pelatihan OCNA Wireless – OMADA B2B Indonesia",
         "en": "OCNA Wireless – OMADA B2B Indonesia Training"
       },
@@ -3584,6 +3635,57 @@
   ],
   "courses": [],
   "workshops": [
+    {
+      "title": {
+        "id": "Intensive .NET C# Workshop – IT Fasting Camp",
+        "en": "Intensive .NET C# Workshop – IT Fasting Camp"
+      },
+      "provider": "TumbuHub Community",
+      "period": {
+        "id": "Maret 2025",
+        "en": "March 2025"
+      },
+      "description": {
+        "id": [
+          "Penyelenggara: TumbuHub",
+          "Tanggal: 28 Maret 2025",
+          "Durasi: 1 Hari",
+          "Waktu: 09.00–16.00 WIB",
+          "Mentor: Ferly Ardy Fadila (C# Expertise)",
+          "🇮🇩 Bahasa Indonesia",
+          "Deskripsi:",
+          "Mengikuti workshop intensif IT Fasting Camp yang diselenggarakan oleh TumbuHub untuk mempelajari dasar-dasar pemrograman .NET menggunakan bahasa C# melalui sesi pembelajaran dan praktik langsung."
+        ],
+        "en": [
+          "Provider: TumbuHub Community",
+          "Date: 28 Maret 2025",
+          "Duration: 1 Hari",
+          "Time: 09.00–16.00 WIB",
+          "Mentor: Ferly Ardy Fadila (C# Expertise)",
+          "Description:",
+          "Participated in the IT Fasting Camp Intensive Workshop organized by TumbuHub, focusing on .NET fundamentals and C# programming through instructional sessions and hands-on exercises."
+        ]
+      },
+      "materials": {
+        "id": [
+          "Mengenal ekosistem .NET dan bahasa pemrograman C#.",
+          "Memahami konsep dasar pemrograman menggunakan C#.",
+          "Mempelajari struktur dan sintaks dasar bahasa C#.",
+          "Mengikuti sesi praktik untuk memperkuat pemahaman mengenai pengembangan aplikasi menggunakan .NET C#."
+        ],
+        "en": [
+          "Explored the .NET ecosystem and C# programming language.",
+          "Learned fundamental programming concepts using C#.",
+          "Studied basic C# syntax and program structure.",
+          "Participated in practical exercises to strengthen understanding of application development using .NET C#."
+        ]
+      },
+      "tags": [
+        ".Net",
+        "Microsoft .Net",
+        "C#"
+      ]
+    },
     {
       "title": {
         "id": "WhaTap Fundamentals Workshop",
