@@ -758,6 +758,156 @@
   },
   "experience": [
     {
+      "id": "item-b6ded895",
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer",
+        "en": "Field Engineer"
+      },
+      "period": {
+        "id": "Juli 2025",
+        "en": "July 2025"
+      },
+      "description": {
+        "id": [
+          "Field Engineer – Penggantian Modem Backup Teltonika RUT200",
+          "Periode: Juli 2025",
+          "Tanggal Pelaksanaan: 27 Juli 2025",
+          "Lokasi:",
+          "Alfamart Ruko Terrace 9 (TF65)",
+          "Alfamart Bumi Sakura (TG58)"
+        ],
+        "en": [
+          "Field Engineer – Teltonika RUT200 Backup Modem Replacement",
+          "Period: July 2025",
+          "Execution Date: July 27, 2025",
+          "Locations:",
+          "Alfamart Ruko Terrace 9 (TF65)",
+          "Alfamart Bumi Sakura (TG58)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan penggantian perangkat modem backup Teltonika RUT200 di dua lokasi toko Alfamart.",
+          "Berkoordinasi dan berkomunikasi dengan tim Media Telekomunikasi Mandiri (MTM) Engineer melalui WhatsApp selama pelaksanaan pekerjaan.",
+          "Melakukan pengujian dan verifikasi aplikasi Alfamart bersama user secara langsung untuk memastikan sistem berfungsi dengan baik tanpa kendala.",
+          "Menyusun dokumentasi seluruh aktivitas penggantian perangkat dan proses verifikasi.",
+          "Meminta tanda tangan serta cap resmi user pada Berita Acara Pemeliharaan sebagai bukti penyelesaian pekerjaan."
+        ],
+        "en": [
+          "Replaced Teltonika RUT200 backup modem devices at two Alfamart store locations.",
+          "Coordinated and communicated with the Media Telekomunikasi Mandiri (MTM) Engineering team via WhatsApp throughout the work.",
+          "Performed application testing and verification directly with store users to ensure the Alfamart application functioned properly without issues.",
+          "Prepared documentation covering all device replacement and verification activities.",
+          "Obtained the users' signatures and official stamps on the Maintenance Report as proof of work completion."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
+      "id": "item-3a7dde55",
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Project Coordinator Field Engineer",
+        "en": "Project Coordinator Field Engineer"
+      },
+      "period": {
+        "id": "Juli 2025",
+        "en": "July 2025"
+      },
+      "description": {
+        "id": [
+          "Project Coordinator Field Engineer",
+          "Periode: Juli 2025",
+          "Wilayah Proyek: Kabupaten Tangerang dan Bogor",
+          "Tim: 22 Personel Field Engineer",
+          "Dipercaya mengoordinasikan pelaksanaan proyek Alfamart di wilayah Kabupaten Tangerang dan Bogor serta memberikan arahan teknis kepada 22 personel Field Engineer."
+        ],
+        "en": [
+          "Project Coordinator Field Engineer",
+          "Period: July 2025",
+          "Project Area: Tangerang Regency and Bogor",
+          "Team: 22 Field Engineer Personnel",
+          "Entrusted with coordinating Alfamart project operations across Tangerang Regency and Bogor, providing technical guidance and supervision to 22 Field Engineer personnel."
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Menyampaikan daftar peralatan dan perlengkapan wajib serta memastikan aplikasi pendukung telah terinstal di laptop dan ponsel personel.",
+          "Memberikan panduan pengisian dokumen User Acceptance Test (UAT) dan Berita Acara Instalasi (BAI) secara benar dan lengkap.",
+          "Mengarahkan personel terkait etika komunikasi dengan PIC toko sebelum instalasi serta hal-hal yang perlu dihindari selama pekerjaan.",
+          "Memastikan dokumentasi perangkat dan aktivitas instalasi tersedia, termasuk foto sebelum dan sesudah pemasangan.",
+          "Menekankan penyusunan laporan hasil pekerjaan yang ditandatangani dan diberi cap resmi oleh pihak toko.",
+          "Melakukan monitoring, pendampingan, pembagian tugas, serta memastikan pekerjaan lapangan berjalan efektif dan efisien.",
+          "Berkoordinasi dengan tim MTM Engineer untuk memastikan arahan teknis diterapkan dengan benar.",
+          "Mengingatkan personel untuk menjaga penampilan, bekerja secara teliti, dan melakukan pengecekan ulang terhadap hasil pekerjaan."
+        ],
+        "en": [
+          "Communicated mandatory equipment and supplies lists and ensured all required applications were installed on team members' laptops and mobile phones.",
+          "Guided personnel in properly completing User Acceptance Test (UAT) and Installation Report (BAI) documents.",
+          "Provided guidance on professional communication with store PICs before installation and explained practices to avoid during field operations.",
+          "Ensured proper documentation of devices and installation activities, including before-and-after installation photos.",
+          "Emphasized the importance of work reports signed and officially stamped by store representatives.",
+          "Monitored and assisted field personnel, delegated tasks, and ensured efficient field operations.",
+          "Coordinated with the MTM Engineering team to ensure technical instructions were properly implemented.",
+          "Encouraged professional appearance, careful execution, and thorough rechecking of completed work."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
+      "id": "item-d8ed2fcf",
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer",
+        "en": "Field Engineer"
+      },
+      "period": {
+        "id": "Agustus 2025\n",
+        "en": "August 2025"
+      },
+      "description": {
+        "id": [
+          "Field Engineer – Penggantian Access Point Teltonika TAP100 dan PoE",
+          "Periode: Agustus 2025",
+          "Tanggal Pelaksanaan: 30 Agustus 2025",
+          "Lokasi: Alfamart Beringin Sentraland (TF19)"
+        ],
+        "en": [
+          "Field Engineer – Teltonika TAP100 Access Point and PoE Replacement",
+          "Period: August 2025",
+          "Execution Date: August 30, 2025",
+          "Location: Alfamart Beringin Sentraland (TF19)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan penggantian perangkat Access Point Teltonika TAP100 dan Power over Ethernet (PoE).",
+          "Berkoordinasi dan berkomunikasi dengan tim Media Telekomunikasi Mandiri (MTM) Engineer melalui WhatsApp selama pelaksanaan pekerjaan.",
+          "Melakukan pengujian dan verifikasi aplikasi Alfamart bersama user secara langsung untuk memastikan sistem berfungsi dengan baik tanpa kendala.",
+          "Menyusun dokumentasi seluruh aktivitas penggantian perangkat dan proses verifikasi.",
+          "Meminta tanda tangan serta cap resmi user pada Berita Acara Pemeliharaan sebagai bukti penyelesaian pekerjaan."
+        ],
+        "en": [
+          "Replaced the Teltonika TAP100 Access Point and Power over Ethernet (PoE) devices.",
+          "Coordinated and communicated with the Media Telekomunikasi Mandiri (MTM) Engineering team via WhatsApp throughout the work.",
+          "Performed application testing and verification directly with the store user to ensure the Alfamart application functioned properly without issues.",
+          "Prepared documentation covering all device replacement and verification activities.",
+          "Obtained the user's signature and official stamp on the Maintenance Report as proof of work completion."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
       "company": "Komisi Pemilihan Umum Republik Indonesia (KPU RI)",
       "role": {
         "id": "KPPS 3 SiRekap Operator",
