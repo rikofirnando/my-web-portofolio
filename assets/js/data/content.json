@@ -114,13 +114,21 @@
       "id": "Kembali ke Beranda",
       "en": "Back to Home"
     },
-    "viewAllExperience": {
-      "id": "Lihat Semua Pengalaman ({count})",
-      "en": "View All Experiences ({count})"
+    "viewRemainingExperience": {
+      "id": "Lihat Sisa Pengalaman ({count})",
+      "en": "View Remaining Experiences ({count})"
     },
-    "viewAllTraining": {
-      "id": "Lihat Semua Pelatihan ({count})",
-      "en": "View All Trainings ({count})"
+    "viewRemainingTraining": {
+      "id": "Lihat Sisa Pelatihan ({count})",
+      "en": "View Remaining Trainings ({count})"
+    },
+    "archiveRemaining": {
+      "id": "Sisa ({count})",
+      "en": "Remaining ({count})"
+    },
+    "archiveAll": {
+      "id": "Semua ({count})",
+      "en": "All ({count})"
     },
     "errorPageTitle": {
       "id": "404 / Halaman tidak ditemukan",

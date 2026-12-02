@@ -141,11 +141,14 @@ figcaption { padding-top: var(--space-sm); font-size: var(--text-xs); color: var
 .entry-detail li::marker { color: var(--color-accent); }
 .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
 .experience-content { min-width: 0; }
-.experience-actions { margin-top: var(--space-lg); }
+.experience-actions:not(:empty) { margin-top: var(--space-lg); }
 .section-alias { display: block; height: 0; scroll-margin-top: var(--header-offset); }
 .archive-heading { display: grid; justify-items: start; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .archive-heading h1 { max-width: none; font-size: var(--text-section); }
 .archive-back .line-icon { transform: rotate(180deg); }
+.archive-views { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.archive-views [aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-paper-3); }
+.no-js .archive-views { display: none; }
 .career-timeline { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
 .career-timeline > h3 { margin-bottom: var(--space-lg); font-size: var(--text-lg); letter-spacing: -.03em; }
 .career-timeline-list { margin: 0; padding: 0; list-style: none; }

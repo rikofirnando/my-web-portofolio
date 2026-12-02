@@ -55,14 +55,28 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
   function archiveHeading(group) {
     return `${t(data.ui.nav)[sections.indexOf(archiveSections[group])]} (${data[group].length})`;
   }
-  function archiveLink(group, key) {
-    return data[group].length > homeCardLimit
-      ? `<a class="button secondary" href="${group}.html">${escape(label(key).replace('{count}', data[group].length))}${icon('arrow')}</a>`
+  const remainingCount = group => Math.max(0, data[group].length - homeCardLimit);
+  function countedLabel(key, count) {
+    const caption = label(key);
+    return escape(caption.includes('{count}') ? caption.replace('{count}', count) : `${caption} (${count})`);
+  }
+  function remainingLink(group, key) {
+    const count = remainingCount(group);
+    return count > 0
+      ? `<a class="button secondary" href="${group}.html">${countedLabel(key, count)}${icon('arrow')}</a>`
       : '';
   }
-  function archiveMarkup(group) {
-    const cards = group === 'experience' ? experienceGrid(data.experience) : trainingGrid(data.training);
-    return `<section class="section" aria-labelledby="archive-heading"><div class="container"><div class="archive-heading"><a class="button secondary archive-back" href="index.html#${group}">${icon('arrow')}${escape(label('home'))}</a><h1 id="archive-heading">${escape(archiveHeading(group))}</h1></div>${cards}</div></section>`;
+  function archiveCards(group, showAll) {
+    const offset = showAll ? 0 : homeCardLimit;
+    const items = data[group].slice(offset);
+    if (!items.length) return `<p>${escape(label('learningEmpty'))}</p>`;
+    const grid = group === 'experience' ? experienceGrid : trainingGrid;
+    return grid(items, offset);
+  }
+  function archiveMarkup(group, showAll = false) {
+    const remaining = countedLabel('archiveRemaining', remainingCount(group));
+    const all = countedLabel('archiveAll', data[group].length);
+    return `<section class="section" aria-labelledby="archive-heading"><div class="container"><div class="archive-heading"><a class="button secondary archive-back" href="index.html#${group}">${icon('arrow')}${escape(label('home'))}</a><h1 id="archive-heading">${escape(archiveHeading(group))}</h1><div class="archive-views" role="group" aria-labelledby="archive-heading"><button type="button" class="button secondary" data-archive-view="remaining" aria-controls="archive-cards" aria-pressed="${!showAll}">${remaining}</button><button type="button" class="button secondary" data-archive-view="all" aria-controls="archive-cards" aria-pressed="${showAll}">${all}</button></div></div><div id="archive-cards">${archiveCards(group, showAll)}</div></div></section>`;
   }
   function section(index, content, className = '', split = true, intro = '') {
     const alias = index === 3 ? 'experience' : index === 5 ? 'training' : '';
@@ -90,14 +104,12 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
       : `<p>${escape(label('learningEmpty'))}</p>`;
   }
   function learningCaption(kind) {
-    const caption = label(kind === 'courses' ? 'viewCourses' : 'viewWorkshops');
-    const count = data[kind].length;
-    return escape(caption.includes('{count}') ? caption.replace('{count}', count) : `${caption} (${count})`);
+    return countedLabel(kind === 'courses' ? 'viewCourses' : 'viewWorkshops', data[kind].length);
   }
-  function trainingGrid(items) {
+  function trainingGrid(items, offset = 0) {
     return `<div class="training-grid">${items.map((item, index) => {
       const certificate = certificateLink(item);
-      return `<article class="detail-card training-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3><p class="detail-card-provider">${escape(item.provider)}</p><p class="meta">${escape(t(item.period))}</p>${cardPreview([...descriptionPoints(item.description), ...(t(item.materials) || [])])}<div class="training-card-actions">${detailTrigger(`training-${index}`, `${t(item.title)} — ${item.provider}`)}${certificate}</div></div><div class="detail-card-static">${credentialBody(item, 'training')}</div></article>`;
+      return `<article class="detail-card training-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3><p class="detail-card-provider">${escape(item.provider)}</p><p class="meta">${escape(t(item.period))}</p>${cardPreview([...descriptionPoints(item.description), ...(t(item.materials) || [])])}<div class="training-card-actions">${detailTrigger(`training-${index + offset}`, `${t(item.title)} — ${item.provider}`)}${certificate}</div></div><div class="detail-card-static">${credentialBody(item, 'training')}</div></article>`;
     }).join('')}</div>`;
   }
   function trainingMarkup() {
@@ -105,8 +117,8 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
     const kinds = ['courses', 'workshops'];
     const triggers = kinds.map(kind => `<button class="button secondary" type="button" data-detail-open="${kind}" aria-haspopup="dialog" aria-controls="content-dialog">${learningCaption(kind)}${icon('arrow')}</button>`).join('');
     const fallback = staticFallback ? `<noscript>${kinds.map(kind => `<details class="case-details learning-fallback"><summary>${learningCaption(kind)}${icon('plus')}</summary>${learningCollection(kind)}</details>`).join('')}</noscript>` : '';
-    const allTraining = archiveLink('training', 'viewAllTraining');
-    return `<div>${trainingGrid(data.training.slice(0, homeCardLimit))}<div class="certifications"><h3>${escape(label('certifications'))}</h3><div class="skills-grid">${certifications}</div></div><div class="learning-triggers">${allTraining}${triggers}</div>${fallback}</div>`;
+    const remainingTraining = remainingLink('training', 'viewRemainingTraining');
+    return `<div>${trainingGrid(data.training.slice(0, homeCardLimit))}<div class="certifications"><h3>${escape(label('certifications'))}</h3><div class="skills-grid">${certifications}</div></div><div class="learning-triggers" data-remaining-slot="training">${remainingTraining}${triggers}</div>${fallback}</div>`;
   }
   function evidence(item) {
     return ['demo', 'repository', 'documentation'].map(key => {
@@ -121,10 +133,10 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
     const items = t(data.ui.ticker).map(text => `<span>${escape(text)}<span class="ticker-star">✦</span></span>`).join('');
     return `<div class="hero-ticker"><div class="ticker-track"><div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div></div></div>`;
   }
-  function experienceGrid(items) {
+  function experienceGrid(items, offset = 0) {
     return `<div class="experience-grid">${items.map((item, index) => {
       const preview = [...descriptionPoints(item.description), ...(t(item.responsibilities) || []), ...(t(item.contributions) || [])].slice(0, 2);
-      return `<article class="experience-card"><div class="experience-card-summary"><h3 class="experience-card-role">${escape(t(item.role))}</h3><p class="experience-card-company">${escape(item.company)}</p><p class="experience-card-period">${escape(t(item.period))}</p><ul class="experience-card-preview">${preview.map(point => `<li>${escape(point)}</li>`).join('')}</ul><button class="experience-card-trigger" type="button" data-experience-open="${index}" aria-label="${escape(`${t(item.role)} — ${item.company}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="experience-dialog"><span class="experience-card-hint">${escape(label('experienceHint'))}${icon('arrow')}</span></button></div><div class="experience-static">${entryTop(item.role, item.company, item.period)}${textBlock(item.description)}${detailList(label('responsibilities'), item.responsibilities)}${detailList(label('contributions'), item.contributions)}</div></article>`;
+      return `<article class="experience-card"><div class="experience-card-summary"><h3 class="experience-card-role">${escape(t(item.role))}</h3><p class="experience-card-company">${escape(item.company)}</p><p class="experience-card-period">${escape(t(item.period))}</p><ul class="experience-card-preview">${preview.map(point => `<li>${escape(point)}</li>`).join('')}</ul><button class="experience-card-trigger" type="button" data-experience-open="${index + offset}" aria-label="${escape(`${t(item.role)} — ${item.company}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="experience-dialog"><span class="experience-card-hint">${escape(label('experienceHint'))}${icon('arrow')}</span></button></div><div class="experience-static">${entryTop(item.role, item.company, item.period)}${textBlock(item.description)}${detailList(label('responsibilities'), item.responsibilities)}${detailList(label('contributions'), item.contributions)}</div></article>`;
     }).join('')}</div>`;
   }
   function mainMarkup() {
@@ -134,8 +146,8 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
     const about = section(1, `<div class="about-list">${data.about.map(item => `<article class="about-item"><h3>${escape(t(item.title))}</h3>${textBlock(item.text)}${item.items ? tags(item.items) : ''}</article>`).join('')}</div>`);
     const education = section(2, `<div>${data.education.map(item => `<article class="education-entry"><h3>${escape(item.institution)}</h3><p class="education-degree">${escape(t(item.degree))} / ${escape(t(item.major))}</p><p class="meta">${escape(t(item.period))}</p>${textBlock(item.description)}${item.photoGallery && item.photos?.length ? educationPhotos?.markup(item) || '' : ''}</article>`).join('')}</div>`, 'education-section');
     const list = items => `<ul>${t(items).map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
-    const allExperience = archiveLink('experience', 'viewAllExperience');
-    const experience = section(3, `<div class="experience-content">${experienceGrid(data.experience.slice(0, homeCardLimit))}${allExperience ? `<div class="experience-actions">${allExperience}</div>` : ''}${window.renderCareerTimeline({ data, t, label, escape, icon })}</div>`);
+    const remainingExperience = remainingLink('experience', 'viewRemainingExperience');
+    const experience = section(3, `<div class="experience-content">${experienceGrid(data.experience.slice(0, homeCardLimit))}<div class="experience-actions" data-remaining-slot="experience">${remainingExperience}</div>${window.renderCareerTimeline({ data, t, label, escape, icon })}</div>`);
     const skills = section(4, `<div class="skills-grid">${data.skills.map((item, index) => `<article class="detail-card skill-detail-card"><div class="detail-card-summary"><h3>${escape(t(item.title))}</h3>${cardPreview(skillItems(item))}<button class="detail-card-trigger" type="button" data-detail-open="skill-${index}" aria-label="${escape(`${t(item.title)}. ${label('experienceHint')}`)}" aria-haspopup="dialog" aria-controls="content-dialog">${escape(label('experienceHint'))}${icon('arrow')}</button></div><div class="detail-card-static"><h3>${escape(t(item.title))}</h3><ul class="description-list">${skillItems(item).map(point => `<li>${escape(point)}</li>`).join('')}</ul></div></article>`).join('')}</div>`, 'skills-section', false);
     const training = section(5, trainingMarkup());
     const projects = section(6, `<div class="projects-grid">${data.projects.map((item, index) => `<article class="project-card" id="project-${escape(item.id)}"><div class="project-media" data-media="${escape(item.id)}" role="img" aria-label="${escape(t(item.imageAlt) || t(item.name))}">${media(item.image, t(item.imageAlt) || t(item.name), projectPreview(item), 'project')}</div><div class="project-body"><div class="project-title-row"><h3>${escape(t(item.name))}</h3><span>${String(index + 1).padStart(2, '0')}</span></div>${textBlock(item.summary, 'project-summary')}<p class="project-role"><strong>${escape(label('role'))}:</strong> ${escape(t(item.role))}</p>${tags(item.tags)}<details class="case-details" id="case-${escape(item.id)}"><summary aria-controls="panel-${escape(item.id)}"><span>${escape(label('details'))}</span>${icon('plus')}</summary><div class="case-panel" id="panel-${escape(item.id)}">${Object.entries(item.caseStudy).map(([key, value]) => `<div><h4>${escape(label(key))}</h4>${textBlock(value)}</div>`).join('')}<div class="evidence-links">${evidence(item)}</div></div></details></div></article>`).join('')}</div>`, 'projects-section', false, label('projectIntro'));
@@ -143,5 +155,5 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
     return hero + about + education + experience + skills + training + projects + (gallery?.markup() || '') + contact;
   }
 
-  return { mainMarkup, archiveMarkup, archiveHeading, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos };
+  return { mainMarkup, archiveMarkup, archiveCards, archiveHeading, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos };
 };

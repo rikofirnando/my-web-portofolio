@@ -64,14 +64,31 @@ for(const file of adminFiles) assert(fs.existsSync(path.join(root,'dist',file)),
 const markup = renderer.mainMarkup();
 for (const group of archivePages) {
   const cards = group === 'experience' ? /class="experience-card"/g : /class="detail-card training-card"/g;
+  const detailIndices = group === 'experience' ? /data-experience-open="(\d+)"/g : /data-detail-open="training-(\d+)"/g;
+  const linkKey = group === 'experience' ? 'viewRemainingExperience' : 'viewRemainingTraining';
   const expected = data[group].filter(item => !item.hidden).length;
+  const firstPage = Math.min(expected, 10);
+  const remaining = expected - firstPage;
   const archiveHtml = read(`${group}.html`);
+  const allMarkup = renderer.archiveMarkup(group, true);
   const url = new URL(`${group}.html`, seo.canonical(data)).href;
   assert.equal(read(`dist/${group}.html`), archiveHtml, `${group}: deployment copy mismatch`);
   assert(archiveHtml.includes(renderer.archiveMarkup(group)), `${group}: stale static archive`);
-  assert.equal((archiveHtml.match(cards) || []).length, expected, `${group}: archive card count`);
-  assert.equal((read('index.html').match(cards) || []).length, Math.min(expected, 10), `${group}: home card count`);
-  assert.equal(markup.includes(`href="${group}.html"`), expected > 10, `${group}: archive link visibility`);
+  assert.equal((archiveHtml.match(cards) || []).length, remaining, `${group}: default remaining card count`);
+  assert.equal((allMarkup.match(cards) || []).length, expected, `${group}: all card count`);
+  assert.deepEqual([...archiveHtml.matchAll(detailIndices)].map(match => Number(match[1])),
+    Array.from({ length: remaining }, (_, i) => firstPage + i), `${group}: remaining modal indices`);
+  assert.deepEqual([...allMarkup.matchAll(detailIndices)].map(match => Number(match[1])),
+    Array.from({ length: expected }, (_, i) => i), `${group}: all modal indices`);
+  const caption = data.ui[linkKey].id;
+  const linkCaption = caption.includes('{count}') ? caption.replace('{count}', remaining) : `${caption} (${remaining})`;
+  for (const home of [markup, read('index.html'), read('dist/index.html')]) {
+    assert.equal((home.match(cards) || []).length, firstPage, `${group}: home card count`);
+    const slot = home.match(new RegExp(`data-remaining-slot="${group}">([\\s\\S]*?)</div>`))?.[1];
+    assert.notEqual(slot, undefined, `${group}: missing homepage action slot`);
+    assert.equal(slot.includes(`href="${group}.html"`), remaining > 0, `${group}: remaining link visibility`);
+    if (remaining > 0) assert(slot.includes(`href="${group}.html">${escape(linkCaption)}`), `${group}: remaining count on link`);
+  }
   assert(archiveHtml.includes(`href="index.html#${group}"`) && markup.includes(`id="${group}" class="section-alias"`));
   assert(archiveHtml.includes(`rel="canonical" href="${escape(url)}"`));
   assert(read('sitemap.xml').includes(`<loc>${escape(url)}</loc>`));
@@ -102,4 +119,4 @@ data.contacts[0].label = payload;
 const poisonedMarkup = renderer.mainMarkup();
 assert(!poisonedMarkup.includes(payload), 'A section rendered unescaped data');
 assert(poisonedMarkup.includes(escape(payload)), 'Hostile text should remain readable as text');
-console.log(`PASS: ${homeScripts.length + 1} homepage scripts; ${publicPages.length} HTML entries; home card limits, complete archives and timeline links; URL/XSS guards; asset paths; hosting-header parity; privacy checks.`);
+console.log(`PASS: ${homeScripts.length + 1} homepage scripts; ${publicPages.length} HTML entries; home card limits, remaining/all archives and timeline links; URL/XSS guards; asset paths; hosting-header parity; privacy checks.`);

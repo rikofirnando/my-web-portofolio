@@ -38,7 +38,7 @@
   const label = key => t(data.ui[key]);
   const { escape, safeUrl } = window.PortfolioSecurity;
   const { icon, platformIcon } = window.PortfolioIcons;
-  const { mainMarkup, archiveMarkup, archiveHeading, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
+  const { mainMarkup, archiveMarkup, archiveCards, archiveHeading, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
   // Browser enhancement. Initial semantic HTML remains usable without JavaScript.
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -53,6 +53,7 @@
   document.documentElement.classList.replace('no-js', 'js');
   const isError = document.body.classList.contains('error-page');
   const archive = document.body.dataset.archive;
+  let archiveShowAll = false;
   const sectionId = id => id === 'experience' ? 'pengalaman' : id === 'training' ? 'pelatihan' : id;
   const progress = $('#reading-progress');
   const visitorStats = window.createVisitorStats?.(data.site.url);
@@ -110,7 +111,7 @@
     document.documentElement.lang = language;
     $('.brand').textContent = data.profile.name;
     if (archive) {
-      $('#main-content').innerHTML = archiveMarkup(archive);
+      $('#main-content').innerHTML = archiveMarkup(archive, archiveShowAll);
       if (archive === 'experience') setupExperienceDialog();
       else setupContentDialog();
       document.title = `${archiveHeading(archive)} / ${data.profile.name}`;
@@ -318,7 +319,14 @@
       updateBackTop();
       return;
     }
-    if (archive) return;
+    if (archive) {
+      const view = event.target.closest('[data-archive-view]');
+      if (!view || view.getAttribute('aria-pressed') === 'true') return;
+      archiveShowAll = view.dataset.archiveView === 'all';
+      $('#archive-cards').innerHTML = archiveCards(archive, archiveShowAll);
+      $$('[data-archive-view]').forEach(button => button.setAttribute('aria-pressed', String(button === view)));
+      return;
+    }
     const summary = event.target.closest('.case-details summary');
     if (summary) { event.preventDefault(); toggleDetails(summary); return; }
     const anchor = event.target.closest('a[href^="#"]');
