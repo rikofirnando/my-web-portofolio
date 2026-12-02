@@ -11,7 +11,7 @@
       "provider": "TumbuHub",
       "period": {
         "id": "Juni-Agustus 2025",
-        "en": "July-August 2025"
+        "en": "June-August 2025"
       },
       "description": {
         "id": [
@@ -88,7 +88,7 @@
       "provider": "Infradigital Foundation",
       "period": {
         "id": "Juni 2025",
-        "en": "Juni 2025"
+        "en": "June 2025"
       },
       "description": {
         "id": [
@@ -1242,7 +1242,7 @@
       "provider": "WhaTap Labs",
       "period": {
         "id": "April 2025",
-        "en": ""
+        "en": "April 2025"
       },
       "description": {
         "id": [
@@ -1296,8 +1296,12 @@
         "en": "August 2019 (1 month)"
       },
       "description": {
-        "id": "Trainer: Yastril Ilyas.",
-        "en": "Trainer: Yastril Ilyas."
+        "id": [
+          "Trainer: Yastril Ilyas."
+        ],
+        "en": [
+          "Trainer: Yastril Ilyas."
+        ]
       },
       "materials": {
         "id": [

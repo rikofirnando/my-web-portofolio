@@ -15,7 +15,28 @@
   const galleryQueue = new Map();
   const galleryTitlePrefixes = { id: 'Dokumentasi', en: 'Documentation' };
   const galleryTitleLanguages = Object.keys(galleryTitlePrefixes);
+  const learningFields = {
+    training: ['title', 'period', 'description', 'materials'],
+    certifications: ['title', 'items'],
+    courses: ['title', 'period', 'description'],
+    workshops: ['title', 'period', 'description', 'materials']
+  };
   const text = value => typeof value === 'object' && value ? value.id || '' : String(value ?? '');
+  const hasText = value => typeof value === 'string' && Boolean(value.trim());
+  const hasTranslation = value => Array.isArray(value) ? value.some(hasText) : hasText(value);
+  function learningTranslation(value, field) {
+    let { id, en } = value;
+    if (field === 'title') {
+      // Treat an untouched new-item label as empty when the other language has a title.
+      if (id === 'Item baru' && hasTranslation(en)) id = en;
+      if (en === 'Item baru' && hasTranslation(id)) en = id;
+    }
+    const fallback = hasTranslation(id) ? id : en;
+    return {
+      id: hasTranslation(id) ? id : fallback,
+      en: hasTranslation(en) ? en : fallback
+    };
+  }
   function element(tag, value, className) { const node = document.createElement(tag); if (value !== undefined) node.textContent = value; if (className) node.className = className; return node; }
   function status(message, error = false) { $('#status').textContent = message; $('#status').dataset.error = String(error); }
   function button(value, action, className) { const node = element('button', value, className); node.type = 'button'; node.addEventListener('click', action); return node; }
@@ -219,7 +240,9 @@
     fieldset.append(fields); return fieldset;
   }
   function itemTitle(item, index) {
-    const caption = text(item.role || item.name || item.title || item.label || item.institution);
+    const caption = Object.hasOwn(learningFields, state.group)
+      ? text(learningTranslation(item.title, 'title'))
+      : text(item.role || item.name || item.title || item.label || item.institution);
     return `${index + 1}. ${caption || item.image?.split('/').at(-1) || 'Item baru'}`;
   }
   const stopReordering = window.setupAdminReordering($('#item-list'), moveItem);
@@ -499,14 +522,28 @@
   $('#publish').addEventListener('click', async () => {
     const adapter = state.adapter;
     try {
-      const sourceFiles = M.serializeAll(state.data);
-      const references = M.safeJson(state.data);
+      const prepared = { ...state.data };
+      for (const [group, fields] of Object.entries(learningFields)) {
+        prepared[group] = state.data[group].map(item => {
+          const normalized = { ...item };
+          for (const field of fields) {
+            if (item[field]) normalized[field] = learningTranslation(item[field], field);
+          }
+          return normalized;
+        });
+      }
+      const sourceFiles = M.serializeAll(prepared);
+      const references = M.safeJson(prepared);
       const assets = [...state.pending].filter(([path]) => references.includes(path));
       const files = new Map([...assets,...sourceFiles]);
       if (!await review('Tinjau & terbitkan', state.mode === 'github' ? 'Perubahan disiapkan di cabang sementara, lalu branch tujuan diperbarui sekaligus. GitHub menyimpan riwayat commit. Aset yang dilepas dari item tidak dihapus dari repository.' : 'File pada folder proyek terpilih akan diperbarui. Setelah selesai, jalankan build untuk menyinkronkan HTML statis dan SEO.', [...files.keys()])) return;
       state.busy=true;controls();
       const result = await adapter.publish(files);
       if (state.adapter !== adapter) return;
+      for (const group of Object.keys(learningFields)) {
+        state.data[group].forEach((item, index) => Object.assign(item, prepared[group][index]));
+      }
+      if (Object.hasOwn(learningFields, state.group)) renderList();
       state.saved=M.clone(state.data);state.pending.clear();galleryQueue.clear();state.dirty=false;renderEditor();
       status(`${result.count} file berhasil ${state.mode === 'github' ? 'diterbitkan. Tunggu deployment hosting selesai, lalu muat ulang portofolio.' : 'disimpan.'}${result.warning ? ' '+result.warning : ''}`);
     } catch (error) { if (state.adapter === adapter) status(error.message || 'Publikasi gagal. Draft dipertahankan.',true); }

@@ -4,6 +4,33 @@
   'use strict';
   const data = window.PORTFOLIO_DATA && window.PortfolioContentModel.visibleData(window.PORTFOLIO_DATA);
   if (!data) return;
+  const learningFields = {
+    training: ['title', 'period', 'description', 'materials'],
+    certifications: ['title', 'items'],
+    courses: ['title', 'period', 'description'],
+    workshops: ['title', 'period', 'description', 'materials']
+  };
+  const hasText = value => typeof value === 'string' && Boolean(value.trim());
+  const hasTranslation = value => Array.isArray(value) ? value.some(hasText) : hasText(value);
+  const asList = value => Array.isArray(value) ? value : hasText(value) ? [value] : [];
+  // Counts and details use the same visible collections, in their saved order.
+  for (const [group, fields] of Object.entries(learningFields)) {
+    data[group] = data[group].map(item => {
+      const normalized = { ...item };
+      for (const field of fields) {
+        const value = item[field];
+        const { id, en } = value && typeof value === 'object' && !Array.isArray(value)
+          ? value
+          : { id: value, en: value };
+        const translatedId = hasTranslation(id) ? id : en ?? '';
+        const translatedEn = hasTranslation(en) ? en : id ?? '';
+        normalized[field] = field === 'items' || field === 'materials'
+          ? { id: asList(translatedId), en: asList(translatedEn) }
+          : { id: translatedId, en: translatedEn };
+      }
+      return normalized;
+    });
+  }
   let language = 'id';
   const sections = ['beranda', 'tentang', 'pendidikan', 'pengalaman', 'keahlian', 'pelatihan', 'proyek', 'kontak'];
   const navigationSections = [...sections.slice(0, -1), 'galeri', sections[sections.length - 1]];
