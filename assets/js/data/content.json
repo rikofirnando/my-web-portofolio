@@ -758,6 +758,124 @@
   },
   "experience": [
     {
+      "id": "item-9f1f53b1",
+      "company": "CV Langit Interbuild Application",
+      "role": {
+        "id": "Staff System Delivery \u0026 Operation Mobile Loan Service",
+        "en": "Staff System Delivery \u0026 Operation Mobile Loan Service"
+      },
+      "period": {
+        "id": "September 2023-Maret 2024",
+        "en": "September 2023-Maret 2024"
+      },
+      "description": {
+        "id": [
+          "Staff System Delivery \u0026 Operation Mobile Loan Service",
+          "Periode: September 2023 – Maret 2024",
+          "Proyek: Paket Darurat Telkomsel",
+          "Menangani dukungan system delivery dan operasional layanan Mobile Loan pada proyek Paket Darurat Telkomsel, dengan fokus pada pengujian API, pengelolaan server, monitoring performa layanan, serta deployment aplikasi."
+        ],
+        "en": [
+          "Staff System Delivery \u0026 Operation Mobile Loan Service",
+          "Period: September 2023 – March 2024",
+          "Project: Telkomsel Emergency Credit (Paket Darurat)",
+          "Provided system delivery and operational support for the Mobile Loan service under the Telkomsel Emergency Credit project, focusing on API testing, server management, service performance monitoring, and application deployment."
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan pengujian API pada lingkungan Development, Pre-Production, dan Production serta menguji konektivitas endpoint menggunakan Telnet.",
+          "Mengelola server, termasuk pengarsipan dan penghapusan file log/CTL serta pemantauan kapasitas penyimpanan.",
+          "Membuat Bash/Shell Script dan Cronjob untuk mendukung otomatisasi operasional.",
+          "Memantau Success Rate (SR) dan Transaction Data Record (TDR) menggunakan Grafana serta mengidentifikasi penurunan SR.",
+          "Melakukan pemeriksaan dan restart layanan, analisis error, serta identifikasi solusi.",
+          "Menyusun dokumentasi pekerjaan dan Test Case untuk UT, SIT, dan UAT.",
+          "Menguji notifikasi melalui telepon, SMS, Flash SMS, dan USSD.",
+          "Mendukung pelaksanaan pengujian bersama vendor serta monitoring layanan.",
+          "Menghitung status daemon, TPS, dan total error berdasarkan TDR.",
+          "Mengumpulkan dan mengelola format API menggunakan Postman.",
+          "Melakukan deployment aplikasi ke lingkungan Pre-Production."
+        ],
+        "en": [
+          "Performed API testing across Development, Pre-Production, and Production environments and tested endpoint connectivity using Telnet.",
+          "Managed servers, including archiving and deleting log/CTL files and monitoring available storage capacity.",
+          "Developed Bash/Shell scripts and Cronjobs to support operational automation.",
+          "Monitored Success Rate (SR) and Transaction Data Records (TDR) using Grafana and identified SR degradation.",
+          "Performed service checks and restarts, analyzed errors, and identified potential solutions.",
+          "Prepared work documentation and Test Cases for Unit Testing (UT), System Integration Testing (SIT), and User Acceptance Testing (UAT).",
+          "Tested notification channels, including phone calls, SMS, Flash SMS, and USSD.",
+          "Supported vendor testing activities and service monitoring.",
+          "Calculated daemon status, Transactions Per Second (TPS), and total errors based on TDR.",
+          "Collected and managed API specifications and formats using Postman.",
+          "Deployed applications to the Pre-Production environment."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
+      "id": "item-1b7a6bd5",
+      "company": "CV Langit Interbuild Application",
+      "role": {
+        "id": "Staff Information Technology Operations Support",
+        "en": "Staff Information Technology Operations Support"
+      },
+      "period": {
+        "id": "Juli 2023-September 2023",
+        "en": "July 2023-September 2023"
+      },
+      "description": {
+        "id": [
+          "Staff Information Technology Operations Support",
+          "Periode: Juli 2023 – September 2023",
+          "Proyek: Paket Darurat Telkomsel",
+          "Memberikan dukungan operasional dan teknis pada proyek Paket Darurat Telkomsel, meliputi pengelolaan server, pengujian API, monitoring layanan, serta persiapan dan pelaksanaan pengujian sistem."
+        ],
+        "en": [
+          "Staff Information Technology Operations Support",
+          "Period: July 2023 – September 2023",
+          "Project: Telkomsel Emergency Credit (Paket Darurat)",
+          "Provided technical and operational support for the Telkomsel Emergency Credit project, covering server management, API testing, service monitoring, and system testing preparation and execution."
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan pengujian performa API Daemon untuk mengukur Transactions Per Second (TPS) dan menguji konektivitas endpoint API.",
+          "Mengelola server melalui housekeeping, pemeriksaan layanan, pengarsipan dan penghapusan file, serta restart services.",
+          "Melakukan penetration testing pada dashboard dan mengidentifikasi penyebab masalah beserta solusinya.",
+          "Menguji respons API serta memeriksa log, Transaction Data Record (TDR), dan Transaction ID (trxid).",
+          "Melakukan monitoring layanan, analisis masalah, dan perubahan pointing database.",
+          "Menambahkan Access Point serta menyiapkan aplikasi pendukung operasional.",
+          "Membuat Bash Script untuk mendukung kebutuhan operasional.",
+          "Menyiapkan sampel nomor dan whitelist untuk kebutuhan pengujian.",
+          "Menyusun laporan services dan path serta mendokumentasikan aktivitas pekerjaan.",
+          "Menyiapkan dokumen dan melaksanakan pengujian Unit Testing (UT), User Acceptance Testing (UAT), dan System Integration Testing (SIT).",
+          "Melakukan pengujian API pada lingkungan Microservice Nomad.",
+          "Menghitung Transaction Data Record (TDR) serta mengikuti dan mendukung sesi knowledge sharing."
+        ],
+        "en": [
+          "Conducted API Daemon performance testing to measure Transactions Per Second (TPS) and tested API endpoint connectivity.",
+          "Managed server housekeeping, including service checks, file archiving and deletion, and service restarts.",
+          "Performed dashboard penetration testing and identified issues, root causes, and potential solutions.",
+          "Tested API responses and reviewed logs, Transaction Data Records (TDR), and transaction IDs (trxid).",
+          "Monitored services, analyzed operational issues, and performed database pointing changes.",
+          "Installed additional Access Points and configured supporting work applications.",
+          "Developed Bash scripts to support operational activities.",
+          "Prepared sample phone numbers and whitelists for testing purposes.",
+          "Prepared service and path reports and documented work activities.",
+          "Prepared test documentation and executed Unit Testing (UT), User Acceptance Testing (UAT), and System Integration Testing (SIT).",
+          "Conducted API testing in the Microservice Nomad environment.",
+          "Calculated Transaction Data Records (TDR) and participated in knowledge-sharing sessions."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
       "id": "item-1b64da1b",
       "company": "PT Anagata Cipta Teknologi",
       "role": {
