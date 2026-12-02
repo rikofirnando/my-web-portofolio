@@ -40,8 +40,7 @@
           "Memindahkan koneksi kabel LAN dari switch existing ke perangkat switch baru.",
           "Berkoordinasi dengan tim untuk menentukan langkah dan instruksi lanjutan selama proses perpindahan perangkat.",
           "Memberikan label pada kabel yang telah terpasang untuk memudahkan identifikasi dan pengelolaan koneksi.",
-          "Melakukan verifikasi untuk memastikan switch baru menyala dan beroperasi dengan baik.",
-          "Seluruh rangkaian pekerjaan di Data Center dilaksanakan dengan pendampingan PIC dari karyawan organik Bank Permata."
+          "Melakukan verifikasi untuk memastikan switch baru menyala dan beroperasi dengan baik."
         ],
         "en": [
           "Prepared all required tools and equipment before commencing work in the Data Center.",
