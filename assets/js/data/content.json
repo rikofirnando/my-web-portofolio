@@ -758,48 +758,145 @@
   },
   "experience": [
     {
-      "id": "item-b6ded895",
+      "id": "item-1b64da1b",
       "company": "PT Anagata Cipta Teknologi",
       "role": {
         "id": "Field Engineer",
         "en": "Field Engineer"
       },
       "period": {
-        "id": "Juli 2025",
-        "en": "July 2025"
+        "id": "Agustus 2025",
+        "en": "August 2025"
       },
       "description": {
         "id": [
-          "Field Engineer – Penggantian Modem Backup Teltonika RUT200",
-          "Periode: Juli 2025",
-          "Tanggal Pelaksanaan: 27 Juli 2025",
-          "Lokasi:",
-          "Alfamart Ruko Terrace 9 (TF65)",
-          "Alfamart Bumi Sakura (TG58)"
+          "Field Engineer – Penggantian Switch HSRP Cisco Catalyst WS-C2960L-8TS-LL",
+          "Periode: Agustus 2025",
+          "Tanggal Pelaksanaan: 8 Agustus 2025",
+          "Lokasi: Data Center Bank Permata",
+          "Perangkat: Cisco Catalyst WS-C2960L-8TS-LL",
+          "Proyek: Penggantian Switch HSRP Artajasa"
         ],
         "en": [
-          "Field Engineer – Teltonika RUT200 Backup Modem Replacement",
-          "Period: July 2025",
-          "Execution Date: July 27, 2025",
-          "Locations:",
-          "Alfamart Ruko Terrace 9 (TF65)",
-          "Alfamart Bumi Sakura (TG58)"
+          "Field Engineer – Cisco Catalyst HSRP Switch Replacement (WS-C2960L-8TS-LL)",
+          "Period: August 2025",
+          "Execution Date: August 8, 2025",
+          "Location: Bank Permata Data Center",
+          "Device: Cisco Catalyst WS-C2960L-8TS-LL",
+          "Project: Artajasa HSRP Switch Replacement"
         ]
       },
       "responsibilities": {
         "id": [
-          "Melakukan penggantian perangkat modem backup Teltonika RUT200 di dua lokasi toko Alfamart.",
+          "Menyiapkan seluruh peralatan dan perlengkapan yang dibutuhkan sebelum pelaksanaan pekerjaan di area Data Center.",
+          "Menyusun dan menyiapkan dokumen Surat Perintah Kerja (SPK) sebagai persyaratan akses dan pelaksanaan pekerjaan.",
+          "Mendokumentasikan kondisi perangkat sebelum dan sesudah proses penempatan pada rak server.",
+          "Memindahkan koneksi kabel LAN dari switch existing ke perangkat switch baru.",
+          "Berkoordinasi dengan tim untuk menentukan langkah dan instruksi lanjutan selama proses perpindahan perangkat.",
+          "Memberikan label pada kabel yang telah terpasang untuk memudahkan identifikasi dan pengelolaan koneksi.",
+          "Melakukan verifikasi untuk memastikan switch baru menyala dan beroperasi dengan baik.",
+          "Seluruh rangkaian pekerjaan di Data Center dilaksanakan dengan pendampingan PIC dari karyawan organik Bank Permata."
+        ],
+        "en": [
+          "Prepared all required tools and equipment before commencing work in the Data Center.",
+          "Prepared the Work Order (Surat Perintah Kerja/SPK) documentation as a requirement for site access and work execution.",
+          "Documented the device condition before and after rack installation.",
+          "Transferred LAN cable connections from the existing switch to the new switch.",
+          "Coordinated with the team to determine the next steps and technical instructions throughout the device migration process.",
+          "Labeled installed cables to simplify connection identification and management.",
+          "Verified that the new switch powered on and operated properly."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
+      "id": "item-f712847a",
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer",
+        "en": "Field Engineer"
+      },
+      "period": {
+        "id": "Agustus 2025",
+        "en": "August 2025"
+      },
+      "description": {
+        "id": [
+          "Field Engineer – Penggantian Access Point Teltonika TAP100",
+          "Periode: Agustus 2025",
+          "Tanggal Pelaksanaan: 10 Agustus 2025",
+          "Lokasi: Alfamart Ecopolis Citra Balaraja (TH32)"
+        ],
+        "en": [
+          "Field Engineer – Teltonika TAP100 Access Point Replacement",
+          "Period: August 2025",
+          "Execution Date: August 10, 2025",
+          "Location: Alfamart Ecopolis Citra Balaraja (TH32)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan penggantian perangkat Access Point Teltonika TAP100.",
+          "Berkoordinasi dan berkomunikasi dengan tim Media Telekomunikasi Mandiri (MTM) Engineer melalui WhatsApp selama pelaksanaan pekerjaan.",
+          "Melakukan pengujian dan verifikasi aplikasi Alfamart secara langsung bersama user untuk memastikan sistem berfungsi dengan baik tanpa kendala.",
+          "Menyusun dokumentasi seluruh aktivitas penggantian perangkat dan proses verifikasi.",
+          "Meminta tanda tangan serta cap resmi user pada Berita Acara Pemeliharaan sebagai bukti penyelesaian pekerjaan."
+        ],
+        "en": [
+          "Replaced the Teltonika TAP100 Access Point device.",
+          "Coordinated and communicated with the Media Telekomunikasi Mandiri (MTM) Engineering team via WhatsApp throughout the work.",
+          "Performed application testing and verification directly with the store user to ensure the Alfamart application functioned properly without issues.",
+          "Prepared documentation covering all device replacement and verification activities.",
+          "Obtained the user's signature and official stamp on the Maintenance Report as proof of work completion."
+        ]
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
+      "id": "item-d8ed2fcf",
+      "company": "PT Anagata Cipta Teknologi",
+      "role": {
+        "id": "Field Engineer",
+        "en": "Field Engineer"
+      },
+      "period": {
+        "id": "Agustus 2025\n",
+        "en": "August 2025"
+      },
+      "description": {
+        "id": [
+          "Field Engineer – Penggantian Access Point Teltonika TAP100 dan PoE",
+          "Periode: Agustus 2025",
+          "Tanggal Pelaksanaan: 30 Agustus 2025",
+          "Lokasi: Alfamart Beringin Sentraland (TF19)"
+        ],
+        "en": [
+          "Field Engineer – Teltonika TAP100 Access Point and PoE Replacement",
+          "Period: August 2025",
+          "Execution Date: August 30, 2025",
+          "Location: Alfamart Beringin Sentraland (TF19)"
+        ]
+      },
+      "responsibilities": {
+        "id": [
+          "Melakukan penggantian perangkat Access Point Teltonika TAP100 dan Power over Ethernet (PoE).",
           "Berkoordinasi dan berkomunikasi dengan tim Media Telekomunikasi Mandiri (MTM) Engineer melalui WhatsApp selama pelaksanaan pekerjaan.",
           "Melakukan pengujian dan verifikasi aplikasi Alfamart bersama user secara langsung untuk memastikan sistem berfungsi dengan baik tanpa kendala.",
           "Menyusun dokumentasi seluruh aktivitas penggantian perangkat dan proses verifikasi.",
           "Meminta tanda tangan serta cap resmi user pada Berita Acara Pemeliharaan sebagai bukti penyelesaian pekerjaan."
         ],
         "en": [
-          "Replaced Teltonika RUT200 backup modem devices at two Alfamart store locations.",
+          "Replaced the Teltonika TAP100 Access Point and Power over Ethernet (PoE) devices.",
           "Coordinated and communicated with the Media Telekomunikasi Mandiri (MTM) Engineering team via WhatsApp throughout the work.",
-          "Performed application testing and verification directly with store users to ensure the Alfamart application functioned properly without issues.",
+          "Performed application testing and verification directly with the store user to ensure the Alfamart application functioned properly without issues.",
           "Prepared documentation covering all device replacement and verification activities.",
-          "Obtained the users' signatures and official stamps on the Maintenance Report as proof of work completion."
+          "Obtained the user's signature and official stamp on the Maintenance Report as proof of work completion."
         ]
       },
       "contributions": {
@@ -862,44 +959,48 @@
       }
     },
     {
-      "id": "item-d8ed2fcf",
+      "id": "item-b6ded895",
       "company": "PT Anagata Cipta Teknologi",
       "role": {
         "id": "Field Engineer",
         "en": "Field Engineer"
       },
       "period": {
-        "id": "Agustus 2025\n",
-        "en": "August 2025"
+        "id": "Juli 2025",
+        "en": "July 2025"
       },
       "description": {
         "id": [
-          "Field Engineer – Penggantian Access Point Teltonika TAP100 dan PoE",
-          "Periode: Agustus 2025",
-          "Tanggal Pelaksanaan: 30 Agustus 2025",
-          "Lokasi: Alfamart Beringin Sentraland (TF19)"
+          "Field Engineer – Penggantian Modem Backup Teltonika RUT200",
+          "Periode: Juli 2025",
+          "Tanggal Pelaksanaan: 27 Juli 2025",
+          "Lokasi:",
+          "Alfamart Ruko Terrace 9 (TF65)",
+          "Alfamart Bumi Sakura (TG58)"
         ],
         "en": [
-          "Field Engineer – Teltonika TAP100 Access Point and PoE Replacement",
-          "Period: August 2025",
-          "Execution Date: August 30, 2025",
-          "Location: Alfamart Beringin Sentraland (TF19)"
+          "Field Engineer – Teltonika RUT200 Backup Modem Replacement",
+          "Period: July 2025",
+          "Execution Date: July 27, 2025",
+          "Locations:",
+          "Alfamart Ruko Terrace 9 (TF65)",
+          "Alfamart Bumi Sakura (TG58)"
         ]
       },
       "responsibilities": {
         "id": [
-          "Melakukan penggantian perangkat Access Point Teltonika TAP100 dan Power over Ethernet (PoE).",
+          "Melakukan penggantian perangkat modem backup Teltonika RUT200 di dua lokasi toko Alfamart.",
           "Berkoordinasi dan berkomunikasi dengan tim Media Telekomunikasi Mandiri (MTM) Engineer melalui WhatsApp selama pelaksanaan pekerjaan.",
           "Melakukan pengujian dan verifikasi aplikasi Alfamart bersama user secara langsung untuk memastikan sistem berfungsi dengan baik tanpa kendala.",
           "Menyusun dokumentasi seluruh aktivitas penggantian perangkat dan proses verifikasi.",
           "Meminta tanda tangan serta cap resmi user pada Berita Acara Pemeliharaan sebagai bukti penyelesaian pekerjaan."
         ],
         "en": [
-          "Replaced the Teltonika TAP100 Access Point and Power over Ethernet (PoE) devices.",
+          "Replaced Teltonika RUT200 backup modem devices at two Alfamart store locations.",
           "Coordinated and communicated with the Media Telekomunikasi Mandiri (MTM) Engineering team via WhatsApp throughout the work.",
-          "Performed application testing and verification directly with the store user to ensure the Alfamart application functioned properly without issues.",
+          "Performed application testing and verification directly with store users to ensure the Alfamart application functioned properly without issues.",
           "Prepared documentation covering all device replacement and verification activities.",
-          "Obtained the user's signature and official stamp on the Maintenance Report as proof of work completion."
+          "Obtained the users' signatures and official stamps on the Maintenance Report as proof of work completion."
         ]
       },
       "contributions": {
