@@ -25,7 +25,7 @@ for (const name of publicPages) {
   const home = name === 'index.html';
   const error = name === '404.html';
   const pageScripts = home ? homeScripts : scripts;
-  const csp = getPolicy(schema, !error);
+  const csp = getPolicy(schema, !error, home);
   assert(fs.existsSync(path.join(root, 'dist', name)), `${name}: page missing from dist`);
   assert(!/<script\b(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>/i.test(html), `${name}: executable inline script`);
   assert(html.includes(escape(csp)), `${name}: CSP mismatch`);
@@ -33,7 +33,7 @@ for (const name of publicPages) {
   for (const tag of html.matchAll(/<script\b[^>]*src=[^>]*>/g)) assert(/\bdefer\b/.test(tag[0]), `${name}: script without defer`);
   assert.equal((html.match(/href="\/?assets\/css\//g) || []).length, styles.length, `${name}: duplicate styles`);
   for (const file of ['assets/js/theme-init.js', ...pageScripts, ...styles]) assert(html.includes(`"${error ? '/' : ''}${file}"`), `${name}: missing ${file}`);
-  for (const id of ['visitor-stats', 'reading-progress']) assert.equal(html.includes(`id="${id}"`), home);
+  for (const id of ['visitor-stats', 'reading-progress', 'latest-posts']) assert.equal(html.includes(`id="${id}"`), home);
   for (const match of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
     if (/^(?:https:|data:)/.test(match[1])) continue;
     assert(fs.existsSync(path.join(root, match[1])), `${name}: missing asset ${match[1]}`);
@@ -61,6 +61,14 @@ assert(!/stats4u|reading-progress|visitor-stats/.test(read('admin/index.html')))
 assert(read('index.html').includes('id="person-schema"'));
 assert(JSON.parse(read('index.html').match(/id="person-schema">([\s\S]*?)<\/script>/)[1])['@type']==='Person');
 for(const file of adminFiles) assert(fs.existsSync(path.join(root,'dist',file)),`Missing public CMS file: ${file}`);
+const blogSnapshot = 'assets/data/latest-posts.json';
+const { origin: blogOrigin, validatePosts } = require('../assets/js/latest-posts.js');
+assert.equal(read('dist/' + blogSnapshot), read(blogSnapshot), 'Blog snapshot must be published');
+assert.deepEqual(validatePosts(JSON.parse(read(blogSnapshot))), JSON.parse(read(blogSnapshot)));
+assert.equal((read('index.html').match(new RegExp('href="' + blogOrigin.replaceAll('.', '\\.') + '"', 'g')) || []).length, 4,
+  'Expected desktop, mobile, footer, and section links to Blog');
+assert(getPolicy(schema, true, true).includes('connect-src ' + blogOrigin));
+assert(!getPolicy(schema).includes(blogOrigin), 'CMS policy should stay scoped to its existing services');
 const markup = renderer.mainMarkup();
 for (const group of archivePages) {
   const cards = group === 'experience' ? /class="experience-card"/g : /class="detail-card training-card"/g;

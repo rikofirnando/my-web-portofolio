@@ -57,6 +57,7 @@
   const sectionId = id => id === 'experience' ? 'pengalaman' : id === 'training' ? 'pelatihan' : id;
   const progress = $('#reading-progress');
   const visitorStats = window.createVisitorStats?.(data.site.url);
+  const latestPosts = window.createLatestPosts?.();
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let toastTimer;
   let navObserver;
@@ -128,6 +129,7 @@
     if (!isError) {
       const openIds = $$('.case-details[open]').map(node => node.id);
       $('#main-content').innerHTML = mainMarkup();
+      latestPosts?.render(language);
       gallery?.setup();
       educationPhotos?.setup();
       setupExperienceDialog();

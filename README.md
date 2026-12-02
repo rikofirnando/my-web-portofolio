@@ -12,6 +12,7 @@ admin/index.html                  Dashboard GitHub/lokal, noindex
 sitemap.xml / robots.txt           SEO homepage, /admin/ tidak di-crawl
 assets/
   css/                            styles.css, education.css
+  data/latest-posts.json          Snapshot artikel blog ID/EN
   js/
     data/
       shared.js                   Helper bilingual, navigasi dan label umum
@@ -33,6 +34,7 @@ assets/
     timeline.js                   Pemetaan entri timeline ke modal Pengalaman
     render.js                     Markup section dan komposisi halaman
     main.js                       Tema, bahasa, navigasi, event dan clipboard
+    latest-posts.js               Snapshot dan penyegaran artikel di homepage
     ui/
       slider.js                   Drag slider bersama
       education.js                Slider, koleksi dan lightbox Pendidikan
@@ -86,6 +88,14 @@ Seluruh script file dimuat dengan `defer`. Urutan ditentukan di [config.cjs](scr
 Build hanya menyalin HTML, script aktif, stylesheet aktif dan gambar publik. Dokumen sumber, PDF, file lama, konfigurasi lokal, cache browser, dan laporan tidak masuk hasil publik. Build tidak menghapus apa pun: jika mendeteksi file tak dikenal atau file sisa di output, build berhenti dan meminta peninjauan manual. Untuk CV PDF publik di masa depan, tinjau isi dokumen dan tambahkan file itu secara eksplisit ke allowlist build serta pengecualian ignore.
 
 Konfigurasi header baru berlaku di hosting yang mendukungnya. Preview lokal menerapkan konfigurasi yang sama; verifikasi juga response header pada domain produksi setelah deploy. Tidak ada deployment publik yang dijalankan dalam restrukturisasi ini.
+
+## Tulisan Terbaru
+
+Homepage memuat `assets/data/latest-posts.json` dari hosting portofolio lebih dulu. Snapshot berisi maksimal tiga artikel per bahasa. Sesudah itu, aplikasi mencoba API blog dengan batas tiga detik. Jika API gagal, kartu dari snapshot tetap tampil. Bila bahasa yang dipilih tidak punya data, section disembunyikan. Kartu tetap dapat dibaca ketika gambar dari blog tidak termuat.
+
+Workflow [sync-blog.yml](.github/workflows/sync-blog.yml) memeriksa feed ID dan EN setiap enam jam serta saat menerima `repository_dispatch` bertipe `blog-published`. Perubahan snapshot dikomit dan diteruskan ke workflow Pages melalui `workflow_dispatch`. Kedua respons harus valid sebelum snapshot diganti. Bila blog sedang offline, workflow mempertahankan file terakhir dan selesai tanpa perubahan.
+
+Untuk verifikasi manual, jalankan **Sync latest blog posts** dari Actions. Periksa file dan run deploy Pages ketika ada perubahan. Pengirim event dari luar repo perlu mengirim `blog-published` ke endpoint repository dispatch portofolio dengan token yang punya akses tulis ke konten. Jadwal sinkronisasi tetap berlaku tanpa event ini. [Repository dispatch](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event) · [Pemicu workflow dengan GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)
 
 ## Keamanan dan pembersihan
 

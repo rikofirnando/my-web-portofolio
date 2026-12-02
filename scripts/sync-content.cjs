@@ -62,7 +62,7 @@ const outputs = publicPages.map(name => {
   const group = archivePages.find(group => name === `${group}.html`);
   let html = group ? archiveShell(group) : read(name);
   const error = name === '404.html';
-  const csp = getPolicy(schema, !error);
+  const csp = getPolicy(schema, !error, name === 'index.html');
   const pageScripts = name === 'index.html' ? homeScripts : scripts;
   // Replace head scripts only; the body/shell remains owned by the HTML file.
   html = html.replace(/\s*<script\b[\s\S]*?<\/script>/g, '');

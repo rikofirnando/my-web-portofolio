@@ -1,0 +1,45 @@
+name: Sync latest blog posts
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  repository_dispatch:
+    types: [blog-published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: latest-blog-posts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DEPLOY_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.DEPLOY_BRANCH }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Refresh snapshot
+        run: node scripts/sync-blog.cjs
+      - name: Commit the snapshot and dispatch Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- assets/data/latest-posts.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/data/latest-posts.json
+          git commit -m 'chore: sync latest blog posts'
+          git pull --rebase origin "$DEPLOY_BRANCH"
+          git push origin "HEAD:$DEPLOY_BRANCH"
+          gh workflow run deploy-pages.yml --ref "$DEPLOY_BRANCH"

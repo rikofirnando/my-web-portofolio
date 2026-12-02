@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-Qa98VA4YywkjEK2ywPw8OCZyN30FTeonOgXkUqwvqyI='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.github.com https://www.stats4u.net https://api.counterapi.dev https://ipwho.is https://ipapi.co https://freeipapi.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-Qa98VA4YywkjEK2ywPw8OCZyN30FTeonOgXkUqwvqyI='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src https://blog.learnwithriko.my.id 'self' data: blob: https:; connect-src https://blog.learnwithriko.my.id 'self' blob: https://api.github.com https://www.stats4u.net https://api.counterapi.dev https://ipwho.is https://ipapi.co https://freeipapi.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
