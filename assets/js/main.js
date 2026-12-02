@@ -38,7 +38,7 @@
   const label = key => t(data.ui[key]);
   const { escape, safeUrl } = window.PortfolioSecurity;
   const { icon, platformIcon } = window.PortfolioIcons;
-  const { mainMarkup, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
+  const { mainMarkup, archiveMarkup, archiveHeading, navMarkup, avatar, educationArt, projectPreview, credentialBody, learningCollection, textBlock, detailList, skillItems, gallery, educationPhotos } = window.createPortfolioRenderer({ data, t, label, escape, safeUrl, icon, platformIcon, sections, navigationSections });
   // Browser enhancement. Initial semantic HTML remains usable without JavaScript.
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -52,6 +52,8 @@
   if (!['dark', 'light'].includes(theme)) theme = scheme.matches ? 'dark' : 'light';
   document.documentElement.classList.replace('no-js', 'js');
   const isError = document.body.classList.contains('error-page');
+  const archive = document.body.dataset.archive;
+  const sectionId = id => id === 'experience' ? 'pengalaman' : id === 'training' ? 'pelatihan' : id;
   const progress = $('#reading-progress');
   const visitorStats = window.createVisitorStats?.(data.site.url);
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,7 +81,8 @@
     toggle.setAttribute('aria-pressed', String(theme === 'dark'));
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--color-paper').trim();
     $('meta[name="theme-color"]').content = themeColor;
-    $('#menu-toggle').innerHTML = `<span>${escape(label('menu'))}</span>${icon($('#menu-toggle').getAttribute('aria-expanded') === 'true' ? 'close' : 'menu')}`;
+    const menu = $('#menu-toggle');
+    if (menu) menu.innerHTML = `<span>${escape(label('menu'))}</span>${icon(menu.getAttribute('aria-expanded') === 'true' ? 'close' : 'menu')}`;
     $('.skip-link').textContent = label('skip');
     $('#back-top')?.setAttribute('aria-label', label('back'));
   }
@@ -89,7 +92,7 @@
   }
   function setActive(id) {
     $$('.desktop-nav a, .mobile-nav a').forEach(link => {
-      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      if (link.getAttribute('href') === `#${sectionId(id)}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
@@ -104,10 +107,25 @@
   }
   function render() {
     languageRevision++;
-    const openIds = $$('.case-details[open]').map(node => node.id);
     document.documentElement.lang = language;
     $('.brand').textContent = data.profile.name;
+    if (archive) {
+      $('#main-content').innerHTML = archiveMarkup(archive);
+      if (archive === 'experience') setupExperienceDialog();
+      else setupContentDialog();
+      document.title = `${archiveHeading(archive)} / ${data.profile.name}`;
+      $('meta[property="og:title"]').content = document.title;
+      $('meta[name="twitter:title"]').content = document.title;
+      $('meta[property="og:locale"]').content = language === 'en' ? 'en_US' : 'id_ID';
+      const description = t(data.site.description);
+      $('meta[name="description"]').content = description;
+      $('meta[property="og:description"]').content = description;
+      $('meta[name="twitter:description"]').content = description;
+      syncControls();
+      return;
+    }
     if (!isError) {
+      const openIds = $$('.case-details[open]').map(node => node.id);
       $('#main-content').innerHTML = mainMarkup();
       gallery?.setup();
       educationPhotos?.setup();
@@ -163,6 +181,7 @@
     if (restoreFocus) $('#menu-toggle').focus();
   }
   function navigate(id, push = true) {
+    id = sectionId(id);
     const target = document.getElementById(id);
     if (!target) return false;
     closeMenu();
@@ -286,6 +305,7 @@
     if (langButton && langButton.dataset.language !== language) {
       language = langButton.dataset.language;
       storage.set('portfolio-language', language);
+      if (archive) { render(); return; }
       clearTimeout(toastTimer);
       $('#global-status').textContent = '';
       $('#global-status').classList.remove('is-visible');
@@ -298,6 +318,7 @@
       updateBackTop();
       return;
     }
+    if (archive) return;
     const summary = event.target.closest('.case-details summary');
     if (summary) { event.preventDefault(); toggleDetails(summary); return; }
     const anchor = event.target.closest('a[href^="#"]');
@@ -312,6 +333,12 @@
     if (event.target.closest('#back-top')) navigate('beranda');
   });
   $('#theme-toggle').addEventListener('click', () => { theme = theme === 'light' ? 'dark' : 'light'; storage.set('portfolio-theme', theme); syncControls(); });
+  scheme.addEventListener('change', event => { if (!['light', 'dark'].includes(storage.get('portfolio-theme'))) { theme = event.matches ? 'dark' : 'light'; syncControls(); } });
+  addEventListener('storage', event => {
+    if (event.key === 'portfolio-theme') { theme = ['light', 'dark'].includes(event.newValue) ? event.newValue : scheme.matches ? 'dark' : 'light'; syncControls(); }
+    if (event.key === 'portfolio-language') { language = event.newValue === 'en' ? 'en' : 'id'; render(); }
+  });
+  if (archive) { render(); return; }
   $('#menu-toggle').addEventListener('click', () => {
     const open = $('#menu-toggle').getAttribute('aria-expanded') === 'true';
     $('#menu-toggle').setAttribute('aria-expanded', String(!open));
@@ -327,11 +354,6 @@
   addEventListener('resize', () => { measureHeader(); scheduleScroll(); if (matchMedia('(min-width: 1024px)').matches) closeMenu(); });
   addEventListener('popstate', () => { if (!isError) navigate(location.hash.slice(1) || 'beranda', false); });
   addEventListener('hashchange', () => { if (!isError) navigate(location.hash.slice(1) || 'beranda', false); });
-  scheme.addEventListener('change', event => { if (!['light', 'dark'].includes(storage.get('portfolio-theme'))) { theme = event.matches ? 'dark' : 'light'; syncControls(); } });
-  addEventListener('storage', event => {
-    if (event.key === 'portfolio-theme') { theme = ['light', 'dark'].includes(event.newValue) ? event.newValue : scheme.matches ? 'dark' : 'light'; syncControls(); }
-    if (event.key === 'portfolio-language') { language = event.newValue === 'en' ? 'en' : 'id'; render(); }
-  });
   if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe($('.header-row'));
   if (progress && 'ResizeObserver' in window) new ResizeObserver(scheduleScroll).observe(document.body);
   render();

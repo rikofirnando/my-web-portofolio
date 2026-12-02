@@ -2,11 +2,11 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { homeScripts, styles, adminFiles } = require('./config.cjs');
+const { homeScripts, publicPages, styles, adminFiles } = require('./config.cjs');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 // Refuse unexpected/stale files rather than deleting anything without permission.
-const allowed = new Set(['index.html', '404.html', '_headers', 'sitemap.xml', 'robots.txt', 'assets/js/theme-init.js', ...homeScripts, ...styles, ...adminFiles]);
+const allowed = new Set([...publicPages, '_headers', 'sitemap.xml', 'robots.txt', 'assets/js/theme-init.js', ...homeScripts, ...styles, ...adminFiles]);
 if (fs.existsSync(path.join(root,'assets/documents/cv.pdf'))) allowed.add('assets/documents/cv.pdf');
 function images(dir) {
   for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {

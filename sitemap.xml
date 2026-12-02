@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://learnwithriko.my.id/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://learnwithriko.my.id/</loc></url>
+  <url><loc>https://learnwithriko.my.id/experience.html</loc></url>
+  <url><loc>https://learnwithriko.my.id/training.html</loc></url>
+</urlset>

@@ -2,6 +2,8 @@
 const dataScripts = ['shared', 'about', 'education', 'experience', 'skills', 'training', 'projects', 'gallery', 'contact'].map(name => `assets/js/data/${name}.js`);
 const scripts = [...dataScripts, 'assets/js/content-model.js', 'assets/js/security.js', 'assets/js/icons.js', 'assets/js/seo.js', 'assets/js/ui/slider.js', 'assets/js/ui/gallery.js', 'assets/js/ui/education.js', 'assets/js/timeline.js', 'assets/js/render.js', 'assets/js/ui/details.js', 'assets/js/ui/motion.js', 'assets/js/main.js'];
 const homeScripts = [...scripts.slice(0, -1), 'assets/js/ui/visitor-stats.js', scripts.at(-1)];
+const archivePages = ['experience', 'training'];
+const publicPages = ['index.html', '404.html', ...archivePages.map(group => `${group}.html`)];
 const styles = ['assets/css/styles.css', 'assets/css/education.css'];
 const csp = "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 const headers = {
@@ -17,4 +19,4 @@ function getPolicy(schema = '', visitors = false) {
 }
 const getHeaders = (schema = '') => ({ ...headers, 'Content-Security-Policy': `${getPolicy(schema, true)}; frame-ancestors 'none'` });
 const adminFiles = ['admin/index.html', 'assets/css/admin.css', 'assets/js/admin.js', 'assets/js/admin-reorder.js', 'assets/js/admin-repository.js', 'assets/js/content-model.js', 'assets/js/data/content.json'];
-module.exports = { dataScripts, scripts, homeScripts, styles, csp, headers, getPolicy, getHeaders, adminFiles };
+module.exports = { dataScripts, scripts, homeScripts, archivePages, publicPages, styles, csp, headers, getPolicy, getHeaders, adminFiles };

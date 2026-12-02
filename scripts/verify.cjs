@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const { scripts, homeScripts, styles, getPolicy, getHeaders, adminFiles } = require('./config.cjs');
+const { scripts, homeScripts, archivePages, publicPages, styles, getPolicy, getHeaders, adminFiles } = require('./config.cjs');
 const { loadPortfolio } = require('./render-static.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
@@ -20,17 +20,19 @@ assert.equal(safeUrl('https://example.com/project'), 'https://example.com/projec
 assert.equal(safeUrl('mailto:hello@example.com'), 'mailto:hello@example.com');
 assert.equal(safeUrl('assets/images/gallery/coding.svg', true), 'assets/images/gallery/coding.svg');
 assert.equal(escape('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
-for (const name of ['index.html', '404.html']) {
+for (const name of publicPages) {
   const html = read(name);
   const home = name === 'index.html';
+  const error = name === '404.html';
   const pageScripts = home ? homeScripts : scripts;
-  const csp = getPolicy(schema, home);
+  const csp = getPolicy(schema, !error);
+  assert(fs.existsSync(path.join(root, 'dist', name)), `${name}: page missing from dist`);
   assert(!/<script\b(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>/i.test(html), `${name}: executable inline script`);
   assert(html.includes(escape(csp)), `${name}: CSP mismatch`);
-  assert.equal((html.match(/<script\b/g) || []).length, pageScripts.length + 1 + (home ? 1 : 0), `${name}: duplicate scripts`);
+  assert.equal((html.match(/<script\b/g) || []).length, pageScripts.length + 1 + (error ? 0 : 1), `${name}: duplicate scripts`);
   for (const tag of html.matchAll(/<script\b[^>]*src=[^>]*>/g)) assert(/\bdefer\b/.test(tag[0]), `${name}: script without defer`);
   assert.equal((html.match(/href="\/?assets\/css\//g) || []).length, styles.length, `${name}: duplicate styles`);
-  for (const file of ['assets/js/theme-init.js', ...pageScripts, ...styles]) assert(html.includes(`"${home ? '' : '/'}${file}"`), `${name}: missing ${file}`);
+  for (const file of ['assets/js/theme-init.js', ...pageScripts, ...styles]) assert(html.includes(`"${error ? '/' : ''}${file}"`), `${name}: missing ${file}`);
   for (const id of ['visitor-stats', 'reading-progress']) assert.equal(html.includes(`id="${id}"`), home);
   for (const match of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
     if (/^(?:https:|data:)/.test(match[1])) continue;
@@ -44,9 +46,11 @@ for (const file of [...new Set(['assets/js/theme-init.js', ...homeScripts, ...ad
   new vm.Script(code, { filename: file });
   assert(!/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(|set(?:Timeout|Interval)\s*\(\s*['"`]/.test(code), `${file}: unsafe code execution`);
 }
-const hostedHeaders = JSON.parse(read('vercel.json')).headers[0].headers;
+const [hostedHeaderRule] = JSON.parse(read('vercel.json')).headers;
+assert.equal(hostedHeaderRule.source, '/(.*)');
+assert(read('_headers').startsWith('/*\n'));
 for (const [key, value] of Object.entries(headers)) {
-  assert(hostedHeaders.some(h => h.key === key && h.value === value));
+  assert(hostedHeaderRule.headers.some(h => h.key === key && h.value === value));
   assert(read('_headers').includes(`${key}: ${value}`));
 }
 assert(read('robots.txt').includes('Disallow: /admin/'));
@@ -58,7 +62,26 @@ assert(read('index.html').includes('id="person-schema"'));
 assert(JSON.parse(read('index.html').match(/id="person-schema">([\s\S]*?)<\/script>/)[1])['@type']==='Person');
 for(const file of adminFiles) assert(fs.existsSync(path.join(root,'dist',file)),`Missing public CMS file: ${file}`);
 const markup = renderer.mainMarkup();
-assert.equal((markup.match(/class="career-timeline-item"/g) || []).length, data.careerTimeline.length);
+for (const group of archivePages) {
+  const cards = group === 'experience' ? /class="experience-card"/g : /class="detail-card training-card"/g;
+  const expected = data[group].filter(item => !item.hidden).length;
+  const archiveHtml = read(`${group}.html`);
+  const url = new URL(`${group}.html`, seo.canonical(data)).href;
+  assert.equal(read(`dist/${group}.html`), archiveHtml, `${group}: deployment copy mismatch`);
+  assert(archiveHtml.includes(renderer.archiveMarkup(group)), `${group}: stale static archive`);
+  assert.equal((archiveHtml.match(cards) || []).length, expected, `${group}: archive card count`);
+  assert.equal((read('index.html').match(cards) || []).length, Math.min(expected, 10), `${group}: home card count`);
+  assert.equal(markup.includes(`href="${group}.html"`), expected > 10, `${group}: archive link visibility`);
+  assert(archiveHtml.includes(`href="index.html#${group}"`) && markup.includes(`id="${group}" class="section-alias"`));
+  assert(archiveHtml.includes(`rel="canonical" href="${escape(url)}"`));
+  assert(read('sitemap.xml').includes(`<loc>${escape(url)}</loc>`));
+}
+assert.equal((markup.match(/class="career-timeline-item"/g) || []).length, data.careerTimeline.filter(item => !item.hidden).length);
+for (const [index, item] of data.experience.filter(item => !item.hidden).entries()) {
+  if (index >= 10 && data.careerTimeline.some(entry => !entry.hidden && entry.experienceId === item.id)) {
+    assert(markup.includes(`class="career-timeline-trigger" type="button" data-experience-open="${index}"`));
+  }
+}
 assert(markup.indexOf('career-timeline') > markup.indexOf('experience-grid'));
 assert(markup.indexOf('career-timeline') < markup.indexOf('id="keahlian"'));
 assert(!/RT 03|alamat J0[58]|addresses J0[58]|15710/.test(read('assets/js/data/experience.js')));
@@ -79,4 +102,4 @@ data.contacts[0].label = payload;
 const poisonedMarkup = renderer.mainMarkup();
 assert(!poisonedMarkup.includes(payload), 'A section rendered unescaped data');
 assert(poisonedMarkup.includes(escape(payload)), 'Hostile text should remain readable as text');
-console.log(`PASS: ${homeScripts.length + 1} homepage scripts; 2 HTML entries; ${data.careerTimeline.length} timeline items; URL/XSS guards; asset paths; hosting-header parity; privacy checks.`);
+console.log(`PASS: ${homeScripts.length + 1} homepage scripts; ${publicPages.length} HTML entries; home card limits, complete archives and timeline links; URL/XSS guards; asset paths; hosting-header parity; privacy checks.`);
