@@ -1,24 +1,35 @@
 [
   {
-    "title": "Setup Domain Pribadimu ke Cloudflare",
-    "permalink": "setup-domain-pribadimu-ke-cloudflare",
-    "url": "https://blog.learnwithriko.my.id/p/setup-domain-pribadimu-ke-cloudflare",
-    "excerpt": "Kembali ke [[00 Index Blog Production]]. Lanjut ke [[02 Konfigurasi env dan Menjalankan Aplikasi]]. Dua dashboard berbeda Dashboard utama (dash.cloudflare.com):",
+    "title": "Keyboard Cleaning Mode - Linux Wayland & Windows",
+    "permalink": "keyboard-cleaning-mode-linux-wayland-windows",
+    "url": "https://blog.learnwithriko.my.id/p/keyboard-cleaning-mode-linux-wayland-windows",
+    "excerpt": "Keyboard Cleaning Mode - Linux Wayland & Windows Overview Keyboard Cleaning Mode adalah cara untuk menonaktifkan sementara keyboard bawaan laptop agar tombol ti",
     "cover_image": null,
-    "category": "Cloudflare",
+    "category": "Tutorial",
     "language": "id",
-    "published_at": "2026-12-10T06:41:59.481Z",
-    "reading_minutes": 5
+    "published_at": "2026-12-15T09:04:00.000Z",
+    "reading_minutes": 7
   },
   {
-    "title": "Panduan membuat Skills Local Cache untuk Codex CLI",
-    "permalink": "panduan-local-cache-untuk-codex-cli",
-    "url": "https://blog.learnwithriko.my.id/p/panduan-local-cache-untuk-codex-cli",
-    "excerpt": "Panduan ini bertujuan untuk membuat Local Cache Skills pada Codex CLI, sehingga Codex tidak perlu membaca ulang seluruh struktur folder, daftar file, maupun isi file secara berulang. Dengan begitu, penggunaan token menjadi lebih efisien dan tidak boros.",
+    "title": "04 - Hardening Server dan Container",
+    "permalink": "04-hardening-server-dan-container",
+    "url": "https://blog.learnwithriko.my.id/p/04-hardening-server-dan-container",
+    "excerpt": "04 - Hardening Server (VM) dan Container Berkaitan: 01 - Setup Cloudflare, 03 - Backup Restic dan Cloudflare R2 . [!tip] Urutan prioritas Akun yang memegang ken",
     "cover_image": null,
-    "category": "AI",
+    "category": "Server Administration",
     "language": "id",
-    "published_at": "2026-12-10T06:34:51.594Z",
-    "reading_minutes": 32
+    "published_at": "2026-12-15T06:24:00.000Z",
+    "reading_minutes": 6
+  },
+  {
+    "title": "02 - Konfigurasi env dan Menjalankan Aplikasi Blog Dashboard",
+    "permalink": "02-konfigurasi-env-dan-menjalankan-aplikasi-blog-dashboard",
+    "url": "https://blog.learnwithriko.my.id/p/02-konfigurasi-env-dan-menjalankan-aplikasi-blog-dashboard",
+    "excerpt": "02 - Konfigurasi .env dan Menjalankan Aplikasi Blog Dashboard Sebelumnya: 01 - Setup Cloudflare. Sesudahnya: 03 - Backup Restic dan Cloudflare R2. [!info] Analo",
+    "cover_image": null,
+    "category": "Application",
+    "language": "id",
+    "published_at": "2026-12-15T04:55:00.000Z",
+    "reading_minutes": 6
   }
 ]
