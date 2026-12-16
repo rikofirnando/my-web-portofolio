@@ -1,5 +1,27 @@
 [
   {
+    "title": "AI Skills: Panduan Lengkap Fungsi, Manfaat, Cara Install, dan Best Practice",
+    "permalink": "ai-skills-panduan-lengkap-fungsi-manfaat-cara-install-dan-best-practice",
+    "url": "https://blog.learnwithriko.my.id/p/ai-skills-panduan-lengkap-fungsi-manfaat-cara-install-dan-best-practice",
+    "excerpt": "AI Skills: Panduan Lengkap Fungsi, Manfaat, Cara Install, dan Best Practice Kalau kamu sudah memakai coding agent seperti Claude Code, Codex, Gemini CLI, GitHub",
+    "cover_image": null,
+    "category": "AI",
+    "language": "id",
+    "published_at": "2026-12-16T03:31:00.000Z",
+    "reading_minutes": 18
+  },
+  {
+    "title": "05 - Troubleshooting Blog Dashboard",
+    "permalink": "05-troubleshooting-blog-dashboard",
+    "url": "https://blog.learnwithriko.my.id/p/05-troubleshooting-blog-dashboard",
+    "excerpt": "05 - Troubleshooting Blog Dashboard Sebelumnya: 04 - Hardening Server dan Container Detail: 01 - Setup Domain Pribadimu ke Cloudflare, 02 - Konfigurasi env dan",
+    "cover_image": null,
+    "category": "Application",
+    "language": "id",
+    "published_at": "2026-12-16T02:56:00.000Z",
+    "reading_minutes": 8
+  },
+  {
     "title": "Keyboard Cleaning Mode - Linux Wayland & Windows",
     "permalink": "keyboard-cleaning-mode-linux-wayland-windows",
     "url": "https://blog.learnwithriko.my.id/p/keyboard-cleaning-mode-linux-wayland-windows",
@@ -9,27 +31,5 @@
     "language": "id",
     "published_at": "2026-12-15T09:04:00.000Z",
     "reading_minutes": 7
-  },
-  {
-    "title": "04 - Hardening Server dan Container",
-    "permalink": "04-hardening-server-dan-container",
-    "url": "https://blog.learnwithriko.my.id/p/04-hardening-server-dan-container",
-    "excerpt": "04 - Hardening Server (VM) dan Container Berkaitan: 01 - Setup Cloudflare, 03 - Backup Restic dan Cloudflare R2 . [!tip] Urutan prioritas Akun yang memegang ken",
-    "cover_image": null,
-    "category": "Server Administration",
-    "language": "id",
-    "published_at": "2026-12-15T06:24:00.000Z",
-    "reading_minutes": 6
-  },
-  {
-    "title": "02 - Konfigurasi env dan Menjalankan Aplikasi Blog Dashboard",
-    "permalink": "02-konfigurasi-env-dan-menjalankan-aplikasi-blog-dashboard",
-    "url": "https://blog.learnwithriko.my.id/p/02-konfigurasi-env-dan-menjalankan-aplikasi-blog-dashboard",
-    "excerpt": "02 - Konfigurasi .env dan Menjalankan Aplikasi Blog Dashboard Sebelumnya: 01 - Setup Cloudflare. Sesudahnya: 03 - Backup Restic dan Cloudflare R2. [!info] Analo",
-    "cover_image": null,
-    "category": "Application",
-    "language": "id",
-    "published_at": "2026-12-15T04:55:00.000Z",
-    "reading_minutes": 6
   }
 ]
