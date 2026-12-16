@@ -1,35 +1,35 @@
 [
   {
-    "title": "AI Skills: Panduan Lengkap Fungsi, Manfaat, Cara Install, dan Best Practice",
-    "permalink": "ai-skills-panduan-lengkap-fungsi-manfaat-cara-install-dan-best-practice",
-    "url": "https://blog.learnwithriko.my.id/p/ai-skills-panduan-lengkap-fungsi-manfaat-cara-install-dan-best-practice",
-    "excerpt": "AI Skills: Panduan Lengkap Fungsi, Manfaat, Cara Install, dan Best Practice Kalau kamu sudah memakai coding agent seperti Claude Code, Codex, Gemini CLI, GitHub",
-    "cover_image": null,
-    "category": "AI",
-    "language": "id",
-    "published_at": "2026-12-16T03:31:00.000Z",
-    "reading_minutes": 18
-  },
-  {
-    "title": "05 - Troubleshooting Blog Dashboard",
-    "permalink": "05-troubleshooting-blog-dashboard",
-    "url": "https://blog.learnwithriko.my.id/p/05-troubleshooting-blog-dashboard",
-    "excerpt": "05 - Troubleshooting Blog Dashboard Sebelumnya: 04 - Hardening Server dan Container Detail: 01 - Setup Domain Pribadimu ke Cloudflare, 02 - Konfigurasi env dan",
+    "title": "09 - Akses Blog Dashboard dan Akun Super Admin",
+    "permalink": "09-akses-blog-dashboard-dan-akun-super-admin",
+    "url": "https://blog.learnwithriko.my.id/p/09-akses-blog-dashboard-dan-akun-super-admin",
+    "excerpt": "09 - Akses Blog Dashboard dan Akun Super Admin Sebelumnya: 08 - Update Aplikasi Blog Dashboard di Production. Terkait: 02 - Konfigurasi env dan Menjalankan Apli",
     "cover_image": null,
     "category": "Application",
     "language": "id",
-    "published_at": "2026-12-16T02:56:00.000Z",
-    "reading_minutes": 8
+    "published_at": "2026-12-16T08:57:00.000Z",
+    "reading_minutes": 5
   },
   {
-    "title": "Keyboard Cleaning Mode - Linux Wayland & Windows",
-    "permalink": "keyboard-cleaning-mode-linux-wayland-windows",
-    "url": "https://blog.learnwithriko.my.id/p/keyboard-cleaning-mode-linux-wayland-windows",
-    "excerpt": "Keyboard Cleaning Mode - Linux Wayland & Windows Overview Keyboard Cleaning Mode adalah cara untuk menonaktifkan sementara keyboard bawaan laptop agar tombol ti",
+    "title": "08 - Akses Blog Dashboard dan Akun Super Admin",
+    "permalink": "08-akses-blog-dashboard-dan-akun-super-admin",
+    "url": "https://blog.learnwithriko.my.id/p/08-akses-blog-dashboard-dan-akun-super-admin",
+    "excerpt": "08 - Update Aplikasi di Production Ikuti panduan ini setiap kali ada fitur baru yang sudah kamu git push dari lokal ke GitHub. Hasil akhirnya, server menjalanka",
     "cover_image": null,
-    "category": "Tutorial",
+    "category": "Application",
     "language": "id",
-    "published_at": "2026-12-15T09:04:00.000Z",
-    "reading_minutes": 7
+    "published_at": "2026-12-16T08:46:00.000Z",
+    "reading_minutes": 6
+  },
+  {
+    "title": "07 - Update Aplikasi di Production",
+    "permalink": "update-aplikasi-di-production",
+    "url": "https://blog.learnwithriko.my.id/p/update-aplikasi-di-production",
+    "excerpt": "Dipakai setiap kali ada fitur baru yang sudah di-git push dari lokal ke GitHub. Bila ada masalah: 05 - Troubleshooting Blog Dashboard bagian J. 1. Gambaran alur",
+    "cover_image": null,
+    "category": "Application",
+    "language": "id",
+    "published_at": "2026-12-16T08:44:00.000Z",
+    "reading_minutes": 5
   }
 ]
