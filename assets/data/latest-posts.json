@@ -1,35 +1,35 @@
 [
   {
-    "title": "03 - Test Plan: Cara Menyusun Perencanaan dan Strategi Pengujian",
-    "permalink": "03-test-plan-cara-menyusun-perencanaan-dan-strategi-pengujian",
-    "url": "https://blog.learnwithriko.my.id/p/03-test-plan-cara-menyusun-perencanaan-dan-strategi-pengujian",
-    "excerpt": "03 - Test Plan: Cara Menyusun Perencanaan dan Strategi Pengujian Test plan adalah peta jalan tim penguji dan stakeholder (pihak yang berkepentingan). Isinya buk",
-    "cover_image": null,
-    "category": "Uncategorized",
-    "language": "id",
-    "published_at": "2026-12-17T04:50:02.195Z",
-    "reading_minutes": 5
-  },
-  {
-    "title": "02 - Tingkatan Testing: Unit, Integration, System, dan Acceptance Test",
-    "permalink": "02-tingkatan-testing-unit-integration-system-dan-acceptance-test",
-    "url": "https://blog.learnwithriko.my.id/p/02-tingkatan-testing-unit-integration-system-dan-acceptance-test",
-    "excerpt": "02 - Tingkatan Testing: Unit, Integration, System, dan Acceptance Test Pengujian tidak dilakukan acak atau sekaligus, tapi bertahap lewat beberapa tingkatan (le",
+    "title": "Dokumentasi Defect: Worse, Bad, dan Good Bug Report",
+    "permalink": "dokumentasi-defect-worse-bad-dan-good-bug-report",
+    "url": "https://blog.learnwithriko.my.id/p/dokumentasi-defect-worse-bad-dan-good-bug-report",
+    "excerpt": "07 - Dokumentasi Defect: Worse, Bad, dan Good Bug Report Bug report adalah dokumen resmi berisi bukti (evidence) tentang anomali, error, atau defect pada softwa",
     "cover_image": null,
     "category": "Quality Assurance Manual",
     "language": "id",
-    "published_at": "2026-12-17T04:32:15.338Z",
-    "reading_minutes": 5
+    "published_at": "2026-12-17T08:40:53.515Z",
+    "reading_minutes": 4
   },
   {
-    "title": "01 - Dasar Pengujian Perangkat Lunak: Error, Defect, Failure, dan 7 Prinsip Testing",
-    "permalink": "01-dasar-pengujian-perangkat-lunak-error-defect-failure-dan-7-prinsip-testing",
-    "url": "https://blog.learnwithriko.my.id/p/01-dasar-pengujian-perangkat-lunak-error-defect-failure-dan-7-prinsip-testing",
-    "excerpt": "01 - Dasar Pengujian Perangkat Lunak: Error, Defect, Failure, dan 7 Prinsip Testing Di artikel ini kamu akan kenalan dengan fondasi pengujian perangkat lunak (s",
+    "title": "06 - Dokumentasi Defect: Worse, Bad, dan Good Bug Report",
+    "permalink": "06-dokumentasi-defect-worse-bad-dan-good-bug-report",
+    "url": "https://blog.learnwithriko.my.id/p/06-dokumentasi-defect-worse-bad-dan-good-bug-report",
+    "excerpt": "06 - Dokumentasi Defect: Worse, Bad, dan Good Bug Report Bug report adalah dokumen resmi berisi bukti (evidence) tentang anomali, error, atau defect pada softwa",
     "cover_image": null,
     "category": "Quality Assurance Manual",
     "language": "id",
-    "published_at": "2026-12-17T04:29:41.826Z",
+    "published_at": "2026-12-17T08:11:00.000Z",
+    "reading_minutes": 4
+  },
+  {
+    "title": "05 - Mengelola Eksekusi Test Case dan Bug Reporting",
+    "permalink": "05-mengelola-eksekusi-test-case-dan-bug-reporting",
+    "url": "https://blog.learnwithriko.my.id/p/05-mengelola-eksekusi-test-case-dan-bug-reporting",
+    "excerpt": "05 - Mengelola Eksekusi Test Case dan Bug Reporting Ini fase ketika test case benar-benar dijalankan dalam Software Testing Lifecycle (STLC). Kamu akan belajar",
+    "cover_image": null,
+    "category": "Quality Assurance Manual",
+    "language": "id",
+    "published_at": "2026-12-17T07:03:00.000Z",
     "reading_minutes": 6
   }
 ]
