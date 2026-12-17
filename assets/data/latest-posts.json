@@ -1,35 +1,35 @@
 [
   {
-    "title": "09 - Akses Blog Dashboard dan Akun Super Admin",
-    "permalink": "09-akses-blog-dashboard-dan-akun-super-admin",
-    "url": "https://blog.learnwithriko.my.id/p/09-akses-blog-dashboard-dan-akun-super-admin",
-    "excerpt": "09 - Akses Blog Dashboard dan Akun Super Admin Sebelumnya: 08 - Update Aplikasi Blog Dashboard di Production. Terkait: 02 - Konfigurasi env dan Menjalankan Apli",
+    "title": "03 - Test Plan: Cara Menyusun Perencanaan dan Strategi Pengujian",
+    "permalink": "03-test-plan-cara-menyusun-perencanaan-dan-strategi-pengujian",
+    "url": "https://blog.learnwithriko.my.id/p/03-test-plan-cara-menyusun-perencanaan-dan-strategi-pengujian",
+    "excerpt": "03 - Test Plan: Cara Menyusun Perencanaan dan Strategi Pengujian Test plan adalah peta jalan tim penguji dan stakeholder (pihak yang berkepentingan). Isinya buk",
     "cover_image": null,
-    "category": "Application",
+    "category": "Uncategorized",
     "language": "id",
-    "published_at": "2026-12-16T08:57:00.000Z",
+    "published_at": "2026-12-17T04:50:02.195Z",
     "reading_minutes": 5
   },
   {
-    "title": "08 - Akses Blog Dashboard dan Akun Super Admin",
-    "permalink": "08-akses-blog-dashboard-dan-akun-super-admin",
-    "url": "https://blog.learnwithriko.my.id/p/08-akses-blog-dashboard-dan-akun-super-admin",
-    "excerpt": "08 - Update Aplikasi di Production Ikuti panduan ini setiap kali ada fitur baru yang sudah kamu git push dari lokal ke GitHub. Hasil akhirnya, server menjalanka",
+    "title": "02 - Tingkatan Testing: Unit, Integration, System, dan Acceptance Test",
+    "permalink": "02-tingkatan-testing-unit-integration-system-dan-acceptance-test",
+    "url": "https://blog.learnwithriko.my.id/p/02-tingkatan-testing-unit-integration-system-dan-acceptance-test",
+    "excerpt": "02 - Tingkatan Testing: Unit, Integration, System, dan Acceptance Test Pengujian tidak dilakukan acak atau sekaligus, tapi bertahap lewat beberapa tingkatan (le",
     "cover_image": null,
-    "category": "Application",
+    "category": "Quality Assurance Manual",
     "language": "id",
-    "published_at": "2026-12-16T08:46:00.000Z",
+    "published_at": "2026-12-17T04:32:15.338Z",
+    "reading_minutes": 5
+  },
+  {
+    "title": "01 - Dasar Pengujian Perangkat Lunak: Error, Defect, Failure, dan 7 Prinsip Testing",
+    "permalink": "01-dasar-pengujian-perangkat-lunak-error-defect-failure-dan-7-prinsip-testing",
+    "url": "https://blog.learnwithriko.my.id/p/01-dasar-pengujian-perangkat-lunak-error-defect-failure-dan-7-prinsip-testing",
+    "excerpt": "01 - Dasar Pengujian Perangkat Lunak: Error, Defect, Failure, dan 7 Prinsip Testing Di artikel ini kamu akan kenalan dengan fondasi pengujian perangkat lunak (s",
+    "cover_image": null,
+    "category": "Quality Assurance Manual",
+    "language": "id",
+    "published_at": "2026-12-17T04:29:41.826Z",
     "reading_minutes": 6
-  },
-  {
-    "title": "07 - Update Aplikasi di Production",
-    "permalink": "update-aplikasi-di-production",
-    "url": "https://blog.learnwithriko.my.id/p/update-aplikasi-di-production",
-    "excerpt": "Dipakai setiap kali ada fitur baru yang sudah di-git push dari lokal ke GitHub. Bila ada masalah: 05 - Troubleshooting Blog Dashboard bagian J. 1. Gambaran alur",
-    "cover_image": null,
-    "category": "Application",
-    "language": "id",
-    "published_at": "2026-12-16T08:44:00.000Z",
-    "reading_minutes": 5
   }
 ]
