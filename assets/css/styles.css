@@ -201,6 +201,10 @@ figcaption { padding-top: var(--space-sm); font-size: var(--text-xs); color: var
 .experience-dialog-content .entry-detail + .entry-detail { margin-top: var(--space-md); }
 .skills-section { background: var(--color-paper-2); color: var(--color-ink); }
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.skill-tools-trigger { margin-top: var(--space-lg); }
+.tool-groups { display: grid; gap: var(--space-md); }
+.tool-groups .skill-card h3 { margin-bottom: var(--space-sm); font-size: var(--text-lg); }
+.tool-groups .description-list { margin: 0; }
 .skill-card { padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--card-shadow); }
 .detail-card { position: relative; min-width: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--card-shadow); cursor: pointer; transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .detail-card:hover, .detail-card:focus-within { transform: translateY(-4px); border-color: var(--color-accent); box-shadow: 0 16px 36px var(--glow); }

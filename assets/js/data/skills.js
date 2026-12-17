@@ -606,6 +606,14 @@
   "skillDialogTitle": {
     "id": "Detail keahlian",
     "en": "Skill details"
+  },
+  "viewTools": {
+    "id": "Lihat Daftar IT Tools ({count})",
+    "en": "View IT Tools List ({count})"
+  },
+  "toolsTitle": {
+    "id": "IT Tools",
+    "en": "IT Tools"
   }
 });
 })();

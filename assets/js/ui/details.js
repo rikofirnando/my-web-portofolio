@@ -7,6 +7,52 @@ window.createDetailDialogs = ({ data, t, label, escape, icon, $, credentialBody,
   let contentDialog;
   let contentOpener;
   let activeDetail = '';
+  const isTool = item => item.type === 'tool' || (item.type !== 'skill' && Boolean(item.toolGroup));
+  function toolDialogContent() {
+    const panel = document.createElement('div');
+    panel.className = 'experience-dialog-panel';
+    const header = document.createElement('header');
+    header.className = 'experience-dialog-header';
+    const heading = document.createElement('h2');
+    heading.id = 'content-dialog-heading';
+    heading.textContent = label('toolsTitle');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'icon-button';
+    close.dataset.contentClose = '';
+    close.setAttribute('aria-label', label('detailClose'));
+    close.textContent = '×';
+    header.append(heading, close);
+    const body = document.createElement('div');
+    body.className = 'experience-dialog-content content-dialog-body tool-groups';
+    const tools = data.skills.filter(isTool);
+    if (!tools.length) {
+      const empty = document.createElement('p');
+      empty.textContent = label('learningEmpty');
+      body.append(empty);
+    }
+    for (const item of tools) {
+      const card = document.createElement('article');
+      card.className = 'skill-card';
+      const title = document.createElement('h3');
+      title.textContent = t(item.title);
+      const list = document.createElement('ul');
+      list.className = 'description-list';
+      for (const point of skillItems(item)) {
+        const entry = document.createElement('li');
+        entry.textContent = point;
+        list.append(entry);
+      }
+      card.append(title, list);
+      body.append(card);
+    }
+    panel.append(header, body);
+    return panel;
+  }
+  function updateContentDialog() {
+    if (activeDetail === 'tools') contentDialog.replaceChildren(toolDialogContent());
+    else contentDialog.innerHTML = contentDialogMarkup(activeDetail);
+  }
   function experienceDialogMarkup(item) {
     return `<div class="experience-dialog-panel"><header class="experience-dialog-header"><h2 id="experience-dialog-heading">${escape(label('experienceDialogTitle'))}</h2><button type="button" class="icon-button" data-experience-close aria-label="${escape(label('experienceClose'))}">${icon('close')}</button></header><div class="experience-dialog-content"><h3>${escape(t(item.role))}</h3><p class="organization">${escape(item.company)}</p><p class="meta">${escape(t(item.period))}</p>${textBlock(item.description)}<div class="experience-details">${detailList(label('responsibilities'), item.responsibilities)}${detailList(label('contributions'), item.contributions)}</div></div></div>`;
   }
@@ -88,10 +134,18 @@ window.createDetailDialogs = ({ data, t, label, escape, icon, $, credentialBody,
           event.stopPropagation();
           contentDialog.close();
         }
+        if (activeDetail === 'tools' && event.key === 'Tab') {
+          const focusables = [...contentDialog.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+          const first = focusables[0];
+          const last = focusables.at(-1);
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
       });
       contentDialog.addEventListener('cancel', event => { event.preventDefault(); contentDialog.close(); });
       contentDialog.addEventListener('close', () => {
         document.body.classList.remove('content-modal-open');
+        contentOpener?.setAttribute('aria-expanded', 'false');
         if (contentOpener?.isConnected) contentOpener.focus({ preventScroll: true });
         activeDetail = '';
       });
@@ -99,7 +153,8 @@ window.createDetailDialogs = ({ data, t, label, escape, icon, $, credentialBody,
     }
     if (contentDialog.open && activeDetail) {
       contentOpener = $(`[data-detail-open="${activeDetail}"]`);
-      contentDialog.innerHTML = contentDialogMarkup(activeDetail);
+      updateContentDialog();
+      if (activeDetail === 'tools') contentOpener?.setAttribute('aria-expanded', 'true');
       $('[data-content-close]', contentDialog).focus({ preventScroll: true });
     }
   }
@@ -107,8 +162,9 @@ window.createDetailDialogs = ({ data, t, label, escape, icon, $, credentialBody,
     if (!contentDialog) return;
     activeDetail = trigger.dataset.detailOpen;
     contentOpener = trigger;
-    contentDialog.innerHTML = contentDialogMarkup(activeDetail);
+    updateContentDialog();
     contentDialog.showModal();
+    if (activeDetail === 'tools') trigger.setAttribute('aria-expanded', 'true');
     document.body.classList.add('content-modal-open');
     $('[data-content-close]', contentDialog).focus({ preventScroll: true });
   }

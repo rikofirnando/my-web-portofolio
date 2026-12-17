@@ -6,7 +6,7 @@
     education: { title: 'Pendidikan', keys: ['education', 'educationUi'], groups: ['education'], labels: ['imageFallback'] },
     experience: { title: 'Pengalaman', keys: ['experience', 'careerTimeline'], groups: ['experience'], labels: ['responsibilities', 'contributions', 'careerTimelineTitle', 'experienceDialogTitle', 'experienceClose'] },
     careerTimeline: { title: 'Career Timeline', groups: ['careerTimeline'] },
-    skills: { title: 'Keahlian & Tools', keys: ['skills'], groups: ['skills'], labels: ['skillDialogTitle'] },
+    skills: { title: 'Keahlian & Tools', keys: ['skills'], groups: ['skills'], labels: ['skillDialogTitle', 'viewTools', 'toolsTitle'] },
     training: { title: 'Pelatihan & Sertifikasi', keys: ['training', 'certifications', 'courses', 'workshops'], groups: ['training', 'certifications', 'courses', 'workshops'], labels: ['trainingDialogTitle', 'materials', 'technology', 'certifications', 'viewCertificate', 'courses', 'workshops', 'viewCourses', 'viewWorkshops', 'learningEmpty', 'modeOnline', 'modeOffline', 'modeHybrid'] },
     projects: { title: 'Proyek', keys: ['projects', 'previews'], groups: ['projects', 'previews'], labels: ['projectIntro', 'context', 'goal', 'contribution', 'result', 'role', 'details', 'closeDetails', 'demo', 'repository', 'documentation', 'sampleProject'] },
     gallery: { title: 'Galeri', keys: ['gallery'], groups: ['gallery'], labels: ['galleryTitle', 'galleryViewAll', 'galleryClose', 'galleryPhoto', 'galleryPrevious', 'galleryNext', 'galleryPreview', 'galleryIntro', 'galleryEmpty', 'galleryImageFallback'] },
@@ -26,6 +26,10 @@
     viewWorkshops: { id: 'Lihat Daftar Workshop ({count})', en: 'View Workshops ({count})' },
     learningEmpty: { id: 'Daftar ini masih kosong.', en: 'This list is empty.' },
     ...Object.fromEntries(learningModes.map(mode => [`mode${mode}`, bilingual(mode)]))
+  };
+  const toolLabels = {
+    viewTools: { id: 'Lihat Daftar IT Tools ({count})', en: 'View IT Tools List ({count})' },
+    toolsTitle: { id: 'IT Tools', en: 'IT Tools' }
   };
   function newItem(group) {
     const id = `item-${crypto.randomUUID().slice(0, 8)}`;
@@ -70,7 +74,7 @@
       data.training = data.training.filter(item => !isWorkshop(item));
     }
     if (data.ui && typeof data.ui === 'object') {
-      for (const [key, value] of Object.entries(learningLabels)) if (!Object.hasOwn(data.ui, key)) data.ui[key] = clone(value);
+      for (const [key, value] of Object.entries({ ...learningLabels, ...toolLabels })) if (!Object.hasOwn(data.ui, key)) data.ui[key] = clone(value);
     }
     return data;
   }
@@ -117,7 +121,7 @@
     for (const item of data.projects) if (!Object.hasOwn(data.previews, item.art)) throw Error('Jenis preview proyek tidak tersedia.');
     const stringList = value => Array.isArray(value) && value.every(item => typeof item === 'string');
     const localized = (value, list = false) => value && typeof value === 'object' && ['id','en'].every(lang => list ? stringList(value[lang]) : typeof value[lang] === 'string');
-    for (const key of Object.keys(learningLabels)) if (!localized(data.ui[key])) throw Error(`Teks antarmuka ${key} harus tersedia dalam ID dan EN.`);
+    for (const key of Object.keys({ ...learningLabels, ...toolLabels })) if (!localized(data.ui[key])) throw Error(`Teks antarmuka ${key} harus tersedia dalam ID dan EN.`);
     for (const [group, fields] of [['experience',['responsibilities','contributions']],['skills',['items']],['training',['materials']],['workshops',['materials']],['certifications',['items']]]) for (const item of data[group]) for (const key of fields) if (item[key] !== undefined && !localized(item[key],true)) throw Error(`${group}: ${key} harus berupa daftar ID dan EN.`);
     for (const item of data.education) if (item.photos !== undefined && !Array.isArray(item.photos)) throw Error('Daftar foto pendidikan tidak valid.');
     if (!localized(data.ui.nav,true) || data.ui.nav.id.length!==8 || data.ui.nav.en.length!==8 || !localized(data.ui.sections,true) || data.ui.sections.id.length!==7 || data.ui.sections.en.length!==7) throw Error('Navigasi harus berisi 8 label dan section 7 label untuk kedua bahasa.');

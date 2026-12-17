@@ -90,7 +90,17 @@
     if (path[0] === 'skills') {
       const item = state.data.skills[path[1]];
       if (path[2] === 'items') item.items ??= { id: [], en: [] };
-      item.type = state.skillTab;
+      if (path[2] === 'toolGroup') {
+        item.toolGroup = value;
+        item.type = value ? 'tool' : 'skill';
+        state.skillTab = item.type;
+        state.index = mapSkillsTools(state.data.skills)[item.type].indexOf(path[1]);
+        markDirty();
+        renderSkillTabs();
+        renderList();
+        renderEditor();
+        return;
+      }
     }
     if (path[0] === 'gallery' && path[2] === 'category' && path.length === 4) state.data.gallery[path[1]].category ??= M.bilingual();
     const parent = at(path.slice(0, -1)); parent[path.at(-1)] = value;
@@ -663,7 +673,7 @@
     }
     const fields = element('div', undefined, 'object-fields');
     const entries = path[0] === 'skills' && path.length === 2
-      ? [['title', value.title], ['items', value.items ?? { id: [], en: [] }], ['toolGroup', Boolean(value.toolGroup)]]
+      ? [['title', value.title], ['items', value.items ?? { id: [], en: [] }], ['toolGroup', value.type === 'tool' || (value.type !== 'skill' && Boolean(value.toolGroup))]]
       : Object.entries(value || {});
     if (path[0] === 'gallery' && path.length === 2 && !Object.hasOwn(value, 'category')) entries.push(['category', M.bilingual()]);
     for (const [child, item] of entries) {
@@ -676,7 +686,7 @@
         : path[0] === 'careerTimeline' ? { company: 'Perusahaan / institusi' }
         : path[0] === 'skills' ? {
           items: state.skillTab === 'tool' ? 'Daftar alat' : 'Rincian keahlian',
-          toolGroup: 'Pisahkan poin berdasarkan koma atau titik koma di situs utama'
+          toolGroup: 'Masukkan ke IT Tools (matikan untuk memindah ke Keahlian)'
         } : {};
       const caption = captions[child] || label(child);
       fields.append(fieldEditor(item, [...path, child], caption));
@@ -775,7 +785,9 @@
     const values = activeCollection(); const list = $('#item-list');
     const scrollTop = list.scrollTop;
     list.replaceChildren();
-    $('#add-item').hidden = !Array.isArray(values); $('#item-count').textContent = Array.isArray(values) ? `${values.length} item` : 'Pengaturan';
+    $('#add-item').hidden = !Array.isArray(values); $('#item-count').textContent = Array.isArray(values)
+      ? state.group === 'skills' ? `${values.filter(item => !item.hidden).length} aktif / ${values.length} item` : `${values.length} item`
+      : 'Pengaturan';
     const skills = state.group === 'skills';
     const typeLabel = state.skillTab === 'tool' ? 'kelompok alat' : 'keahlian';
     $('#add-item').textContent = skills ? `+ Tambah ${typeLabel}` : '+ Tambah';
