@@ -46,7 +46,7 @@ window.createPortfolioRenderer = ({ data, t, label, escape, safeUrl, icon, platf
     return `<ul class="detail-card-preview">${points.slice(0, 2).map(point => `<li>${escape(point)}</li>`).join('')}</ul>`;
   }
   const gallery = window.createPortfolioGallery?.({ data, t, label, escape, safeUrl, icon });
-  const educationPhotos = window.createEducationPhotos?.({ data, t, escape, safeUrl, icon });
+  const educationPhotos = window.createEducationPhotos?.({ data, t, escape, safeUrl, icon, staticFallback });
   function navMarkup() { return navigationSections.map((id, i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${escape(id === 'galeri' ? label('galleryTitle') : t(data.ui.nav)[sections.indexOf(id)])}</a>`).join('') + '<a href="https://blog.learnwithriko.my.id">Blog</a>'; }
   function heading(index) { return `<div class="section-heading"><span class="section-number" aria-hidden="true">${String(index).padStart(2, '0')}</span><h2 id="heading-${sections[index]}">${escape(t(data.ui.sections)[index - 1])}</h2></div>`; }
   // Use the CMS order and keep the full collections available to the dialogs and timeline.

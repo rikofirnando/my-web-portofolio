@@ -56,7 +56,7 @@
   let archiveShowAll = false;
   const sectionId = id => id === 'experience' ? 'pengalaman' : id === 'training' ? 'pelatihan' : id;
   const progress = $('#reading-progress');
-  const visitorStats = window.createVisitorStats?.(data.site.url);
+  window.createVisitorStats?.(data.site.url);
   const latestPosts = window.createLatestPosts?.();
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let toastTimer;
@@ -150,7 +150,6 @@
     $('#copyright').textContent = `© ${new Date().getFullYear()} ${data.profile.name}`;
     $('#footer-location').textContent = t(data.profile.footer);
     $('#footer-back').innerHTML = `${escape(label(isError ? 'home' : 'back'))}${icon('up')}`;
-    visitorStats?.render(language);
     document.title = isError ? `${label('errorPageTitle')} / ${data.profile.name}` : t(data.site.title);
     $('meta[name="description"]').content = isError ? label('errorDescription') : t(data.site.description);
     $('meta[property="og:title"]').content = document.title;

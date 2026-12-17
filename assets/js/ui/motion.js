@@ -1,4 +1,4 @@
-/* Existing reveal, spotlight, tilt and magnetic motion, including reduced-motion support. */
+/* Scroll reveal and the existing decorative spotlight and portrait tilt. */
 'use strict';
 window.createPortfolioMotion = ({ $$ }) => {
   let motionCleanup = () => {};
@@ -13,56 +13,49 @@ window.createPortfolioMotion = ({ $$ }) => {
     let observer;
     const changed = new Set();
     const reset = node => {
-      ['--mx', '--my', '--rx', '--ry', '--px', '--py', '--shadow-x', '--shadow-y', '--spot-x', '--spot-y', '--spot-opacity'].forEach(key => node.style.removeProperty(key));
+      ['--rx', '--ry', '--px', '--py', '--shadow-x', '--shadow-y', '--spot-x', '--spot-y', '--spot-opacity'].forEach(key => node.style.removeProperty(key));
     };
-    const reveal = $$('.section, .about-item, .entry, .skill-card, .project-card');
+    let reveal = [];
     if (!motionQuery.matches && 'IntersectionObserver' in window) {
+      const fold = document.documentElement.clientHeight;
+      reveal = $$('.about-item, .education-entry, .experience-card, .skill-detail-card, .project-card')
+        .filter(node => node.getBoundingClientRect().top >= fold);
       observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
-      }), { threshold: 0.06 });
-      reveal.forEach((node, index) => {
-        // Focus/hash navigation must never land on invisible content.
+      }));
+      reveal.forEach(node => {
         node.classList.add('reveal');
-        node.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
         observer.observe(node);
       });
     }
     function showAll() {
       observer?.disconnect();
-      reveal.forEach(node => node.classList.add('is-revealed'));
+      reveal.forEach(node => node.classList.remove('reveal', 'is-revealed'));
       changed.forEach(reset);
     }
     motionQuery.addEventListener('change', showAll, options);
     document.addEventListener('focusin', event => {
-      for (let node = event.target; node; node = node.parentElement) {
-        if (node.classList.contains('reveal')) node.classList.add('is-revealed');
-      }
+      const node = event.target.closest('.reveal');
+      if (!node) return;
+      observer?.unobserve(node);
+      node.classList.remove('reveal', 'is-revealed');
     }, options);
-    const magneticSelector = '.hero-actions .primary, .language-switch button, .theme-toggle, .contact-link';
-    const surfaceSelector = '.hero, .about-item, .skill-card, .project-card, .portrait-frame';
+    const surfaceSelector = '.hero, .about-item, .skill-card, .portrait-frame';
     function paint() {
       frame = 0;
       if (!pending || motionQuery.matches || !finePointer.matches) return;
       const { target, x, y } = pending;
-      const magnetic = target.closest(magneticSelector);
       const surface = target.closest(surfaceSelector);
-      const active = new Set([magnetic, surface].filter(Boolean));
-      changed.forEach(node => { if (!active.has(node)) { reset(node); changed.delete(node); } });
-      if (magnetic) {
-        const rect = magnetic.getBoundingClientRect();
-        magnetic.style.setProperty('--mx', `${(x - rect.left - rect.width / 2) * .16}px`);
-        magnetic.style.setProperty('--my', `${(y - rect.top - rect.height / 2) * .16}px`);
-        changed.add(magnetic);
-      }
+      changed.forEach(node => { if (node !== surface) { reset(node); changed.delete(node); } });
       if (surface) {
         const rect = surface.getBoundingClientRect();
         const px = x - rect.left, py = y - rect.top;
         surface.style.setProperty('--spot-x', `${px}px`);
         surface.style.setProperty('--spot-y', `${py}px`);
         surface.style.setProperty('--spot-opacity', '1');
-        if (surface.matches('.project-card, .portrait-frame')) {
+        if (surface.matches('.portrait-frame')) {
           surface.style.setProperty('--px', `${(px / rect.width - .5) * 4}px`);
           surface.style.setProperty('--py', `${(py / rect.height - .5) * 4}px`);
           surface.style.setProperty('--rx', `${-(py / rect.height - .5) * 7}deg`);
@@ -86,8 +79,7 @@ window.createPortfolioMotion = ({ $$ }) => {
     motionCleanup = () => {
       controller.abort();
       cancelAnimationFrame(frame);
-      observer?.disconnect();
-      changed.forEach(reset);
+      showAll();
     };
   }
 

@@ -33,7 +33,7 @@ for (const name of publicPages) {
   for (const tag of html.matchAll(/<script\b[^>]*src=[^>]*>/g)) assert(/\bdefer\b/.test(tag[0]), `${name}: script without defer`);
   assert.equal((html.match(/href="\/?assets\/css\//g) || []).length, styles.length, `${name}: duplicate styles`);
   for (const file of ['assets/js/theme-init.js', ...pageScripts, ...styles]) assert(html.includes(`"${error ? '/' : ''}${file}"`), `${name}: missing ${file}`);
-  for (const id of ['visitor-stats', 'reading-progress', 'latest-posts']) assert.equal(html.includes(`id="${id}"`), home);
+  for (const id of ['reading-progress', 'latest-posts']) assert.equal(html.includes(`id="${id}"`), home);
   for (const match of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
     if (/^(?:https:|data:)/.test(match[1])) continue;
     assert(fs.existsSync(path.join(root, match[1])), `${name}: missing asset ${match[1]}`);
@@ -57,7 +57,7 @@ assert(read('robots.txt').includes('Disallow: /admin/'));
 assert(read('sitemap.xml').includes('https://learnwithriko.my.id/'));
 assert(read('admin/index.html').includes('noindex, nofollow'));
 assert(read('admin/index.html').includes(escape(getPolicy(schema))));
-assert(!/stats4u|reading-progress|visitor-stats/.test(read('admin/index.html')));
+assert(!/stats4u|reading-progress/.test(read('admin/index.html')));
 assert(read('index.html').includes('id="person-schema"'));
 assert(JSON.parse(read('index.html').match(/id="person-schema">([\s\S]*?)<\/script>/)[1])['@type']==='Person');
 for(const file of adminFiles) assert(fs.existsSync(path.join(root,'dist',file)),`Missing public CMS file: ${file}`);

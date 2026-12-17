@@ -1,6 +1,6 @@
 /* Education photos are independent from the portfolio gallery. */
 'use strict';
-window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
+window.createEducationPhotos = ({ data, t, escape, safeUrl, icon, staticFallback }) => {
   let collection;
   let lightbox;
   let opener;
@@ -17,10 +17,13 @@ window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
   const collectionPhotos = () => allPhotos().filter(photo => photo.key.startsWith(`${activeInstitution}-`));
   const caption = photo => typeof t(photo.caption) === 'string' ? t(photo.caption) : '';
   const photoLabel = photo => [ui('photo'), photo.institution, caption(photo)].filter(Boolean).join(' — ');
-  const fallback = (decorative = false) => `<svg viewBox="0 0 640 400"${decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${escape(ui('unavailable'))}"`}><rect x="1" y="1" width="638" height="398" rx="16"/><path d="m130 285 125-140 105 115 65-65 85 90H130Z"/><circle cx="435" cy="105" r="30"/></svg>`;
+  const monogram = institution => institution.match(/\((\p{Lu}{2,6})\)\s*$/u)?.[1]
+    || (institution.match(/\p{L}[\p{L}\p{M}]*/gu) || []).slice(0, 3).map(word => [...word][0]).join('').toUpperCase();
   function image(photo, fullSize = false) {
     const src = safeUrl(photo.image, true);
-    return `<span class="education-photo-media">${fallback(Boolean(src))}${src ? `<img src="${escape(src)}" alt="${escape(photoLabel(photo))}"${fullSize ? '' : ' width="640" height="400"'} loading="lazy" decoding="async">` : ''}</span>`;
+    const placeholder = staticFallback && !src
+      ? `<span class="education-photo-placeholder" role="img" aria-label="${escape(ui('unavailable'))}">${escape(monogram(photo.institution))}</span>` : '';
+    return `<span class="education-photo-media" data-education-photo="${photo.key}">${placeholder}${src ? `<img src="${escape(src)}" alt="${escape(photoLabel(photo))}"${fullSize ? '' : ' width="640" height="400"'} loading="lazy" decoding="async">` : ''}</span>`;
   }
   function photoButton(photo, duplicate = false, grid = false) {
     return `<button type="button" class="education-photo-button${grid ? ' education-grid-photo' : ''}" data-education-${grid ? 'enlarge' : 'open'}="${photo.key}" aria-label="${escape([ui('enlarge'), photoLabel(photo)].join(': '))}" aria-haspopup="dialog" aria-controls="education-lightbox"${duplicate ? ' data-education-duplicate aria-hidden="true" tabindex="-1"' : ''} disabled>${image(photo)}</button>`;
@@ -42,21 +45,28 @@ window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
   function closeButton(kind) {
     return `<button type="button" class="icon-button" data-education-close="${kind}" aria-label="${escape(ui('close'))}" autofocus>${icon('close')}</button>`;
   }
+  function showPlaceholder(media) {
+    if (media.querySelector('.education-photo-placeholder')) return;
+    const institutionIndex = Number(media.dataset.educationPhoto.split('-')[0]);
+    const placeholder = document.createElement('span');
+    placeholder.className = 'education-photo-placeholder';
+    placeholder.setAttribute('role', 'img');
+    placeholder.setAttribute('aria-label', ui('unavailable'));
+    placeholder.textContent = monogram(entries()[institutionIndex]?.institution || '');
+    media.replaceChildren(placeholder);
+  }
   function imageFallback(img) {
-    if (!(img instanceof HTMLImageElement) || !img.closest('.education-photo-media')) return;
-    const placeholder = img.parentElement.querySelector('svg');
-    if (placeholder) {
-      placeholder.removeAttribute('aria-hidden');
-      placeholder.setAttribute('role', 'img');
-      placeholder.setAttribute('aria-label', ui('unavailable'));
-    }
-    img.remove();
+    if (img instanceof HTMLImageElement && img.parentElement?.hasAttribute('data-education-photo')) showPlaceholder(img.parentElement);
+  }
+  function refreshMedia(root) {
+    root.querySelectorAll('[data-education-photo]').forEach(media => {
+      const img = media.querySelector('img');
+      if (!img || (img.complete && !img.naturalWidth)) showPlaceholder(media);
+    });
   }
   function refreshImages(root) {
     root.querySelectorAll('.education-photo-button[disabled]').forEach(button => { button.disabled = false; });
-    root.querySelectorAll('.education-photo-media img').forEach(img => {
-      if (img.complete && !img.naturalWidth) imageFallback(img);
-    });
+    refreshMedia(root);
   }
   function syncScrollLock() {
     document.body.classList.toggle('education-photos-modal-open', Boolean(collection?.open || lightbox?.open));
@@ -121,7 +131,9 @@ window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
   }
   function setup() {
     const section = document.getElementById('pendidikan');
-    if (!section || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+    if (!section) return;
+    refreshMedia(section);
+    if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
     sectionController?.abort();
     sectionController = new AbortController();
     if (!collection) {
@@ -180,7 +192,6 @@ window.createEducationPhotos = ({ data, t, escape, safeUrl, icon }) => {
       if (collectionTrigger) openCollection(collectionTrigger);
     }, { signal: sectionController.signal });
     section.querySelectorAll('.education-photo-strip').forEach(strip => window.setupDragSlider?.(strip, '.education-photo-track', '.education-photo-group'));
-    refreshImages(section);
     refreshImages(collection);
   }
   return { markup, setup };

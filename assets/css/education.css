@@ -11,8 +11,16 @@
 .education-photo-button:hover { border-color: var(--color-accent); box-shadow: var(--card-shadow); }
 .education-photo-button:disabled { opacity: 1; cursor: default; }
 .education-photo-media { position: relative; display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-accent); }
-.education-photo-media > svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; }
-.education-photo-media:has(> img) > svg { visibility: hidden; }
+.education-photo-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--color-paper-3);
+  color: var(--color-accent);
+  font: 700 var(--text-title)/1 var(--font-display);
+  letter-spacing: .12em;
+}
 .education-photo-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .education-photo-strip:hover .education-photo-track, .education-photo-strip:focus-within .education-photo-track { animation-play-state: paused; }
 /* Focus returns the original group to view so every original is reachable. */
@@ -41,7 +49,6 @@
 .education-photos-full { display: flex; flex: 1; flex-direction: column; min-height: min-content; padding: var(--space-lg); }
 .education-photos-full .education-photo-media { display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; height: auto; min-height: min(25vh, 8rem); aspect-ratio: auto; contain: size; }
 .education-photos-full .education-photo-media > img { position: static; display: block; flex: none; width: auto; height: auto; max-width: 100%; max-height: min(75vh, 100%); object-fit: contain; margin: 0 auto; }
-.education-photos-full .education-photo-media:has(> img) > svg { display:none; }
 .education-photos-full figcaption { flex-shrink: 0; }
 .education-lightbox-navigation { display: flex; justify-content: space-between; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg); }
 .education-lightbox-navigation .button { min-width: 0; font-size: var(--text-xs); }
