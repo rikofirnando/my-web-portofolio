@@ -14,6 +14,7 @@
   <script defer src="../assets/js/admin-repository.js"></script>
   <script defer src="../assets/js/admin-reorder.js"></script>
   <script defer src="../assets/js/admin/ui.js"></script>
+  <script defer src="../assets/js/admin/skills-tools.js"></script>
   <script defer src="../assets/js/admin.js"></script>
 </head>
 <body>
@@ -42,6 +43,12 @@
       <div class="workspace-main">
         <div class="workspace-heading"><div><p id="connection" class="muted"></p><h1 id="section-title">Konten</h1><p id="section-help" class="muted"></p></div><div class="publish-actions"><span id="dirty-label" role="status">Tersimpan</span><button type="button" id="discard" disabled>Batalkan Perubahan</button><button type="button" id="publish" class="primary" disabled>Simpan & Publish</button></div></div>
         <div class="group-toolbar"><label for="group-select">Kelompok konten</label><select id="group-select"></select></div>
+        <div id="skills-tabs" class="skills-tabs" role="tablist" aria-label="Keahlian &amp; Tools" hidden>
+          <button type="button" id="skill-tab" role="tab" aria-selected="true" aria-controls="skill-panel" data-skill-type="skill">Keahlian</button>
+          <button type="button" id="tool-tab" role="tab" aria-selected="false" aria-controls="tool-panel" data-skill-type="tool" tabindex="-1">IT Tools</button>
+        </div>
+        <div id="skill-panel" class="skills-panel" role="tabpanel" aria-labelledby="skill-tab" tabindex="0" hidden></div>
+        <div id="tool-panel" class="skills-panel" role="tabpanel" aria-labelledby="tool-tab" tabindex="0" hidden></div>
         <div class="editor-layout">
           <section class="collection-pane" aria-label="Daftar item">
             <div class="collection-toolbar"><strong id="item-count"></strong><button type="button" id="add-item" class="soft">+ Tambah</button></div>

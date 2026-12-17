@@ -49,6 +49,13 @@ fieldset { min-width:0; }
 .group-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px var(--gap); margin-bottom:var(--gap); }
 .group-toolbar label { color:var(--muted); font-size:13px; font-weight:600; }
 .group-toolbar .dropdown { width:min(100%,18rem); }
+.skills-tabs { display:flex; gap:4px; margin-bottom:var(--gap); border-bottom:1px solid var(--rule); }
+.skills-tabs button { border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--muted); }
+.skills-tabs button:hover { background:var(--wash); }
+.skills-tabs [aria-selected="true"] { border-bottom-color:currentColor; color:var(--accent); font-weight:700; }
+.skills-tabs button:focus-visible { outline-offset:-3px; }
+.skills-panel #item-list { gap:6px; }
+.skills-panel .collection-row { border:1px solid var(--rule); border-radius:6px; }
 
 .editor-layout { display:grid; grid-template-columns:clamp(292px,24vw,360px) minmax(0,1fr); align-items:start; gap:var(--gap); }
 .collection-pane,.editor-pane { min-width:0; border:1px solid var(--rule); border-radius:10px; background:var(--card); }
