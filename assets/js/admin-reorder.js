@@ -46,7 +46,7 @@ window.setupAdminReordering = (list, move) => {
 
   list.addEventListener('pointerdown', event => {
     const handle = event.target.closest('.drag-handle');
-    if (drag || !handle || !event.isPrimary || event.button !== 0) return;
+    if (drag || !handle || handle.disabled || !event.isPrimary || event.button !== 0) return;
     const row = handle.closest('.collection-row');
     drag = { row, pointer: event.pointerId, from: Number(row.dataset.index), startY: event.clientY, y: event.clientY };
     handle.setPointerCapture(event.pointerId);
@@ -69,13 +69,13 @@ window.setupAdminReordering = (list, move) => {
 };
 
 window.setupGalleryQueueReordering = (queue, move) => {
-  const cards = [...queue.querySelectorAll('.gallery-queue-card')];
+  const cards = [...queue.querySelectorAll('.draft-card')];
   let drag;
   let frame;
 
   function markTarget() {
     const hit = document.elementFromPoint(drag.x, drag.y);
-    const card = hit?.closest('.gallery-queue-card');
+    const card = hit?.closest('.draft-card');
     const target = cards.includes(card) && card !== drag.card ? card : null;
     if (target === drag.target) return;
     drag.target?.classList.remove('queue-drop-target');
@@ -104,11 +104,11 @@ window.setupGalleryQueueReordering = (queue, move) => {
   }
 
   queue.addEventListener('pointerdown', event => {
-    const preview = event.target.closest('.media-preview');
-    if (drag || !preview || cards.length < 2 || !event.isPrimary || event.button !== 0) return;
-    const card = preview.closest('.gallery-queue-card');
+    const handle = event.target.closest('.queue-grip');
+    if (drag || !handle || cards.length < 2 || !event.isPrimary || event.button !== 0) return;
+    const card = handle.closest('.draft-card');
     drag = { card, pointer: event.pointerId, startX: event.clientX, startY: event.clientY };
-    preview.setPointerCapture(event.pointerId);
+    handle.setPointerCapture(event.pointerId);
   });
   queue.addEventListener('pointermove', event => {
     if (drag?.pointer !== event.pointerId) return;

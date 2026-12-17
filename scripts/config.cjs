@@ -15,10 +15,10 @@ const headers = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 function getPolicy(schema = '', visitors = false, blog = false) {
-  let policy = visitors ? csp.replace("connect-src 'self' blob: https://api.github.com", "connect-src 'self' blob: https://api.github.com https://www.stats4u.net https://api.counterapi.dev https://ipwho.is https://ipapi.co https://freeipapi.com") : csp;
+  let policy = visitors ? csp.replace("connect-src 'self' blob: https://api.github.com", "connect-src 'self' blob: https://api.github.com https://www.stats4u.net") : csp;
   if (blog) policy = policy.replace('img-src ', `img-src ${blogOrigin} `).replace('connect-src ', `connect-src ${blogOrigin} `);
   return schema ? policy.replace("script-src 'self'", `script-src 'self' 'sha256-${require('node:crypto').createHash('sha256').update(schema).digest('base64')}'`) : policy;
 }
 const getHeaders = (schema = '') => ({ ...headers, 'Content-Security-Policy': `${getPolicy(schema, true, true)}; frame-ancestors 'none'` });
-const adminFiles = ['admin/index.html', 'assets/css/admin.css', 'assets/js/admin/ui.js', 'assets/js/admin/skills-tools.js', 'assets/js/admin.js', 'assets/js/admin-reorder.js', 'assets/js/admin-repository.js', 'assets/js/content-model.js', 'assets/js/data/content.json'];
+const adminFiles = ['admin/index.html', 'assets/css/admin.css', 'assets/js/admin/ui.js', 'assets/js/admin/search.js', 'assets/js/admin/media.js', 'assets/js/admin/skills-tools.js', 'assets/js/admin.js', 'assets/js/admin-reorder.js', 'assets/js/admin-repository.js', 'assets/js/content-model.js', 'assets/js/data/content.json'];
 module.exports = { dataScripts, scripts, homeScripts, archivePages, publicPages, styles, csp, headers, getPolicy, getHeaders, adminFiles };

@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const UI = window.StudioUI;
+  const Search = window.StudioSearch;
+  const Media = window.StudioMedia;
   const { mapSkillsTools, moveSkillItem } = window.StudioSkillsTools;
   const M = window.PortfolioContentModel;
   const R = window.PortfolioCMSRepository;
@@ -9,8 +11,8 @@
   const clearSession = () => { try { sessionStorage.removeItem(R.TOKEN_KEY); } catch { /* Local mode also works when session storage is blocked. */ } };
   let connecting=false;
   function loginBusy(value) { connecting=value;$('#auth-fields').disabled=value;$('#local-open').disabled=value||!window.showDirectoryPicker; }
-  const state = { adapter: null, data: null, saved: null, section: 'about', group: 'profile', skillTab: 'skill', index: 0, dirty: false, busy: false, pending: new Map(), urls: new Set(), generation: 0, mode: '' };
-  const names = { profile:'Profil / Hero', about:'Tentang Saya', site:'SEO & Situs', education:'Pendidikan', experience:'Pengalaman', skills:'Keahlian / IT Tools', training:'Pelatihan', certifications:'Sertifikasi', projects:'Proyek', previews:'Ilustrasi pratinjau', gallery:'Galeri', contacts:'Kontak', ui:'Teks Antarmuka', educationUi:'Teks Pendidikan', name:'Nama', fullName:'Nama lengkap & gelar', academicName:'Nama & gelar akademik', credentials:'Gelar non-akademik', initials:'Inisial', role:'Jabatan / Peran', company:'Perusahaan', institution:'Institusi', degree:'Gelar / Jenjang', major:'Jurusan', period:'Periode bulan–tahun', start:'Tanggal mulai / Urutan', description:'Deskripsi', responsibilities:'Tanggung jawab', contributions:'Kontribusi', title:'Judul / Kategori', text:'Isi', items:'Daftar poin', toolGroup:'Kategori IT Tools', provider:'Penyelenggara', materials:'Materi', tags:'Teknologi / Tag', summary:'Ringkasan', imageAlt:'Teks alternatif gambar', image:'Gambar', photo:'Foto profil', photoAlt:'Teks alternatif foto', photoCaption:'Keterangan foto', photoGallery:'Aktifkan dokumentasi foto', photos:'Foto dokumentasi', featured:'Tampilkan di slider', caption:'Keterangan foto', links:'Tautan', demo:'Demo', repository:'Repositori', documentation:'Dokumentasi', caseStudy:'Studi kasus', context:'Konteks', goal:'Tujuan', contribution:'Kontribusi pribadi', result:'Hasil', url:'URL', label:'Nama tautan', enabled:'Tautan aktif', bio:'Ringkasan Hero', location:'Domisili', footer:'Teks footer', email:'Email publik', languages:'Bahasa', id:'ID unik', art:'Jenis ilustrasi pratinjau' };
+  const state = { adapter: null, data: null, saved: null, section: 'about', group: 'profile', skillTab: 'skill', index: 0, dirty: false, busy: false, pending: new Map(), generation: 0, mode: '' };
+  const names = { profile:'Profil / Hero', about:'Tentang Saya', site:'SEO & Situs', education:'Pendidikan', experience:'Pengalaman', skills:'Keahlian / IT Tools', training:'Pelatihan', certifications:'Sertifikasi', projects:'Proyek', previews:'Ilustrasi pratinjau', gallery:'Galeri', contacts:'Kontak', ui:'Teks Antarmuka', educationUi:'Teks Pendidikan', name:'Nama', fullName:'Nama lengkap & gelar', academicName:'Nama & gelar akademik', credentials:'Gelar non-akademik', initials:'Inisial', role:'Jabatan / Peran', company:'Perusahaan', institution:'Institusi', degree:'Gelar / Jenjang', major:'Jurusan', period:'Periode bulan–tahun', start:'Tanggal mulai / Urutan', description:'Deskripsi', responsibilities:'Tanggung jawab', contributions:'Kontribusi', title:'Judul / Kategori', category:'Kategori', text:'Isi', items:'Daftar poin', toolGroup:'Kategori IT Tools', provider:'Penyelenggara', materials:'Materi', tags:'Teknologi / Tag', summary:'Ringkasan', imageAlt:'Teks alternatif gambar', image:'Gambar', photo:'Foto profil', photoAlt:'Teks alternatif foto', photoCaption:'Keterangan foto', photoGallery:'Aktifkan dokumentasi foto', photos:'Foto dokumentasi', featured:'Tampilkan di slider', caption:'Keterangan foto', links:'Tautan', demo:'Demo', repository:'Repositori', documentation:'Dokumentasi', caseStudy:'Studi kasus', context:'Konteks', goal:'Tujuan', contribution:'Kontribusi pribadi', result:'Hasil', url:'URL', label:'Nama tautan', enabled:'Tautan aktif', bio:'Ringkasan Hero', location:'Domisili', footer:'Teks footer', email:'Email publik', languages:'Bahasa', id:'ID unik', art:'Jenis ilustrasi pratinjau' };
   const label = key => names[key] || key;
   Object.assign(names, { careerTimeline: 'Career Timeline', experienceId: 'Buka detail pengalaman', certificateUrl: 'Tautan sertifikat (HTTPS, opsional)', courses: 'Kursus', workshops: 'Lokakarya', mode: 'Mode belajar', platform: 'Platform / Penyelenggara' });
   Object.assign(names, {
@@ -42,9 +44,15 @@
   const skillTabs = $('#skills-tabs');
   const skillTabButtons = [...skillTabs.querySelectorAll('[role="tab"]')];
   const editorLayout = $('.editor-layout');
-  const galleryQueue = new Map();
-  const galleryTitlePrefixes = { id: 'Dokumentasi', en: 'Documentation' };
-  const galleryTitleLanguages = Object.keys(galleryTitlePrefixes);
+  const queries = new Map();
+  const searchInput = $('#search-items');
+  const searchKey = () => state.group === 'skills' ? state.skillTab : state.group;
+  const query = () => Search.normalize(queries.get(searchKey()));
+  const interfaceGroup = () => ['ui', 'educationUi'].includes(state.group);
+  let searchTimer;
+  let itemRefresh;
+  let editorReveal = () => {};
+  const visibleRows = values => values.flatMap((item, index) => Search.matches(item, query()) ? [{ item, index }] : []);
   const learningFields = {
     training: ['title', 'period', 'description', 'materials'],
     certifications: ['title', 'items'],
@@ -84,8 +92,8 @@
       if (path[2] === 'items') item.items ??= { id: [], en: [] };
       item.type = state.skillTab;
     }
+    if (path[0] === 'gallery' && path[2] === 'category' && path.length === 4) state.data.gallery[path[1]].category ??= M.bilingual();
     const parent = at(path.slice(0, -1)); parent[path.at(-1)] = value;
-    if (path[0] === 'gallery' && path[2] === 'title') galleryQueue.get(state.data.gallery[path[1]])?.add(path[3]);
     if (path.join('.') === 'profile.email') { const email = state.data.contacts.find(item => item.id === 'email'); if (email) email.url = `mailto:${value}`; }
     if (path[0] === 'contacts' && path.at(-1) === 'url' && state.data.contacts[path[1]]?.id === 'email' && value.startsWith('mailto:')) state.data.profile.email = value.slice(7);
     markDirty();
@@ -94,26 +102,32 @@
     const row = Number.isInteger(index) ? $(`#item-list [data-index="${index}"]`) : null;
     if (row) {
       const title = itemTitle(state.data[state.group][path[1]], index);
-      row.querySelector('.item-button').textContent = title;
+      Search.highlight(row.querySelector('.item-button'), title, query());
       row.querySelector('.item-select').setAttribute('aria-label', `Pilih ${title}`);
       row.querySelector('.drag-handle').setAttribute('aria-label', `Geser ${title}`);
-      row.querySelector('.visibility-toggle')?.setAttribute('aria-label', `Sembunyikan ${title}`);
+      const visibility = row.querySelector('.visibility-toggle');
+      if (visibility) visibility.setAttribute('aria-label', `${visibility.title}: ${title}`);
       if (index === state.index) $('#editor-title').textContent = title;
+    }
+    if (query() && !interfaceGroup() && path[0] === state.group) {
+      clearTimeout(itemRefresh);
+      const key = searchKey();
+      itemRefresh = setTimeout(() => { if (state.data && key === searchKey()) renderList(); }, 180);
     }
   }
   function controls() {
     $('#dirty-label').textContent = state.dirty ? `${state.pending.size ? state.pending.size + ' aset · ' : ''}Perubahan belum diterbitkan` : 'Tersimpan';
-    $('#publish').disabled = !state.dirty || state.busy;
+    $('#publish').disabled = !state.dirty || state.busy || Boolean(activeBatch);
     $('#discard').disabled = !state.dirty || state.busy;
     $('#workspace').inert = state.busy;
   }
   function markDirty() { state.dirty = true; controls(); }
-  function clearUrls() { state.urls.forEach(url => URL.revokeObjectURL(url)); state.urls.clear(); }
-  function blobUrl(blob) { const url = URL.createObjectURL(blob); state.urls.add(url); return url; }
   function group(title) {
     const fieldset = element('fieldset');
     fieldset.setAttribute('role', 'group');
-    fieldset.append(element('legend', title));
+    const legend = element('legend', title);
+    if (interfaceGroup()) Search.highlight(legend, title, query());
+    fieldset.append(legend);
     return fieldset;
   }
   function moveButtons(index, count, move) {
@@ -142,8 +156,12 @@
     input.autocomplete = 'off';
     if (['id', 'url', 'email', 'certificateUrl'].includes(path.at(-1))) input.spellcheck = false;
     if (list) input.setAttribute('aria-describedby', id + '-hint');
-    input.addEventListener('input', () => edit(path, list ? input.value.split('\n').map(line => line.trim()).filter(Boolean) : input.value));
+    input.addEventListener('input', () => edit(path, list ? input.value.split('\n').map(line => line.trim()).filter(Boolean) : typeof value === 'number' ? Number(input.value) : input.value));
     field.append(caption, input);
+    if (input.type === 'text' && Search.suggestable(path)) {
+      UI.suggest(input, () => Search.suggestions(state.data, path));
+    }
+    if (interfaceGroup()) Search.highlight(caption, title, query());
     if (list) {
       const hint = element('small', 'Satu poin per baris.');
       hint.id = id + '-hint';
@@ -151,91 +169,405 @@
     }
     return field;
   }
-  function safeFilename(value) {
-    return value.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'image';
+  const drafts = new Map();
+  const galleryImages = () => state.data?.gallery;
+  const previewOptions = { pending: state.pending, adapter: () => state.adapter };
+  const previews = Media.createPreviews(previewOptions);
+  const thumbnails = Media.lazyPreviews();
+  const viewer = Media.createViewer($('#image-dialog'), Media.createPreviews(previewOptions));
+  let activeBatch;
+  let autoNumber = true;
+
+  function renumberGallery(force = false) {
+    if (force || autoNumber) Media.renumberGallery(state.data.gallery);
   }
-  async function validateFile(file, pdf = false) {
-    const allowed = pdf ? { 'application/pdf':['pdf'] } : { 'image/jpeg':['jpg','jpeg'], 'image/png':['png'], 'image/webp':['webp'], 'image/heic':['heic'], 'image/heif':['heif'], '':['heic','heif'] };
-    const extension = file.name.split('.').at(-1).toLowerCase();
-    if (!allowed[file.type]?.includes(extension)) throw Error(pdf ? 'CV harus file .pdf dengan MIME application/pdf.' : 'Hanya JPEG, PNG atau WebP dengan ekstensi dan MIME yang sesuai.');
-    if (!file.size || file.size > (pdf ? 10 : 5) * 1024 * 1024) throw Error(`Ukuran file harus lebih dari 0 dan maksimal ${pdf ? 10 : 5} MB.`);
-    const signature = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-    const ascii = (a,b) => new TextDecoder().decode(signature.slice(a,b));
-    const valid = pdf ? ascii(0,5) === '%PDF-' : file.type === 'image/jpeg' ? signature[0] === 255 && signature[1] === 216 && signature[2] === 255 : file.type === 'image/png' ? signature.slice(0,8).join(',') === '137,80,78,71,13,10,26,10' : /^(image\/hei[cf]|)$/.test(file.type) && /hei[cf]/.test(extension) ? ascii(4,8) === 'ftyp' && /^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(ascii(8,12)) : ascii(0,4) === 'RIFF' && ascii(8,12) === 'WEBP';
-    if (!valid) throw Error('Isi file tidak cocok dengan tipe file yang diizinkan.');
+
+  function newGalleryItem(number = Media.nextGalleryNumber(state.data.gallery)) {
+    const item = M.newItem('gallery');
+    Media.galleryTitle(item, number);
+    item.category = M.bilingual();
+    return item;
   }
-  async function compress(file) {
-    await validateFile(file);
-    const heic = /\.hei[cf]$/i.test(file.name);
-    if (heic) {
-      status('Mengonversi HEIC…');
-      // Some browsers can decode HEIC natively. Unsupported browsers fail cleanly.
+
+  function imageEntry(item, key = 'image', fallback = 'Gambar') {
+    const value = item[key];
+    const name = item.title || item.caption || item.name || item.photoCaption;
+    const asset = value?.match(/(?:^|\/)(assets\/images\/(?:profile|projects|education|gallery)\/[^/?#]+\.webp)$/i)?.[1];
+    const draft = drafts.get(asset);
+    return { item, value, asset, name: draft?.name, draft, id: typeof name === 'string' ? name : name?.id || fallback, en: name?.en };
+  }
+
+  function dropDraft(path) {
+    drafts.delete(path);
+    state.pending.delete(path);
+  }
+
+  function pruneDrafts() {
+    const references = M.safeJson(state.data);
+    for (const [path, draft] of drafts) {
+      if (draft.owner && !ownerExists(draft.owner)) dropDraft(path);
+      else if (!draft.owner && !references.includes(path)) dropDraft(path);
     }
-    let bitmap;
-    try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-    catch (error) { if (heic) throw Error('Browser ini belum mendukung konversi HEIC/HEIF. Ubah ke JPEG terlebih dahulu.'); throw error; }
-    try {
-      if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > 40000000) throw Error('Dimensi gambar terlalu besar (maksimal 40 megapiksel).');
-      const scale = Math.min(1, 1600 / bitmap.width);
-      const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-      const context = canvas.getContext('2d'); if (!context) throw Error('Canvas tidak tersedia.'); context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, heic ? 'image/jpeg' : 'image/webp', heic ? .85 : .82));
-      if (!blob || blob.type !== (heic ? 'image/jpeg' : 'image/webp')) throw Error('Browser ini belum dapat menghasilkan WebP. Gunakan Chrome/Edge terbaru.');
-      return blob;
-    } finally { bitmap.close(); }
   }
-  function uploadZone(pdf, receive, multiple = false) {
+
+  function ownerExists(owner) {
+    const data = state.data;
+    return data.profile === owner || data.site === owner || data.projects.includes(owner);
+  }
+
+  function uploadZone(pdf, receive) {
     const zone = element('label', undefined, 'upload-zone');
-    const title = pdf ? 'Upload / Ganti CV aktif' : multiple ? 'Pilih atau tarik beberapa gambar' : 'Pilih atau tarik gambar ke sini';
-    zone.append(element('strong', title), element('small', pdf ? 'PDF · maksimal 10 MB · mengganti assets/documents/cv.pdf' : 'JPEG, PNG, WebP, HEIC, HEIF · maksimal 5 MB per file · WebP 82%, lebar maksimal 1600 px'));
-    const input = document.createElement('input'); input.type = 'file'; input.multiple = multiple; input.accept = pdf ? '.pdf,application/pdf' : 'image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif'; input.setAttribute('aria-label', title); zone.append(input);
-    const choose = async files => {
+    const title = pdf ? 'Upload / Ganti CV aktif' : 'Tarik gambar ke sini atau pilih file';
+    zone.append(UI.icon('upload'), element('strong', title),
+      element('small', pdf ? 'PDF · maksimal 10 MB' : 'JPEG, PNG, WebP, HEIC, HEIF · maks. 5 MB per file'));
+    const input = element('input');
+    input.type = 'file';
+    input.multiple = !pdf;
+    input.accept = pdf ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif';
+    input.setAttribute('aria-label', title);
+    zone.append(input);
+    async function choose(files, source) {
       if (!files?.length || input.disabled || state.busy || !zone.isConnected) return;
-      if (!multiple && files.length !== 1) { status('Pilih satu file per unggahan.', true); return; }
+      if (pdf && files.length !== 1) { toast('Pilih satu file PDF.', 'warning'); return; }
       input.disabled = true;
-      try { await receive(multiple ? Array.from(files) : files[0]); }
-      catch (error) { status(error.message || 'File tidak dapat diproses.', true); }
+      try { await receive(pdf ? files[0] : Array.from(files), source); }
+      catch (error) { toast(error.message || 'File tidak dapat diproses.', 'error'); }
       finally { input.disabled = false; input.value = ''; }
-    };
-    input.addEventListener('change', () => choose(input.files));
+    }
+    input.addEventListener('change', () => choose(input.files, 'picker'));
     zone.addEventListener('dragover', event => { event.preventDefault(); zone.classList.add('is-over'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
-    zone.addEventListener('drop', event => { event.preventDefault(); zone.classList.remove('is-over'); choose(event.dataTransfer.files); });
+    zone.addEventListener('dragleave', event => { if (!zone.contains(event.relatedTarget)) zone.classList.remove('is-over'); });
+    zone.addEventListener('drop', event => {
+      event.preventDefault();
+      zone.classList.remove('is-over');
+      choose(event.dataTransfer.files, 'drop');
+    });
     return zone;
   }
-  async function stageImage(file, section) {
-    const blob = await compress(file);
-    const path = `assets/images/${section}/${safeFilename(file.name)}-${crypto.randomUUID()}.${blob.type === 'image/jpeg' ? 'jpg' : 'webp'}`;
-    if (!M.allowedPath(path)) throw Error('Folder gambar tidak diizinkan.');
-    return { path, bytes: new Uint8Array(await blob.arrayBuffer()) };
-  }
-  function imageField(value, path, title) {
-    const field = group(title);
-    field.append(element('p', value || 'Belum ada gambar.', 'asset-path'));
-    const section = path[0] === 'profile' ? 'profile' : path[0];
-    field.append(uploadZone(false, async file => {
-      const generation = state.generation;
-      const { path: asset, bytes } = await stageImage(file, section);
-      if (generation !== state.generation || !state.data) return;
-      state.pending.set(asset, bytes); edit(path, asset); renderEditor(); status('Gambar siap. Perubahan akan diterapkan saat Simpan & Publish.');
+
+  function paintProgress(batch, list) {
+    if (!list?.isConnected) return;
+    const focused = document.activeElement?.dataset.job;
+    list.replaceChildren(...batch.jobs.map((job, index) => {
+      const row = element('li');
+      const name = element('strong', job.file.name);
+      name.title = job.file.name;
+      row.append(name, element('small', job.status));
+      if (!job.cancelled && !job.error) {
+        const cancel = button('Batalkan', () => {
+          job.cancelled = true;
+          job.status = 'Dibatalkan';
+          job.asset = null;
+          paintProgress(batch, list);
+        });
+        cancel.dataset.job = String(index);
+        cancel.setAttribute('aria-label', `Batalkan unggahan ${job.file.name}`);
+        row.append(cancel);
+      }
+      return row;
     }));
-    if (value) {
-      const preview = async () => {
-        try {
-          const blob = state.pending.has(value) ? new Blob([state.pending.get(value)], { type: value.endsWith('.jpg') ? 'image/jpeg' : 'image/webp' }) : await state.adapter.preview(value);
-          if (!field.isConnected) return;
-          const mime = value.endsWith('.svg') ? 'image/svg+xml' : blob.type;
-          const image = document.createElement('img'); image.alt = `Pratinjau ${title}`; image.className = 'media-preview'; image.width = 320; image.height = 200; image.decoding = 'async'; image.src = blobUrl(new Blob([blob], { type: mime }));
-          field.querySelector('.media-preview')?.remove(); field.append(image);
-        } catch { status('Pratinjau tidak tersedia. Periksa path aset pada repository/folder yang dipilih.', true); }
-      };
-      const actions = element('div', undefined, 'image-actions');
-      actions.append(button('Lihat gambar', preview), button('Lepaskan gambar dari item', () => { edit(path, ''); renderEditor(); }, 'danger'));
-      field.append(actions);
-      if (state.pending.has(value)) queueMicrotask(preview);
+    if (focused !== undefined) (list.querySelector(`[data-job="${focused}"]`) || list).focus({ preventScroll: true });
+  }
+
+  function imageUpload({ scope, section, exists, commit }) {
+    const wrapper = element('div', undefined, 'image-upload');
+    const progress = element('ul', undefined, 'upload-progress');
+    progress.setAttribute('aria-label', 'Status konversi per file');
+    progress.setAttribute('aria-live', 'polite');
+    progress.tabIndex = -1;
+    let replacement;
+    const zone = uploadZone(false, async (files, source) => {
+      const target = source === 'picker' ? replacement : null;
+      replacement = null;
+      if (activeBatch) { toast('Tunggu konversi gambar yang sedang berjalan.', 'warning'); return; }
+      const batch = { scope, model: state.data, progress, jobs: files.map(file => ({ file, status: 'Menunggu konversi' })) };
+      const current = () => activeBatch === batch && state.data === batch.model && exists();
+      activeBatch = batch;
+      controls();
+      const paint = () => paintProgress(batch, batch.progress);
+      try {
+        paint();
+        for (const job of batch.jobs) {
+          if (!current()) return;
+          if (job.cancelled) continue;
+          function update(message) {
+            if (job.cancelled) return;
+            job.status = message;
+            paint();
+          }
+          try {
+            update('Memeriksa file…');
+            const { blob, width, height } = await Media.compress(job.file, update);
+            if (!current()) return;
+            if (job.cancelled) continue;
+            const path = `assets/images/${section}/${Media.safeFilename(job.file.name)}-${crypto.randomUUID()}.webp`;
+            if (!M.allowedPath(path)) throw Error('Folder gambar tidak diizinkan.');
+            job.asset = { path, name: job.file.name, width, height, bytes: new Uint8Array(await blob.arrayBuffer()), status: 'draft' };
+            if (job.cancelled) { job.asset = null; continue; }
+            update('WebP siap');
+          } catch (error) {
+            job.error = true;
+            update(error.message || 'File tidak dapat diproses.');
+          }
+        }
+        if (!current()) return;
+        const assets = batch.jobs.flatMap(job => job.asset && !job.cancelled ? [job.asset] : []);
+        const count = commit(assets, target);
+        const errors = batch.jobs.filter(job => job.error && !job.cancelled);
+        const skipped = assets.length - count;
+        if (count) markDirty();
+        // Navigating during conversion keeps the editor currently on screen.
+        const modal = $('dialog[open]');
+        const refresh = () => {
+          if (state.data !== batch.model || !batch.progress.isConnected) return;
+          const focused = document.activeElement;
+          const uploadFocused = batch.progress.parentElement.contains(focused);
+          const fieldName = focused.closest('#fields') ? focused.name : '';
+          renderEditor();
+          if (uploadFocused) $('#editor-title').focus({ preventScroll: true });
+          else if (fieldName) {
+            const field = $(`#fields [name="${CSS.escape(fieldName)}"]`);
+            field?.focus({ preventScroll: true });
+            if (field && focused.selectionStart != null) field.setSelectionRange(focused.selectionStart, focused.selectionEnd);
+          }
+        };
+        renderList();
+        if (count && modal) modal.addEventListener('close', refresh, { once: true });
+        else if (count) {
+          activeBatch = null;
+          refresh();
+        }
+        if (errors.length) {
+          const reason = errors.map(job => `${job.file.name}: ${job.status}`).join(' · ');
+          toast(`${count} gambar masuk Draft. ${errors.length} gagal. ${reason}${skipped ? ` · ${skipped} melebihi kapasitas daftar.` : ''}`, count ? 'warning' : 'error');
+        } else if (skipped) toast(`${count} gambar masuk Draft. ${skipped} melebihi kapasitas daftar.`, 'warning');
+        else if (count) toast(`${count} gambar masuk Draft.`);
+      } finally {
+        if (activeBatch === batch) { activeBatch = null; batch.progress.replaceChildren(); }
+        if (state.data === batch.model) controls();
+      }
+    });
+    const input = zone.querySelector('input');
+    input.addEventListener('cancel', () => { replacement = null; });
+    zone.addEventListener('click', event => { if (event.isTrusted) replacement = null; });
+    wrapper.append(zone, progress);
+    if (activeBatch?.scope === scope) {
+      const batch = activeBatch;
+      batch.progress = progress;
+      queueMicrotask(() => { if (activeBatch === batch) paintProgress(batch, progress); });
     }
+    if (scope === galleryImages || section === 'education') {
+      wrapper.dataset.collectionUpload = scope === galleryImages ? 'gallery' : 'education';
+      wrapper.addEventListener('replace-image', event => {
+        replacement = event.detail;
+        input.click();
+      });
+    }
+    return wrapper;
+  }
+
+  function stageDraft(asset, { owner, key, previous } = {}) {
+    const { bytes, ...metadata } = asset;
+    drafts.set(asset.path, { ...metadata, owner, key, previous });
+    state.pending.set(asset.path, bytes);
+  }
+
+  function collectionUpload(group, scope, getItems) {
+    return imageUpload({
+      section: group === 'gallery' ? 'gallery' : 'education',
+      scope,
+      exists: () => Boolean(getItems()),
+      commit(assets, target) {
+        const items = getItems();
+        const originalLength = items.length;
+        let count = 0;
+        let number = group === 'gallery' ? Media.nextGalleryNumber(items) : 0n;
+        for (const asset of assets) {
+          const replace = count === 0 && items.includes(target);
+          if (!replace && items.length >= 500) break;
+          const item = replace ? target : group === 'gallery' ? newGalleryItem(number++) : M.newItem('photos');
+          const former = drafts.get(item.image);
+          const previous = replace ? (former ? former.previous : item.image || '') : undefined;
+          item.image = asset.path;
+          stageDraft(asset, { previous });
+          if (!replace) items.push(item);
+          count++;
+        }
+        if (group === 'gallery' && items.length !== originalLength) renumberGallery();
+        pruneDrafts();
+        return count;
+      }
+    });
+  }
+
+  function thumbnail(entry) {
+    const figure = element('figure', undefined, 'media-card');
+    const frame = element('div', undefined, 'media-frame');
+    const img = element('img', undefined, 'media-preview');
+    img.width = 480;
+    img.height = 300;
+    img.alt = entry.id;
+    img.referrerPolicy = 'no-referrer';
+    img.draggable = false;
+    const backdrop = img.cloneNode();
+    backdrop.alt = '';
+    backdrop.className = 'media-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    const placeholder = element('span', 'Memuat pratinjau…', 'media-placeholder');
+    img.hidden = true;
+    backdrop.hidden = true;
+    frame.append(placeholder, backdrop, img);
+    const caption = element('figcaption', undefined, 'media-caption');
+    const name = element('span', entry.name || entry.value.split('/').at(-1), 'media-filename');
+    name.title = name.textContent;
+    const info = element('small');
+    caption.append(element('span', entry.draft?.status === 'draft' ? 'Draft' : 'Published', 'media-badge'), name, info);
+    figure.append(frame, caption);
+    thumbnails.load(figure, async () => {
+      if (!figure.isConnected) return;
+      try {
+        const source = await previews.load(entry);
+        if (!figure.isConnected) return;
+        img.src = source.url;
+        await img.decode();
+        if (!figure.isConnected) return;
+        backdrop.src = source.url;
+        backdrop.hidden = false;
+        img.hidden = false;
+        placeholder.hidden = true;
+        info.textContent = Media.summary(entry, img, source, false);
+      } catch {
+        if (figure.isConnected) placeholder.textContent = 'Pratinjau tidak tersedia';
+      }
+    });
+    return { figure, frame };
+  }
+
+  function seeImage(entry, entries) {
+    const look = button('Lihat gambar', () => viewer.open(entries(), entry, look));
+    look.setAttribute('aria-haspopup', 'dialog');
+    look.setAttribute('aria-controls', 'image-dialog');
+    return look;
+  }
+
+  function imageField(value, path, title) {
+    const key = path.at(-1);
+    const owner = at(path.slice(0, -1));
+    const groupKey = path[0];
+    const shared = groupKey === 'gallery' || groupKey === 'education';
+    const field = group(title);
+    const entry = imageEntry(owner, key, title);
+    const entries = () => {
+      if (groupKey === 'gallery' || groupKey === 'projects') return activeImageEntries(visibleRows(activeCollection()).map(row => row.item));
+      if (groupKey === 'education') return activeImageEntries(state.data.education[path[1]].photos);
+      return [entry];
+    };
+
+    let uploader;
+    if (!shared) {
+      uploader = imageUpload({
+        scope: owner,
+        section: groupKey === 'site' ? 'profile' : groupKey,
+        exists: () => ownerExists(owner),
+        commit(assets) {
+          for (const asset of assets) stageDraft(asset, { owner, key });
+          return assets.length;
+        }
+      });
+    }
+    function chooseImage() {
+      if (!shared) { uploader.querySelector('input').click(); return; }
+      const zone = groupKey === 'gallery' ? $('[data-collection-upload="gallery"]') : field.closest('.photos-group').querySelector('[data-collection-upload="education"]');
+      zone.dispatchEvent(new CustomEvent('replace-image', { detail: owner }));
+    }
+    if (value) {
+      const { figure, frame } = thumbnail(entry);
+      const actions = element('div', undefined, 'image-actions media-overlay');
+      const remove = button('Lepaskan gambar dari item', () => {
+        edit(path, '');
+        pruneDrafts();
+        renderEditor();
+        $('#editor-title').focus({ preventScroll: true });
+      }, 'danger');
+      actions.append(seeImage(entry, entries), button('Ganti', chooseImage));
+      if (entry.draft?.previous && groupKey === 'education') {
+        actions.append(button('Pulihkan gambar sebelumnya', () => {
+          edit(path, entry.draft.previous);
+          pruneDrafts();
+          renderEditor();
+          $('#editor-title').focus({ preventScroll: true });
+        }));
+      }
+      actions.append(remove);
+      frame.after(actions);
+      field.append(figure);
+    } else if (shared) {
+      field.append(element('p', 'Belum ada gambar.', 'asset-path'), button('Pilih gambar untuk item ini', chooseImage, 'soft'));
+    }
+    if (uploader) field.append(uploader, imageChoices(owner, path));
     return field;
   }
+
+  function activeImageEntries(items) {
+    return items.filter(item => item.image).map(item => imageEntry(item));
+  }
+
+  function imageChoices(owner, path) {
+    const queue = element('div', undefined, 'draft-grid');
+    const key = path.at(-1);
+    const options = [...drafts.values()].filter(draft => draft.owner === owner && draft.key === key);
+    const alternatives = options.filter(draft => imageEntry(owner, key).asset !== draft.path);
+    if (!alternatives.length) return queue;
+    queue.append(element('h3', `Antrean Draft (${alternatives.length})`));
+    for (const draft of alternatives) {
+      const card = element('article', undefined, 'draft-card');
+      const entry = { value: draft.path, name: draft.name, draft, id: draft.name };
+      const actions = element('div', undefined, 'image-actions');
+      const use = button('Gunakan sebagai gambar aktif', () => {
+        try {
+          const value = path[0] === 'site' ? new URL(draft.path, state.data.site.url).href : draft.path;
+          if (path[0] === 'site' && !/^https:\/\//.test(value)) throw Error();
+          edit(path, value);
+          if (draft.alt) owner[path[0] === 'profile' ? 'photoAlt' : 'imageAlt'] = draft.alt;
+          renderEditor();
+          $('#editor-title').focus({ preventScroll: true });
+        } catch { toast('Isi URL situs dengan HTTPS sebelum memilih gambar SEO.', 'error'); }
+      }, 'soft');
+      const remove = button('Hapus draft', () => {
+        dropDraft(draft.path);
+        renderEditor();
+        controls();
+        $('#editor-title').focus({ preventScroll: true });
+      }, 'danger');
+      actions.append(seeImage(entry, () => alternatives.map(item => ({ value: item.path, name: item.name, draft: item, id: item.name }))), use, remove);
+      card.append(thumbnail(entry).figure);
+      const altKey = path[0] === 'profile' ? 'photoAlt' : path[0] === 'projects' ? 'imageAlt' : '';
+      if (altKey) {
+        const alt = group('Teks alternatif draft');
+        const pair = element('div', undefined, 'bilingual-fields');
+        for (const [lang, title] of [['id', 'Indonesia (ID)'], ['en', 'Inggris (EN)']]) {
+          const label = element('label', title, 'field');
+          const input = element('input');
+          input.type = 'text';
+          input.maxLength = 50000;
+          input.autocomplete = 'off';
+          input.value = draft.alt?.[lang] ?? owner[altKey]?.[lang] ?? '';
+          input.addEventListener('input', () => {
+            draft.alt ??= { id: owner[altKey]?.id ?? '', en: owner[altKey]?.en ?? '' };
+            draft.alt[lang] = input.value;
+          });
+          label.append(input);
+          pair.append(label);
+        }
+        alt.append(pair);
+        card.append(alt);
+      }
+      card.append(actions);
+      queue.append(card);
+    }
+    return queue;
+  }
+
   function selectField(path, title, options, current = at(path), onChange = value => edit(path, value)) {
     const field = element('div', undefined, 'field');
     const input = element('select');
@@ -277,7 +609,7 @@
     }
     if (path[0] === 'courses' && key === 'mode') return selectField(path, title, M.learningModes.map(mode => [mode, mode]));
     if (path[0] === 'courses' && key === 'provider') return courseProvider(value, path);
-    if (typeof value === 'string' && ['image','photo'].includes(key)) return imageField(value, path, title);
+    if ((typeof value === 'string' || value === null) && ['image','photo'].includes(key)) return imageField(value, path, title);
     if (typeof value === 'boolean') {
       const wrap = element('label', undefined, 'check');
       const input = document.createElement('input');
@@ -289,7 +621,7 @@
       wrap.append(input, element('span', title));
       return wrap;
     }
-    if (typeof value === 'number') { const wrap = inputField(value, path, title); const input = wrap.querySelector('input'); input.type = 'number'; input.addEventListener('input', () => edit(path, Number(input.value))); return wrap; }
+    if (typeof value === 'number') { const wrap = inputField(value, path, title); wrap.querySelector('input').type = 'number'; return wrap; }
     const multiline = ['ui', 'educationUi'].includes(path[0]) || multilineKeys.has(key);
     if (typeof value === 'string' || value === null) return inputField(value, path, title, multiline);
     const fieldset = group(title);
@@ -299,6 +631,12 @@
       fieldset.append(pair); return fieldset;
     }
     if (Array.isArray(value)) {
+      if (key === 'photos' && path[0] === 'education') {
+        const owner = state.data.education[path[1]];
+        const getItems = () => state.data?.education.includes(owner) ? owner.photos : null;
+        fieldset.classList.add('photos-group');
+        fieldset.append(collectionUpload('photos', owner, getItems));
+      }
       if (value.every(item => typeof item === 'string') && !['photos','about'].includes(key)) return inputField(value, path, title, true, true);
       value.forEach((item, index) => {
         const row = element('div', undefined, 'array-item');
@@ -311,21 +649,28 @@
           const next = [...path, target].join('.');
           focusMove($(`[data-order="${CSS.escape(next)}"]`), target < index);
         });
-        actions.append(...buttons, button('Hapus item', async () => { if (await review('Hapus item?', 'Item dihapus dari draft konten. File gambar asli tidak ikut dihapus.', [], 'Hapus item')) { value.splice(index,1); markDirty(); renderEditor(); } }, 'danger'));
+        actions.append(...buttons, button('Hapus item', async () => { if (await review('Hapus item?', 'Item dihapus dari draft konten. File gambar asli tidak ikut dihapus.', [], 'Hapus item')) { value.splice(index,1); pruneDrafts(); markDirty(); renderList(); renderEditor(); } }, 'danger'));
         row.append(actions); fieldset.append(row);
       });
-      fieldset.append(button('+ Tambah ' + title, () => { value.push(value.length ? M.clone(value.at(-1)) : M.newItem(key)); if (value.at(-1)?.id && typeof value.at(-1).id === 'string') value.at(-1).id = `item-${crypto.randomUUID().slice(0,8)}`; markDirty(); renderEditor(); }, 'soft'));
+      fieldset.append(button('+ Tambah ' + title, () => {
+        if (value.length >= 500) { toast('Maksimal 500 item per daftar.', 'warning'); return; }
+        const item = value.length ? M.clone(value.at(-1)) : M.newItem(key);
+        if (typeof item?.id === 'string') item.id = `item-${crypto.randomUUID().slice(0,8)}`;
+        value.push(item);
+        markDirty(); renderEditor();
+      }, 'soft'));
       return fieldset;
     }
     const fields = element('div', undefined, 'object-fields');
     const entries = path[0] === 'skills' && path.length === 2
       ? [['title', value.title], ['items', value.items ?? { id: [], en: [] }], ['toolGroup', Boolean(value.toolGroup)]]
       : Object.entries(value || {});
+    if (path[0] === 'gallery' && path.length === 2 && !Object.hasOwn(value, 'category')) entries.push(['category', M.bilingual()]);
     for (const [child, item] of entries) {
       if (child === 'hidden') continue;
       if (path[0] === 'profile' && child === 'email') continue;
       if (path[0] === 'experience' && child === 'id') continue;
-      if (galleryQueue.has(value) && ['title', 'description'].includes(child)) continue;
+      if (interfaceGroup() && query() && !interfaceMatches(child, item, path)) continue;
       const captions = path[0] === 'educationUi' ? educationLabels
         : path[0] === 'courses' ? { title: 'Judul kursus' }
         : path[0] === 'careerTimeline' ? { company: 'Perusahaan / institusi' }
@@ -336,32 +681,87 @@
       const caption = captions[child] || label(child);
       fields.append(fieldEditor(item, [...path, child], caption));
     }
-    fieldset.append(fields); return fieldset;
+    fieldset.append(fields);
+    if (path[0] === 'skills' && path.length === 2 && state.skillTab === 'tool') {
+      const chips = element('ul', undefined, 'tool-chips');
+      const source = fields.querySelector('textarea');
+      function refresh() {
+        const values = source.value.split(value.toolGroup ? /[,;\n]/ : /\n/).map(item => item.trim()).filter(Boolean);
+        chips.replaceChildren(...values.map(item => element('li', item)));
+        chips.hidden = !values.length;
+      }
+      fields.addEventListener('input', refresh);
+      refresh();
+      fieldset.append(chips);
+    }
+    return fieldset;
   }
   function itemTitle(item, index) {
     const caption = Object.hasOwn(learningFields, state.group)
       ? text(learningTranslation(item.title, 'title'))
       : text(item.role || item.name || item.title || item.label || item.institution);
-    return `${index + 1}. ${caption || item.image?.split('/').at(-1) || 'Item baru'}`;
+    const title = caption || item.image?.split('/').at(-1) || 'Item baru';
+    return state.group === 'gallery' ? title : `${index + 1}. ${title}`;
   }
   const stopReordering = window.setupAdminReordering($('#item-list'), moveItem);
   function moveItem(from, to, focusHandle = false) {
     const collection = state.data && activeCollection();
-    if (state.busy || !Array.isArray(collection) || from === to || !collection[from] || !collection[to]) return;
+    if (state.busy || query() || !Array.isArray(collection) || from === to || !collection[from] || !collection[to]) return;
     const active = collection[state.index];
-    const moving = collection[from];
-    const queueMoved = galleryQueue.has(moving) && collection
-      .slice(Math.min(from, to), Math.max(from, to) + 1)
-      .some(item => item !== moving && galleryQueue.has(item));
     if (state.group === 'skills') state.data.skills = moveSkillItem(state.data.skills, state.skillTab, from, to);
     else collection.splice(to, 0, collection.splice(from, 1)[0]);
-    if (queueMoved) renumberGalleryQueue(collection);
+    if (state.group === 'gallery') renumberGallery();
     state.index = activeCollection().indexOf(active);
     markDirty(); renderList(); renderEditor();
     const row = $(`#item-list [data-index="${to}"]`);
-    row.scrollIntoView({ block: 'nearest' });
-    if (focusHandle) row.querySelector('.drag-handle').focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'nearest' });
+    if (focusHandle) row?.querySelector('.drag-handle').focus({ preventScroll: true });
   }
+  function interfaceMatches(key, value, path) {
+    const captions = path[0] === 'educationUi' ? educationLabels : names;
+    return Search.matches(key, query()) || Search.matches(captions[key], query()) || Search.matches(value, query());
+  }
+  function syncSearch() {
+    clearTimeout(searchTimer);
+    searchInput.value = queries.get(searchKey()) || '';
+    searchInput.placeholder = interfaceGroup() ? 'Cari key atau teks ID dan EN…' : 'Cari judul atau isi…';
+    $('#collection-search').hidden = !(Array.isArray(activeCollection()) || interfaceGroup());
+    $('#search-clear').hidden = !searchInput.value;
+  }
+  function applySearch() {
+    const values = activeCollection();
+    if (Array.isArray(values)) {
+      const rows = visibleRows(values);
+      if (!rows.some(row => row.index === state.index) && rows.length) state.index = rows[0].index;
+    }
+    renderList();
+    $('#item-list').scrollTop = 0;
+    renderEditor();
+  }
+  function scheduleSearch() {
+    clearTimeout(searchTimer);
+    const key = searchKey();
+    searchTimer = setTimeout(() => {
+      if (!state.data || key !== searchKey()) return;
+      queries.set(key, searchInput.value);
+      applySearch();
+    }, 180);
+  }
+  searchInput.addEventListener('input', () => {
+    $('#search-clear').hidden = !searchInput.value;
+    selected.clear();
+    updateBulkControls([]);
+    scheduleSearch();
+  });
+  $('#search-clear').addEventListener('click', () => {
+    queries.delete(searchKey());
+    syncSearch();
+    applySearch();
+    searchInput.focus();
+  });
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && searchInput.value) { event.preventDefault(); $('#search-clear').click(); }
+  });
   function updateBulkControls(values) {
     const all = $('#select-all');
     all.checked = selected.size > 0 && selected.size === values.length;
@@ -379,14 +779,25 @@
     const skills = state.group === 'skills';
     const typeLabel = state.skillTab === 'tool' ? 'kelompok alat' : 'keahlian';
     $('#add-item').textContent = skills ? `+ Tambah ${typeLabel}` : '+ Tambah';
-    $('#item-order').textContent = skills ? 'Urutan dalam tab ini' : 'Terbaru di atas · Terlama di bawah';
+    $('#item-order').textContent = query() ? 'Kosongkan pencarian untuk mengurutkan.' : state.group === 'gallery' ? 'Urutan sesuai tampilan galeri' : skills ? 'Urutan dalam tab ini' : 'Terbaru di atas · Terlama di bawah';
+    $('#select-all-label').textContent = query() ? 'Pilih semua hasil' : 'Pilih semua';
+    $('#delete-selected').textContent = query() ? 'Hapus hasil terpilih' : 'Hapus terpilih';
     $('#collection-actions').hidden = !Array.isArray(values);
     if (Array.isArray(values)) {
-      values.forEach((item, index) => {
+      const rows = visibleRows(values);
+      const matched = rows.map(row => row.item);
+      const scope = new Set(matched);
+      for (const item of selected) if (!scope.has(item)) selected.delete(item);
+      $('#search-count').textContent = `${rows.length} / ${values.length} item`;
+      const fragment = document.createDocumentFragment();
+      rows.forEach(({ item, index }) => {
         const title = itemTitle(item, index);
         const row = element('div', undefined, 'collection-row');
         row.dataset.index = index;
-        const handle = element('button', '⋮⋮', 'drag-handle');
+        const handle = element('button', undefined, 'drag-handle');
+        handle.append(UI.icon('grip'));
+        handle.disabled = Boolean(query());
+        handle.title = query() ? 'Kosongkan pencarian untuk mengurutkan' : 'Geser item';
         handle.type = 'button';
         handle.setAttribute('aria-label', `Geser ${title}`);
         handle.setAttribute('aria-description', 'Tahan dan geser, atau gunakan tombol panah atas dan bawah.');
@@ -401,7 +812,7 @@
         check.setAttribute('aria-label', `Pilih ${title}`);
         check.addEventListener('change', () => {
           if (check.checked) selected.add(item); else selected.delete(item);
-          updateBulkControls(values);
+          updateBulkControls(matched);
         });
         const control = button(title, () => {
           state.index = index;
@@ -409,6 +820,7 @@
           control.setAttribute('aria-current', 'true');
           renderEditor();
         }, 'item-button');
+        Search.highlight(control, title, query());
         control.setAttribute('aria-current', String(state.index === index));
         const target = element('label', undefined, 'item-check');
         target.append(check);
@@ -420,18 +832,25 @@
             item.hidden = !item.hidden;
             if (state.group === 'skills') item.type = state.skillTab;
             markDirty(); renderList(); renderEditor();
-            $(`#item-list [data-index="${index}"] .visibility-toggle`).focus({ preventScroll: true });
+            $(`#item-list [data-index="${index}"] .visibility-toggle`)?.focus({ preventScroll: true });
           }, 'visibility-toggle');
           toggle.title = item.hidden ? 'Tampilkan item' : 'Sembunyikan item';
-          toggle.setAttribute('aria-label', `Sembunyikan ${title}`);
-          toggle.setAttribute('aria-pressed', String(Boolean(item.hidden)));
+          toggle.setAttribute('aria-label', `${toggle.title}: ${title}`);
+          toggle.dataset.hidden = String(Boolean(item.hidden));
           toggle.append(UI.icon(item.hidden ? 'eyeOff' : 'eye'));
           row.append(toggle);
         }
-        list.append(row);
+        fragment.append(row);
       });
+      list.append(fragment);
       if (!values.length) list.append(element('p', skills ? `Belum ada ${typeLabel}.` : 'Daftar masih kosong. Tambahkan item pertama.', 'empty'));
-      updateBulkControls(values);
+      if (values.length && !rows.length) list.append(element('p', 'Tidak ada item yang cocok. Coba kata kunci lain.', 'empty'));
+      updateBulkControls(matched);
+    } else if (interfaceGroup()) {
+      const keys = Object.entries(values);
+      const count = keys.filter(([key, value]) => interfaceMatches(key, value, [state.group])).length;
+      $('#search-count').textContent = `${count} / ${keys.length} entri`;
+      list.append(element('p', count ? 'Cari nama key atau isi terjemahan ID dan EN.' : 'Tidak ada teks yang cocok. Coba kata kunci lain.', 'empty'));
     } else list.append(element('p', 'Edit isian di sebelah kanan. Perubahan ID dan EN disimpan bersama.', 'empty'));
     list.scrollTop = scrollTop;
   }
@@ -445,145 +864,105 @@
     if (!result) return;
     const remove = new Set(items);
     const remaining = collection.filter(item => !remove.has(item));
-    if (items.some(item => galleryQueue.has(item))) renumberGalleryQueue(remaining);
-    for (const item of items) {
-      selected.delete(item);
-      if (galleryQueue.delete(item)) state.pending.delete(item.image);
-    }
+    for (const item of items) selected.delete(item);
     for (const item of linked) item.experienceId = '';
     state.data[state.group] = remaining;
+    if (state.group === 'gallery') renumberGallery();
+    pruneDrafts();
     const visible = activeCollection();
     state.index = visible.includes(active) ? visible.indexOf(active) : Math.max(0, Math.min(state.index, visible.length - 1));
     markDirty(); renderList(); renderEditor();
-    if (state.group === 'skills') {
-      const next = $(`#item-list [data-index="${state.index}"] .item-button`) || $('#add-item');
-      next.focus();
-    }
-  }
-  function highestGalleryTitle(collection, includeAutomatic = true) {
-    let highest = 0n;
-    for (const item of collection) {
-      const manual = galleryQueue.get(item);
-      for (const language of galleryTitleLanguages) {
-        if (!includeAutomatic && manual && !manual.has(language)) continue;
-        const match = item.title?.[language]?.trim().match(/^(?:Dokumentasi|Documentation)\s+(\d+)$/i);
-        if (match) {
-          const number = BigInt(match[1]);
-          if (number > highest) highest = number;
-        }
-      }
-    }
-    return highest;
-  }
-  function renumberGalleryQueue(collection) {
-    let number = highestGalleryTitle(collection, false);
-    for (const item of collection) {
-      const manual = galleryQueue.get(item);
-      if (!manual || manual.size === galleryTitleLanguages.length) continue;
-      number++;
-      for (const language of galleryTitleLanguages) {
-        if (!manual.has(language)) item.title[language] = `${galleryTitlePrefixes[language]} ${number}`;
-      }
-    }
-  }
-  async function queueGallery(files) {
-    const data = state.data;
-    const available = 500 - data.gallery.length;
-    if (files.length > available) throw Error(`Galeri dapat menerima ${available} gambar lagi (maksimal 500 item).`);
-    state.busy = true; controls();
-    const queued = [];
-    const rejected = [];
-    try {
-      for (const [index, file] of files.entries()) {
-        if (state.data !== data) return;
-        status(`Mengompresi gambar ${index + 1} dari ${files.length}…`);
-        try { queued.push(await stageImage(file, 'gallery')); }
-        catch (error) { rejected.push(`${file.name}: ${error.message}`); }
-      }
-      if (state.data !== data) return;
-      let number = highestGalleryTitle(data.gallery);
-      const items = queued.map(({ path, bytes }) => {
-        number++;
-        const item = Object.assign(M.newItem('gallery'), { image: path, title: { id: `${galleryTitlePrefixes.id} ${number}`, en: `${galleryTitlePrefixes.en} ${number}` } });
-        state.pending.set(path, bytes);
-        galleryQueue.set(item, new Set());
-        return item;
-      });
-      if (items.length) {
-        const index = data.gallery.findLastIndex(item => galleryQueue.has(item)) + 1;
-        data.gallery.splice(index, 0, ...items);
-        state.index = index;
-        markDirty(); renderList(); renderEditor();
-        $('#item-list').scrollTop = 0;
-      }
-      status(`${queued.length} gambar masuk antrean.${rejected.length ? ` ${rejected.length} gagal. ${rejected.slice(0, 3).join(' · ')}` : ' Judul otomatis bisa diedit. Lengkapi deskripsi ID & EN sebelum publish.'}`, Boolean(rejected.length));
-    } finally {
-      if (state.data === data) { state.busy = false; controls(); }
-    }
+    const next = $(`#item-list [data-index="${state.index}"] .item-button`) || $('#add-item');
+    next.focus();
   }
   function galleryTools(collection) {
     const tools = $('#special-tools');
-    const upload = uploadZone(false, queueGallery, true);
-    tools.append(upload);
-    if (!galleryQueue.size) return;
-    const queue = element('section', undefined, 'gallery-queue');
-    queue.append(element('h3', `Antrean unggahan (${galleryQueue.size})`));
-    const positions = collection.flatMap((item, index) => galleryQueue.has(item) ? [index] : []);
-    for (const [position, index] of positions.entries()) {
-      const item = collection[index];
-      const card = element('article', undefined, 'gallery-queue-card');
-      const remove = button('×', () => {
-        const position = collection.indexOf(item);
-        if (position < 0) return;
-        galleryQueue.delete(item); state.pending.delete(item.image); selected.delete(item); collection.splice(position, 1);
-        if (!galleryQueue.size) upload.querySelector('input').value = '';
-        else renumberGalleryQueue(collection);
-        state.index = Math.max(0, Math.min(state.index > position ? state.index - 1 : state.index, collection.length - 1));
+    const settings = element('div', undefined, 'numbering-tools');
+    const toggle = element('label', undefined, 'check');
+    const input = element('input');
+    input.type = 'checkbox';
+    input.checked = autoNumber;
+    input.setAttribute('role', 'switch');
+    input.addEventListener('change', () => { autoNumber = input.checked; });
+    toggle.append(input, element('span', 'Auto-number'));
+    const normalize = button('Rapikan Nomor', () => {
+      renumberGallery(true);
+      markDirty(); renderList(); renderEditor();
+      $('#number-gallery').focus({ preventScroll: true });
+    });
+    normalize.id = 'number-gallery';
+    normalize.disabled = !collection.length;
+    settings.append(toggle, normalize, element('small', 'Judul Dokumentasi / Documentation mengikuti urutan galeri. Judul kustom tetap dipakai.'));
+    tools.append(settings, collectionUpload('gallery', galleryImages, galleryImages));
+
+    const items = collection.filter(item => drafts.has(item.image));
+    if (!items.length) return;
+    const queue = element('section', undefined, 'draft-grid');
+    queue.append(element('h3', `Antrean Draft (${items.length})`));
+    for (const [index, item] of items.entries()) {
+      const card = element('article', undefined, 'draft-card');
+      const entry = imageEntry(item);
+      const editDraft = button('Edit draft', () => {
+        queries.delete(searchKey());
+        state.index = collection.indexOf(item);
+        syncSearch();
+        renderList(); renderEditor();
+        $('#fields input')?.focus();
+      }, 'soft');
+      const actions = element('div', undefined, 'image-actions');
+      const movements = moveButtons(index, query() ? 0 : items.length, target => {
+        reorder(index, target);
+        focusMove($('#special-tools').querySelectorAll('.draft-card')[target], target < index);
+      });
+      const drag = element('span', undefined, 'queue-grip');
+      drag.setAttribute('aria-hidden', 'true');
+      drag.title = 'Geser draft';
+      drag.append(UI.icon('grip'));
+      if (!query() && items.length > 1) actions.append(drag);
+      actions.append(editDraft, ...movements, button('Hapus draft', () => {
+        const active = collection[state.index];
+        if (entry.draft.previous === undefined) {
+          collection.splice(collection.indexOf(item), 1);
+          selected.delete(item);
+          renumberGallery();
+        } else item.image = entry.draft.previous;
+        pruneDrafts();
+        state.index = Math.max(0, collection.indexOf(active));
         markDirty(); renderList(); renderEditor();
-      }, 'queue-remove');
-      remove.setAttribute('aria-label', 'Hapus gambar dari antrean'); card.append(remove);
-      const bytes = state.pending.get(item.image);
-      if (bytes) {
-        const preview = element('img');
-        preview.src = blobUrl(new Blob([bytes], { type: item.image.endsWith('.jpg') ? 'image/jpeg' : 'image/webp' }));
-        preview.alt = `Pratinjau gambar ${index + 1}`;
-        preview.width = 320; preview.height = 200; preview.loading = 'lazy';
-        preview.className = 'media-preview';
-        preview.draggable = false;
-        card.append(preview);
-      }
-      if (item.image) card.append(element('p', item.image.split('/').at(-1), 'asset-path'));
-      card.append(fieldEditor(item.title, ['gallery', index, 'title'], 'Judul'), fieldEditor(item.description, ['gallery', index, 'description'], 'Deskripsi'));
-      const actions = element('div', undefined, 'array-item-actions');
-      actions.append(...moveButtons(position, positions.length, target => {
-        reorder(position, target);
-        focusMove(tools.querySelectorAll('.gallery-queue-card')[target], target < position);
-      }));
-      card.append(actions);
+        $('#editor-title').focus({ preventScroll: true });
+      }, 'danger'));
+      card.append(thumbnail(entry).figure, actions);
       queue.append(card);
     }
     tools.append(queue);
-    window.setupGalleryQueueReordering(queue, reorder);
+    if (!query()) window.setupGalleryQueueReordering(queue, reorder);
+
     function reorder(from, to) {
       const active = collection[state.index];
-      const items = positions.map(index => collection[index]);
+      const positions = items.map(item => collection.indexOf(item));
       items.splice(to, 0, items.splice(from, 1)[0]);
-      positions.forEach((index, position) => { collection[index] = items[position]; });
+      positions.forEach((position, index) => { collection[position] = items[index]; });
       state.index = collection.indexOf(active);
-      renumberGalleryQueue(collection);
+      renumberGallery();
       markDirty(); renderList(); renderEditor();
     }
   }
+
   function renderEditor() {
-    state.generation++; clearUrls(); fieldCounter = 0;
+    state.generation++;
+    editorReveal();
+    viewer.close();
+    thumbnails.clear();
+    previews.clear();
+    fieldCounter = 0;
     const fields = $('#fields'); fields.replaceChildren(); $('#item-actions').replaceChildren(); $('#special-tools').replaceChildren();
     const collection = activeCollection();
     if (state.group === 'gallery') galleryTools(collection);
     if (Array.isArray(collection)) {
-      const item = collection[state.index];
-      $('#editor-title').textContent = item ? itemTitle(item,state.index) : 'Tambahkan item';
-      if (!item) return;
-      const buttons = moveButtons(state.index, collection.length, target => {
+      const item = visibleRows(collection).some(row => row.index === state.index) ? collection[state.index] : undefined;
+      $('#editor-title').textContent = item ? itemTitle(item,state.index) : query() ? 'Pilih hasil pencarian' : 'Tambahkan item';
+      if (!item) { editorReveal = UI.reveal($('.editor-pane')); return; }
+      const buttons = moveButtons(state.index, query() ? 0 : collection.length, target => {
         const up = target < state.index;
         moveItem(state.index, target);
         focusMove($('#item-actions'), up);
@@ -596,13 +975,14 @@
     } else { $('#editor-title').textContent = label(state.group); fields.append(fieldEditor(collection,[state.group],label(state.group))); }
     if (state.section === 'about') {
       $('#special-tools').append(uploadZone(true, async file => {
-        const generation = state.generation; await validateFile(file,true); const bytes = new Uint8Array(await file.arrayBuffer());
+        const generation = state.generation; await Media.validateFile(file,true); const bytes = new Uint8Array(await file.arrayBuffer());
         if (generation !== state.generation || !state.data) return;
         state.pending.set('assets/documents/cv.pdf',bytes); state.data.cvUrl = 'assets/documents/cv.pdf'; state.data.cvAvailable = true; markDirty(); renderEditor(); status('CV baru siap. File CV aktif akan diganti ketika dipublikasikan.');
       }), element('p', state.data.cvAvailable ? `CV aktif: ${state.data.cvUrl}` : 'CV belum tersedia untuk diunduh.', 'asset-path'));
       if (state.data.cvAvailable) $('#special-tools').append(button('Nonaktifkan tombol unduh CV', () => { state.data.cvAvailable = false; markDirty(); renderEditor(); }));
     }
     if (state.section === 'contact') $('#special-tools').append(inputField(state.data.profile.email,['profile','email'],'Email publik (tautan, tampilan dan tombol salin)'));
+    editorReveal = UI.reveal($('.editor-pane'));
   }
   function renderSkillTabs() {
     const visible = state.section === 'skills';
@@ -624,9 +1004,8 @@
     selected.clear();
     state.index = 0;
     renderSkillTabs();
-    renderList();
-    $('#item-list').scrollTop = 0;
-    renderEditor();
+    syncSearch();
+    applySearch();
   }
   for (const [index, tab] of skillTabButtons.entries()) {
     tab.addEventListener('click', () => selectSkillTab(tab));
@@ -652,8 +1031,7 @@
     UI.enhanceSelect(groups, $('.group-toolbar label'));
     renderSkillTabs();
     $('#section-nav').querySelectorAll('button').forEach(node => { if (node.dataset.section === state.section) node.setAttribute('aria-current','page'); else node.removeAttribute('aria-current'); });
-    renderList(); renderEditor();
-    $('#item-list').scrollTop = 0;
+    syncSearch(); applySearch();
   }
   function showWorkspace(data, identity, mode) {
     state.data = M.clone(data);
@@ -663,7 +1041,7 @@
     state.data.experience.forEach(item => { for (const key of ['description','responsibilities','contributions']) item[key] ??= {id:[],en:[]}; });
     [...state.data.training, ...state.data.workshops].forEach(item => { item.description ??= {id:[],en:[]}; item.materials ??= {id:[],en:[]}; item.tags ??= []; });
     [...state.data.training, ...state.data.certifications, ...state.data.courses].forEach(item => { item.certificateUrl ??= ''; });
-    state.saved = M.clone(state.data); state.mode = mode; state.pending.clear(); state.dirty = false; state.section = 'about'; state.group = 'profile'; state.index = 0;
+    state.saved = M.clone(state.data); state.mode = mode; state.pending.clear(); drafts.clear(); queries.clear(); autoNumber = true; state.dirty = false; state.section = 'about'; state.group = 'profile'; state.index = 0;
     $('#connection').textContent = identity; $('#login-screen').hidden = true; $('#workspace').hidden = false; $('#logout').hidden = false; $('#github-token').value = '';
     $('#section-nav').replaceChildren();
     for (const [name, section] of Object.entries(M.sections)) { const node = button(section.title, () => { state.section=name;state.group=section.groups[0];state.index=0;renderSection(); }); node.dataset.section = name; $('#section-nav').append(node); }
@@ -677,9 +1055,9 @@
   document.querySelectorAll('[data-cancel]').forEach(node => node.addEventListener('click', () => $('#review-dialog').close('cancel')));
   $('#review-dialog').addEventListener('cancel', event => { event.preventDefault(); $('#review-dialog').close('cancel'); });
   $('#editor-form').addEventListener('submit', event => event.preventDefault());
-  $('#group-select').addEventListener('change', event => { selected.clear();state.group=event.target.value;state.index=0;renderList();$('#item-list').scrollTop=0;renderEditor(); });
+  $('#group-select').addEventListener('change', event => { selected.clear();state.group=event.target.value;state.index=0;syncSearch();applySearch(); });
   $('#select-all').addEventListener('change', event => {
-    const values = activeCollection();
+    const values = visibleRows(activeCollection()).map(row => row.item);
     selected.clear();
     if (event.target.checked) values.forEach(item => selected.add(item));
     updateBulkControls(values);
@@ -689,18 +1067,26 @@
   $('#add-item').addEventListener('click', () => {
     const list = state.data[state.group];
     if (list.length >= 500) { status('Maksimal 500 item per daftar.', true); return; }
-    const item = M.newItem(state.group);
+    const item = state.group === 'gallery' ? newGalleryItem() : M.newItem(state.group);
     if (state.group === 'skills') {
       item.type = state.skillTab;
       item.toolGroup = state.skillTab === 'tool';
       list.splice(skillIndices()[0] ?? list.length, 0, item);
+    } else if (state.group === 'gallery') {
+      list.push(item);
+      renumberGallery();
     } else list.unshift(item);
-    state.index = 0;
-    markDirty(); renderList(); $('#item-list').scrollTop = 0; renderEditor();
+    queries.delete(searchKey());
+    syncSearch();
+    state.index = activeCollection().indexOf(item);
+    markDirty(); renderList(); renderEditor();
+    $(`#item-list [data-index="${state.index}"]`)?.scrollIntoView({ block: 'nearest' });
+    $('#editor-title').focus({ preventScroll: true });
   });
-  $('#discard').addEventListener('click', async () => { if (await review('Batalkan perubahan?', 'Draft dan unggahan yang belum diterbitkan akan dilepas. Repository/folder tidak diubah.', [], 'Batalkan perubahan')) { state.data=M.clone(state.saved);state.pending.clear();galleryQueue.clear();state.dirty=false;state.index=0;renderSection();controls();status('Draft dikembalikan ke versi terakhir yang dimuat/disimpan.'); } });
+  $('#discard').addEventListener('click', async () => { if (await review('Batalkan perubahan?', 'Draft dan unggahan yang belum diterbitkan akan dilepas. Repository/folder tidak diubah.', [], 'Batalkan perubahan')) { activeBatch=null;state.data=M.clone(state.saved);state.pending.clear();drafts.clear();state.dirty=false;state.index=0;renderSection();controls();status('Draft dikembalikan ke versi terakhir yang dimuat/disimpan.'); } });
   $('#publish').addEventListener('click', async () => {
     const adapter = state.adapter;
+    if (activeBatch) return;
     try {
       const prepared = { ...state.data };
       for (const [group, fields] of Object.entries(learningFields)) {
@@ -716,7 +1102,10 @@
       const references = M.safeJson(prepared);
       const assets = [...state.pending].filter(([path]) => references.includes(path));
       const files = new Map([...assets,...sourceFiles]);
-      if (!await review('Tinjau & terbitkan', state.mode === 'github' ? 'Perubahan disiapkan di cabang sementara, lalu branch tujuan diperbarui sekaligus. GitHub menyimpan riwayat commit. Aset yang dilepas dari item tidak dihapus dari repository.' : 'File pada folder proyek terpilih akan diperbarui. Setelah selesai, jalankan build untuk menyinkronkan HTML statis dan SEO.', [...files.keys()])) return;
+      const unused = [...drafts.values()].filter(draft => !references.includes(draft.path)).length;
+      const destination = state.mode === 'github' ? 'Perubahan disiapkan di cabang sementara, lalu branch tujuan diperbarui sekaligus. GitHub menyimpan riwayat commit. Aset yang dilepas dari item tidak dihapus dari repository.' : 'File pada folder proyek terpilih akan diperbarui. Setelah selesai, jalankan build untuk menyinkronkan HTML statis dan SEO.';
+      const choices = unused ? ` ${unused} draft gambar yang belum dipilih akan dilepas setelah publikasi berhasil.` : '';
+      if (!await review('Tinjau & terbitkan', destination + choices, [...files.keys()])) return;
       state.busy=true;controls();
       const result = await adapter.publish(files);
       if (state.adapter !== adapter) return;
@@ -724,13 +1113,13 @@
         state.data[group].forEach((item, index) => Object.assign(item, prepared[group][index]));
       }
       if (Object.hasOwn(learningFields, state.group)) renderList();
-      state.saved=M.clone(state.data);state.pending.clear();galleryQueue.clear();state.dirty=false;renderEditor();
-      toast(`${result.count} file berhasil ${state.mode === 'github' ? 'diterbitkan. Tunggu deployment hosting selesai, lalu muat ulang portofolio.' : 'disimpan.'}${result.warning ? ' '+result.warning : ''}`);
-    } catch (error) { if (state.adapter === adapter) status(error.message || 'Publikasi gagal. Draft dipertahankan.',true); }
+      state.saved=M.clone(state.data);state.pending.clear();drafts.clear();state.dirty=false;renderEditor();
+      toast(`${result.count} file berhasil ${state.mode === 'github' ? 'diterbitkan. Tunggu deployment hosting selesai, lalu muat ulang portofolio.' : 'disimpan.'}${result.warning ? ' '+result.warning : ''}`, result.warning ? 'warning' : 'success');
+    } catch (error) { if (state.adapter === adapter) toast(error.message || 'Publikasi gagal. Draft dipertahankan.', 'error'); }
     finally { if (state.adapter === adapter) { state.busy=false;controls(); } }
   });
   function logout() {
-    stopReordering(); selected.clear(); galleryQueue.clear(); state.generation++; state.adapter?.cancel(); clearSession(); state.adapter=null;state.data=null;state.saved=null;state.pending.clear();state.dirty=false;state.busy=false;clearUrls();
+    stopReordering(); editorReveal(); selected.clear(); drafts.clear(); queries.clear(); clearTimeout(searchTimer); clearTimeout(itemRefresh); activeBatch=null; viewer.close(); thumbnails.clear(); previews.clear(); state.generation++; state.adapter?.cancel(); clearSession(); state.adapter=null;state.data=null;state.saved=null;state.pending.clear();state.dirty=false;state.busy=false;
     if ($('#review-dialog').open) $('#review-dialog').close('cancel'); $('#fields').replaceChildren();$('#special-tools').replaceChildren();$('#item-list').replaceChildren();$('#connection').textContent='';$('#github-token').value='';$('#workspace').hidden=true;$('#workspace').inert=false;$('#login-screen').hidden=false;$('#logout').hidden=true;status('Sesi dan token sudah dihapus.');$('#github-token').focus();
   }
   $('#logout').addEventListener('click',logout);
@@ -764,5 +1153,5 @@
   // Enable credentials only after every handler has been installed successfully.
   $('#auth-fields').disabled=false;
   // Pure helpers are exposed for deterministic validation tests; no token/state access.
-  window.PortfolioCMSUploads=Object.freeze({safeFilename,validateFile,compress});
+  window.PortfolioCMSUploads = Object.freeze({ safeFilename: Media.safeFilename, validateFile: Media.validateFile, compress: async file => (await Media.compress(file)).blob });
 })();
