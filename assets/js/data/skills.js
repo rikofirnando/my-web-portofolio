@@ -5,6 +5,27 @@
   "skills": [
     {
       "title": {
+        "id": "Uji Performa",
+        "en": "Performance Testing"
+      },
+      "items": {
+        "id": [
+          "Menyusun rencana pengujian performa dengan mengidentifikasi endpoint API serta menentukan skenario pengujian yang sesuai.",
+          "Merancang dan mengembangkan skrip pengujian performa untuk eksekusi request secara sequential (berurutan) maupun parallel (bersamaan).",
+          "Melaksanakan pengujian Load Testing dan Soak Testing dalam beberapa fase dengan mengatur jumlah Virtual Users (VUs), tingkat konkurensi, serta durasi pengujian.",
+          "Menyusun laporan hasil pengujian pada setiap fase, menganalisis metrik performa, serta membandingkan hasil pengujian melalui laporan rangkuman (summary report)."
+        ],
+        "en": [
+          "Developing performance testing plans by identifying API endpoints and defining appropriate testing scenarios.",
+          "Designing performance testing scripts for sequential and parallel request execution.",
+          "Executing multi-phase Load Testing and Soak Testing by configuring Virtual Users (VUs), concurrency levels, and test durations.",
+          "Preparing performance test reports for each testing phase, analyzing performance metrics, and comparing results through consolidated summary reports."
+        ]
+      },
+      "toolGroup": false
+    },
+    {
+      "title": {
         "id": "Database Administration (MySQL, Oracle, \u0026 PostgreSQL)",
         "en": "Database Administration (MySQL, Oracle, \u0026 PostgreSQL)"
       },
