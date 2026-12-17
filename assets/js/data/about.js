@@ -158,7 +158,7 @@
     {
       "title": {
         "id": "Domisili",
-        "en": "Location"
+        "en": "Domicile"
       },
       "text": {
         "id": "Tangerang, Banten",
