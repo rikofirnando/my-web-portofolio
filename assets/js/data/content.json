@@ -764,6 +764,53 @@
   },
   "experience": [
     {
+      "id": "item-8132c8a4",
+      "company": "CV Langit Interbuild Application ",
+      "role": {
+        "id": "Officer IT Operation \u0026 Quality Assurance",
+        "en": "Officer IT Operation \u0026 Quality Assurance"
+      },
+      "period": {
+        "id": "Maret 2024 - November 2024",
+        "en": "March 2024 - November 2024"
+      },
+      "description": {
+        "id": [
+          "Bertanggung jawab dalam pengujian aplikasi (SIT, UAT, dan NFT), termasuk memberikan dukungan pengujian kepada vendor dan tim ITQA.",
+          "Melakukan otomatisasi API menggunakan Shell Script dan Cron Job untuk mendukung proses pengujian dan operasional aplikasi.",
+          "Melakukan pemantauan log aplikasi (TDR dan Debug Log), database, serta monitoring server menggunakan Grafana dan Dynatrace.",
+          "Melaksanakan housekeeping arsip data, pembaruan sertifikat dan key pada lingkungan produksi, restart service, pemeriksaan status service dan log, serta pengujian konektivitas ke server production, pre-production, dan development.",
+          "Melakukan pengelolaan database, termasuk proses truncate table, serta memberikan dukungan kepada vendor dalam penyusunan dan pelaksanaan Test Case (TC).",
+          "Menyusun dokumentasi teknis, meliputi System Configuration Infrastruktur Loena Telkomsel, Deployment Guideline Loena Services, serta laporan harian utilisasi CPU dan memori server.",
+          "Menyusun Test Plan untuk FUT (Functional User Testing) pada Loena Dashboard serta membuat laporan harian Loan and Payment berdasarkan masing-masing channel.",
+          "Mengembangkan script otomatisasi untuk perhitungan TDR dan pemantauan utilisasi CPU dan memori server secara harian.",
+          "Melakukan pemantauan service Loan and Payment pada lingkungan produksi guna memastikan layanan berjalan dengan baik.",
+          "Menggunakan Linear App sebagai alat manajemen pekerjaan untuk mendukung koordinasi, pemantauan progres, dan pengelolaan aktivitas proyek."
+        ],
+        "en": [
+          "Project Support: Telkomsel and By.U Emergency Credit Services",
+          "Responsible for application testing activities (SIT, UAT, and NFT), including providing testing support to vendors and the ITQA team.",
+          "Performed API automation using Shell Scripts and Cron Jobs to support application testing and operational activities.",
+          "Monitored application logs (TDR and Debug Logs), databases, and server performance using Grafana and Dynatrace.",
+          "Performed data archive housekeeping, certificate and key updates in the production environment, service restarts, service status verification, log monitoring, and connectivity testing across production, pre-production, and development environments.",
+          "Managed database operations, including table truncation, and provided vendor support in preparing and executing Test Cases (TC).",
+          "Prepared technical documentation, including Telkomsel Loena Infrastructure System Configuration, Loena Services Deployment Guidelines, and daily server CPU and memory utilization reports.",
+          "Developed Test Plans for FUT (Functional User Testing) of the Loena Dashboard and prepared daily Loan and Payment reports for each channel.",
+          "Developed automation scripts for daily TDR calculations and server CPU and memory utilization monitoring.",
+          "Monitored Loan and Payment services in the production environment to ensure service availability and operational stability.",
+          "Utilized Linear App as a project management tool to coordinate activities, track progress, and manage project tasks."
+        ]
+      },
+      "responsibilities": {
+        "id": [],
+        "en": []
+      },
+      "contributions": {
+        "id": [],
+        "en": []
+      }
+    },
+    {
       "id": "item-9f1f53b1",
       "company": "CV Langit Interbuild Application",
       "role": {
