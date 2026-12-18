@@ -95,6 +95,15 @@
           "featured": true
         },
         {
+          "id": "item-08b60d51",
+          "image": "assets/images/education/compressed_art_4258-ab32427c-6e00-48da-869e-fa405b1c9353.webp",
+          "caption": {
+            "id": "",
+            "en": ""
+          },
+          "featured": true
+        },
+        {
           "id": "item-cb9e9b13",
           "image": "assets/images/education/compressed_amg_4182-1abd61b8-3c41-4dc3-8275-7c8a8fb634ca.webp",
           "caption": {
@@ -151,15 +160,6 @@
         {
           "id": "item-340fc6b1",
           "image": "assets/images/education/compressed_art_4257-b0f39c30-2c7c-4932-98d3-0af0f2a6e8e0.webp",
-          "caption": {
-            "id": "",
-            "en": ""
-          },
-          "featured": false
-        },
-        {
-          "id": "item-08b60d51",
-          "image": "assets/images/education/compressed_art_4258-ab32427c-6e00-48da-869e-fa405b1c9353.webp",
           "caption": {
             "id": "",
             "en": ""
