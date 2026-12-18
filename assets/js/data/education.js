@@ -32,17 +32,8 @@
       "photoGallery": true,
       "photos": [
         {
-          "id": "pens-photo-1",
-          "image": "",
-          "caption": {
-            "id": "Dokumentasi foto belum tersedia",
-            "en": "Education photo documentation pending"
-          },
-          "featured": true
-        },
-        {
-          "id": "item-4a9b9b51",
-          "image": "assets/images/education/compressed_img_5090-a2046b0e-2808-404a-977e-bb756d3fe4cc.webp",
+          "id": "item-48b8d8f0",
+          "image": "assets/images/education/compressed_img_0808-74360dcf-eb09-4275-96fa-1cf574c7f402.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -50,8 +41,8 @@
           "featured": true
         },
         {
-          "id": "item-84b3de98",
-          "image": "assets/images/education/compressed_img_5091-d6a4f126-4fa6-419f-89c0-a546cddc3c70.webp",
+          "id": "item-00bee269",
+          "image": "assets/images/education/compressed_img_4716-e18d67de-e74b-41db-a1ef-5c26424083a0.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -59,8 +50,8 @@
           "featured": true
         },
         {
-          "id": "item-0e33bdea",
-          "image": "assets/images/education/compressed_img_5092-bfe1139b-d468-44d1-9431-3df5012b65e3.webp",
+          "id": "item-1159dbce",
+          "image": "assets/images/education/compressed_img_5092-21a1be91-b850-4263-8c33-1b69e7083079.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -68,8 +59,8 @@
           "featured": true
         },
         {
-          "id": "item-5fb4961f",
-          "image": "assets/images/education/compressed_10-32e46e46-5bb7-4ebd-a254-3b6730891fba.webp",
+          "id": "item-95e1e105",
+          "image": "assets/images/education/compressed_art_4301-7b1da3b7-aaa9-41e5-af37-97b9dee151bb.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -77,8 +68,8 @@
           "featured": true
         },
         {
-          "id": "item-09a2d0e7",
-          "image": "assets/images/education/compressed_img_5088-f44085e6-f1e3-4464-a0e1-6a0e88482236.webp",
+          "id": "item-7faecb1d",
+          "image": "assets/images/education/compressed_art_4302-da9ef976-ff58-4be9-91fd-4e6f0afc530f.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -86,8 +77,8 @@
           "featured": true
         },
         {
-          "id": "item-8f38a1ef",
-          "image": "assets/images/education/compressed_img_5089-4b502149-086e-49ee-892d-6f2f08f8e883.webp",
+          "id": "item-3e73496b",
+          "image": "assets/images/education/compressed_10-4dde9ae8-24f6-4cef-b16a-919862e7a409.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -95,8 +86,8 @@
           "featured": true
         },
         {
-          "id": "item-ab9a9ecf",
-          "image": "assets/images/education/compressed_art_4302-b8c1c598-fa3f-4a3a-a9ed-1c98b4d8d25e.webp",
+          "id": "item-c7599669",
+          "image": "assets/images/education/compressed_art_4303-11bf13b5-fb72-43ba-a1f9-3c5c250c6035.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -104,8 +95,8 @@
           "featured": true
         },
         {
-          "id": "item-207face8",
-          "image": "assets/images/education/compressed_art_4303-f4c58bea-d37e-4d8e-9192-e4a228636f88.webp",
+          "id": "item-cb9e9b13",
+          "image": "assets/images/education/compressed_amg_4182-1abd61b8-3c41-4dc3-8275-7c8a8fb634ca.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -113,8 +104,8 @@
           "featured": true
         },
         {
-          "id": "item-0c75fb2e",
-          "image": "assets/images/education/compressed_img_0808-c2b89342-5209-4fb6-8b0f-8d3f60f91847.webp",
+          "id": "item-19328cab",
+          "image": "assets/images/education/compressed_amg_4184-4e808bf1-9419-4b1c-80ff-520f701d53d8.webp",
           "caption": {
             "id": "",
             "en": ""
@@ -122,85 +113,85 @@
           "featured": true
         },
         {
-          "id": "item-ea1ba34c",
-          "image": "assets/images/education/compressed_img_4716-38932242-0c6e-4de3-9318-0f4ea9a7ec7e.webp",
+          "id": "item-ecce94dc",
+          "image": "assets/images/education/compressed_img_5089-a1da0d77-11e6-4bd3-9d67-a37b3ae1e283.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-5febe44b",
-          "image": "assets/images/education/compressed_art_4257-1d97ccdc-8e30-4060-b26c-da21b9866742.webp",
+          "id": "item-e73630f0",
+          "image": "assets/images/education/compressed_img_5090-61be7b16-25da-4d8a-923a-0663e3129867.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-0141b873",
-          "image": "assets/images/education/compressed_art_4258-46559c05-0f92-4d95-989d-5941cce06f10.webp",
+          "id": "item-1c1a2bfa",
+          "image": "assets/images/education/compressed_img_5091-fc7b7fc1-a407-480b-b02c-ad51e00877f7.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-bf474166",
-          "image": "assets/images/education/compressed_art_4301-fcf77c5d-48f5-4193-b45d-8c41f4b854f7.webp",
+          "id": "item-9f0653cc",
+          "image": "assets/images/education/compressed_img_5088-09fd8c8a-52db-4ddf-ab68-3d23f601810c.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-e5609e2b",
-          "image": "assets/images/education/compressed_amg_4182-f16bf371-b242-4dc8-8f0c-858d3e14a302.webp",
+          "id": "item-340fc6b1",
+          "image": "assets/images/education/compressed_art_4257-b0f39c30-2c7c-4932-98d3-0af0f2a6e8e0.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-0d9f51bb",
-          "image": "assets/images/education/compressed_amg_4184-70c9aaf1-8c15-4a08-8477-9ec63f5e2794.webp",
+          "id": "item-08b60d51",
+          "image": "assets/images/education/compressed_art_4258-ab32427c-6e00-48da-869e-fa405b1c9353.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-4d23ce21",
-          "image": "assets/images/education/compressed_art_4205-5d368a3d-bbd1-4f39-a569-43052a15627b.webp",
+          "id": "item-76a45c38",
+          "image": "assets/images/education/compressed_art_4205-ff1cf29a-6e08-48b7-ac86-4613fc4799cf.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-fba896a8",
-          "image": "assets/images/education/compressed_amg_4174-54949abc-5c33-4a69-85e7-e85a1990f87f.webp",
+          "id": "item-7a097148",
+          "image": "assets/images/education/compressed_amg_4176-643af7c4-31a5-411f-a8ef-2dc45fecad18.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         },
         {
-          "id": "item-ce457fbe",
-          "image": "assets/images/education/compressed_amg_4176-f6b48e0d-75e3-4d39-b092-5b2d3248e9c9.webp",
+          "id": "item-860f6470",
+          "image": "assets/images/education/compressed_amg_4174-539bb145-b56e-4738-bd20-d8821a2a51ee.webp",
           "caption": {
             "id": "",
             "en": ""
           },
-          "featured": true
+          "featured": false
         }
       ]
     },
