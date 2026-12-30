@@ -1,35 +1,35 @@
 [
   {
-    "title": "Dokumentasi Defect: Worse, Bad, dan Good Bug Report",
-    "permalink": "dokumentasi-defect-worse-bad-dan-good-bug-report",
-    "url": "https://blog.learnwithriko.my.id/p/dokumentasi-defect-worse-bad-dan-good-bug-report",
-    "excerpt": "Bug report adalah dokumen resmi berisi bukti (evidence) tentang anomali, error, atau defect pada software. Di artikel ini kamu membandingkan tiga tingkat kualit",
+    "title": "SonarQube: Panduan Instalasi dari Nol hingga Siap Diintegrasikan dengan Jenkins",
+    "permalink": "sonarqube-panduan-instalasi-dari-nol-hingga-siap-diintegrasikan-dengan-jenkins",
+    "url": "https://blog.learnwithriko.my.id/p/sonarqube-panduan-instalasi-dari-nol-hingga-siap-diintegrasikan-dengan-jenkins",
+    "excerpt": "SonarQube: Panduan Instalasi dari Nol hingga Siap Diintegrasikan dengan Jenkins SonarQube membantu tim melihat kualitas kode sebelum aplikasi dirilis. Dengan an",
     "cover_image": null,
-    "category": "Quality Assurance Manual",
+    "category": "DevOps",
     "language": "id",
-    "published_at": "2026-12-17T08:40:00.000Z",
-    "reading_minutes": 4
+    "published_at": "2026-12-30T08:22:00.000Z",
+    "reading_minutes": 21
   },
   {
-    "title": "06 - Dokumentasi Defect: Worse, Bad, dan Good Bug Report",
-    "permalink": "06-dokumentasi-defect-worse-bad-dan-good-bug-report",
-    "url": "https://blog.learnwithriko.my.id/p/06-dokumentasi-defect-worse-bad-dan-good-bug-report",
-    "excerpt": "06 - Dokumentasi Defect: Worse, Bad, dan Good Bug Report Bug report adalah dokumen resmi berisi bukti (evidence) tentang anomali, error, atau defect pada softwa",
+    "title": "System Implementation & Conversion Strategies: Panduan Go-Live dan Transisi ke Sistem Baru",
+    "permalink": "system-implementation-and-conversion-strategies",
+    "url": "https://blog.learnwithriko.my.id/p/system-implementation-and-conversion-strategies",
+    "excerpt": "Meluncurkan aplikasi ke production bukan sekadar memindahkan file dari server development ke server production, lalu berharap semuanya berjalan lancar. Ada pros",
     "cover_image": null,
     "category": "Quality Assurance Manual",
     "language": "id",
-    "published_at": "2026-12-17T08:11:00.000Z",
-    "reading_minutes": 4
+    "published_at": "2026-12-30T08:06:40.774Z",
+    "reading_minutes": 27
   },
   {
-    "title": "05 - Mengelola Eksekusi Test Case dan Bug Reporting",
-    "permalink": "05-mengelola-eksekusi-test-case-dan-bug-reporting",
-    "url": "https://blog.learnwithriko.my.id/p/05-mengelola-eksekusi-test-case-dan-bug-reporting",
-    "excerpt": "05 - Mengelola Eksekusi Test Case dan Bug Reporting Ini fase ketika test case benar-benar dijalankan dalam Software Testing Lifecycle (STLC). Kamu akan belajar",
+    "title": "Testing dalam SDLC: Memahami Peran QA di Setiap Tahap Pengembangan Software",
+    "permalink": "testing-in-sdlc-understanding-qa-roles-at-every-stage",
+    "url": "https://blog.learnwithriko.my.id/p/testing-in-sdlc-understanding-qa-roles-at-every-stage",
+    "excerpt": "Pengujian software sering kali masih dianggap sebagai pekerjaan yang dilakukan setelah developer selesai menulis kode. Aplikasi sudah jadi, lalu diberikan ke ti",
     "cover_image": null,
     "category": "Quality Assurance Manual",
     "language": "id",
-    "published_at": "2026-12-17T07:03:00.000Z",
-    "reading_minutes": 6
+    "published_at": "2026-12-30T07:54:50.453Z",
+    "reading_minutes": 20
   }
 ]
