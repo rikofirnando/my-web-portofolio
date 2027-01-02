@@ -1,5 +1,16 @@
 [
   {
+    "title": "Monitoring Server Linux via Telegram dengan Bash Script",
+    "permalink": "monitoring-server-linux-via-telegram",
+    "url": "https://blog.learnwithriko.my.id/p/monitoring-server-linux-via-telegram",
+    "excerpt": "Monitoring Server Linux via Telegram dengan Bash Script Malas login SSH hanya untuk mengecek apakah server masih sehat? Di tutorial ini kamu akan membuat script",
+    "cover_image": null,
+    "category": "Monitoring & Observability",
+    "language": "id",
+    "published_at": "2027-01-02T05:00:01.744Z",
+    "reading_minutes": 7
+  },
+  {
     "title": "SonarQube: Panduan Instalasi dari Nol hingga Siap Diintegrasikan dengan Jenkins",
     "permalink": "sonarqube-panduan-instalasi-dari-nol-hingga-siap-diintegrasikan-dengan-jenkins",
     "url": "https://blog.learnwithriko.my.id/p/sonarqube-panduan-instalasi-dari-nol-hingga-siap-diintegrasikan-dengan-jenkins",
@@ -20,16 +31,5 @@
     "language": "id",
     "published_at": "2026-12-30T08:06:40.774Z",
     "reading_minutes": 27
-  },
-  {
-    "title": "Testing dalam SDLC: Memahami Peran QA di Setiap Tahap Pengembangan Software",
-    "permalink": "testing-in-sdlc-understanding-qa-roles-at-every-stage",
-    "url": "https://blog.learnwithriko.my.id/p/testing-in-sdlc-understanding-qa-roles-at-every-stage",
-    "excerpt": "Pengujian software sering kali masih dianggap sebagai pekerjaan yang dilakukan setelah developer selesai menulis kode. Aplikasi sudah jadi, lalu diberikan ke ti",
-    "cover_image": null,
-    "category": "Quality Assurance Manual",
-    "language": "id",
-    "published_at": "2026-12-30T07:54:50.453Z",
-    "reading_minutes": 20
   }
 ]
